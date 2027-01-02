@@ -1,0 +1,51 @@
+{
+ "nombre": "moe128g-ns5-memoria-conjunta",
+ "autores": [
+  "Neorichi"
+ ],
+ "semana": "2026-S53",
+ "base": "#268",
+ "aporta": "moe128-memoria-conjunta (PR #267, de pablosanchezcontento-afk) con un único cambio: Newton-Schulz de 5 iteraciones (4 + 1 de pulido) en los expertos 3D, como en moe128g-ns5 (PR #251), en lugar de 3. La red, la memoria de n-gramas entrenada a la vez, la compuerta, la pérdida, los datos, el orden, las tablas y la semilla son los de la PR #267. Mide si la mejora del optimizador y la de la memoria conjunta se suman.",
+ "cambios": [
+  "ÚNICO CAMBIO respecto a moe128-memoria-conjunta (PR #267, pablosanchezcontento-afk, Apache-2.0): --expert-ns-iters 5. Los expertos 3D (w_up y w_down de las 18 capas) se ortogonalizan con 5 iteraciones de Newton-Schulz (4 + 1 de pulido) en lugar de 3, como las matrices densas. Es el cambio de moe128g-ns5 (PR #251), medido sobre moe128 con dos semillas: −2,3 y −1,3 mBPB en ck_100. Todo lo demás es idéntico a la PR #267: su código byte a byte (salvo las líneas «[ns5]» de train_w7ng.py, que solo pasan el argumento al optimizador), sus argumentos de entreno, su semilla 101 y sus tablas (idénticas byte a byte a las de sus pesos publicados).",
+  "Red, datos, orden, optimizador y calendarios de moe128-sobre-alberti-v4 (Neorichi, PR #212), que parte de alberti-v4 (Iznardo, PR #193); la red se entrena desde cero con su receta y su semilla",
+  "Memoria de conteos exactos de n-gramas (órdenes 3 a 7) de filas que la red ya ha visto: en la primera vuelta, las filas anteriores al tramo de 62.400 filas que se entrena; en la segunda, todas menos ese tramo",
+  "Mezcla p = p_red·(w0 + Σ w_c(1 − S_c/B_c)) + Σ w_c·A_c(v)/B_c, que suma 1 por construcción y solo mira ids[..t]",
+  "Compuerta de 4.616 parámetros (MLP 16 → 64 → 6 sobre rasgos de las tablas + lineal 523 → 6 sobre el estado final normalizado de la red y los pesos de sus 11 ramas) que se entrena a la vez que la red",
+  "Pérdida = 0,5 × nll de la mezcla + 0,5 × nll de la red sola, ambas con los pesos de fila de moe128",
+  "Al evaluar, cada corte lleva las tablas de filas ya vistas en ese punto: 0–62.399 (ck_010), 0–187.199 (ck_025), 0–374.399 (ck_050) y las 500.000 (ck_075 y ck_100)"
+ ],
+ "codigo": "https://github.com/Neorichi/parametro-golfo/tree/77cc7275608b443e018fab69db3aa5880618a6d5/experimentos/moe128g-ns5-memoria-conjunta",
+ "pesos": {
+  "repo": "neorichi/minigolfo-moe128g-ns5-memoria-conjunta-s101",
+  "revision": "44546f16ef2664582599a01b0c390b3bc9e58897"
+ },
+ "parametros": {
+  "totales": 1316006471,
+  "activos": 65168926
+ },
+ "tokens": 764992000,
+ "filas_repetidas": 264992,
+ "flops": 299122242231552000,
+ "como_se_cuentan_los_flops": "La auditoría de la PR #267 (flops_audit_w7.py de moe128, que pasa también por la compuerta y la mezcla de la memoria) corre antes del paso 1 y aborta por encima de 3e17. 6·N_act·D = 6 × 65.168.926 × 764.992.000 = 2.99122e+17, con los 4.616 parámetros de la compuerta como activos, igual que en la PR #267. La cuenta extendida (modelo y atención causal + Canon + ROSA + optimizador + EMA + índices hash) da 2.89077e+17. Es 6.68e+15 más que en la PR #267 por el único cambio, porque las 2 iteraciones extra de Newton-Schulz en los expertos dejan el optimizador en 1.92946e+16. Se declara el máximo, 6·N_act·D. Las tablas y las consultas de la memoria solo usan hash, ordenación, búsqueda binaria y recuento con enteros. Parámetros: los totales son todos los valores del safetensors de ck_100, para que coincidan con lo que cuenta verificar.py: los 714.229.406 entrenables de la red y la compuerta (lo que declara la PR #267), las 601.177.934 entradas enteras de las tablas de ck_100 (búferes ng_*) y 599.131 valores de otros búferes que no se entrenan (tablas Canon, de prefijos y de sufijos, tablas morfológicas y sesgos del router).",
+ "semilla": 101,
+ "revision_datos": "afaac338583a34e7437504a26f2bfb12f7424285",
+ "gpu": "NVIDIA H200 NVL",
+ "horas_gpu": 1.5324,
+ "tokens_por_s": 138673.2,
+ "vram_max_gb": 77.46,
+ "hiperparametros": {
+  "red": "la de moe128-sobre-alberti-v4 sin cambios: preset alberti_v4_b_moe128g, 18 capas × 512, MoE 128 × 160 top-6, NorMuon-W7 + Safe AdEMAMix + AdamW, WSD 1-sqrt, EMA 0,002; expertos 3D con Newton-Schulz de 5 iteraciones (4 + 1 de pulido), como en moe128g-ns5 (PR #251)",
+  "lote": 64,
+  "micro": 32,
+  "pasos": 11953,
+  "contexto": 1000,
+  "filas_distintas": 500000,
+  "epocas": 1.53,
+  "memoria": "órdenes 3 a 7; pares (contexto, siguiente) vistos al menos 2 veces; tramos de 62.400 filas",
+  "compuerta": "MLP 16 → 64 → 6 + lineal 523 → 6 sin sesgo; ng_g2 empieza con sesgo (2, −2, …) y pesos a cero",
+  "perdida": "0,5 × mezcla + 0,5 × red sola",
+  "expert_ns_iters": 5,
+  "memoria_entradas_ck100": 601177934
+ }
+}

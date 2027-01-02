@@ -1,0 +1,52 @@
+{
+ "nombre": "loop-70m-k2-rotate-pure",
+ "autores": [
+  "AlejandroDopico2"
+ ],
+ "semana": "2026-S53",
+ "base": "baseline",
+ "aporta": "Looped Transformer puro 2+4x2+2 (69,8M únicos / 98,1M ejecutados) con Rotate the Loop (G=2), DepthAttnRes, Value Residual v0, GQA-6, Gated Attention, XSA y Muon con lote 24 y WSD lineal.",
+ "cambios": [
+  "Arquitectura con loop por bloque 2+4x2+2 (8 capas físicas, 12 capas ejecutadas, 69.811.886 parámetros únicos / 98.130.118 ejecutados)",
+  "Operador conforme por bloques Rotate the Loop (arXiv:2610.14030, G=2) entre pasadas del bloque central + DepthAttnRes (atención softmax en profundidad sobre [e, h1, h2])",
+  "Atención GQA-6 (12/6) con Value Residual (v0 mix por cabeza KV), XSA (Exclusive Self-Attention) y Gated Attention, bloques RMSNorm + QK-Norm + SwiGLU (2048)",
+  "Optimizador Muon (lr=0.012, wd=0.04, momentum 0.85->0.95) + AdamW (emb=0.008, norm=0.004, beta2=0.99), lote 24 (20.727 pasos) y calendario wsd_linear (cooldown 45 %, floor 0.02)"
+ ],
+ "codigo": "https://github.com/AlejandroDopico2/parametro-golfo/commit/9a15abd4410f34635e3ed0621049a154202ba19b",
+ "pesos": {
+  "repo": "AlexDopico/minigolfo-loop-70m-k2-rotate-pure",
+  "revision": "4c29fae862fa36e6ebca5df6810e75813df9b7a3"
+ },
+ "parametros": {
+  "totales": 69811886,
+  "activos": 98130118
+ },
+ "tokens": 497448000,
+ "flops": 292887785633184000,
+ "como_se_cuentan_los_flops": "6 × N_ejecutados × D = 6 × 98.130.118 × 497.448.000, contando 2 capas de preludio + 4 capas centrales × 2 iteraciones (K=2) + 2 capas de coda (12 capas efectivas), proyección de salida atada, Gated Attention (compensada por GQA-6), inyección conforme Rotate the Loop (590.212 params) y DepthAttnRes (1.536 params).",
+ "semilla": 101,
+ "revision_datos": "afaac338583a34e7437504a26f2bfb12f7424285",
+ "gpu": "NVIDIA GeForce RTX 4090",
+ "horas_gpu": 1.24,
+ "tokens_por_s": 111033,
+ "vram_max_gb": 9.84,
+ "hiperparametros": {
+  "optimizador": "Muon (2D ocultas, lr=0.012, wd=0.04, momentum 0.85->0.95 en 100 pasos) + AdamW (emb=0.008, norm/gates=0.004, beta2=0.99)",
+  "calendario": "wsd_linear (warmup=50, cooldown_ratio=0.45, floor=0.02)",
+  "lote_tokens": 24000,
+  "pasos": 20727,
+  "contexto": 1000,
+  "capas_fisicas": "8 (2 preludio + 4 núcleo x 2 + 2 coda = 12 ejecutadas)",
+  "ancho": 768,
+  "cabezas": 12,
+  "kv_heads": 6,
+  "mlp": "SwiGLU 2048",
+  "rotate_groups": 2,
+  "depth_attnres": true,
+  "value_residual": true,
+  "gated_attn": true,
+  "xsa": true,
+  "tied_embeddings": true,
+  "precision": "bf16"
+ }
+}

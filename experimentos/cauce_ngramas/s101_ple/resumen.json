@@ -1,0 +1,35 @@
+{
+  "modo": "ple",
+  "semilla": 101,
+  "lote": 25,
+  "micro": 25,
+  "contexto": 1000,
+  "pasos": 20000,
+  "compilar": false,
+  "dataset": "rubenfb23/parametro-golfo-train",
+  "revision": "afaac338583a34e7437504a26f2bfb12f7424285",
+  "gpu": "NVIDIA GeForce RTX 5090",
+  "torch": "2.16.0+cu132",
+  "codigo": {
+    "train.py": "54162b995dd3c436f598b1e65dd725423c73ca6db5e72d0ebc32ce0afd38f2b3",
+    "modeling_cauce_ngramas.py": "1b5460ad939f494f0f484ec914985f4d7a82a5ddcdcfeeaf84983ec4a027f333",
+    "optim.py": "2de05ec20a10da9881b6fdce29243af99934e5b267b442e28b8943963d53190c"
+  },
+  "parametros": 121247616,
+  "activos": 94705536,
+  "tokens": 500000000,
+  "flops_6nd": 284116608000000000,
+  "flops": 296502271349760000,
+  "desglose": {
+    "modelo": 232152048000000000,
+    "atencion": 27867648000000000,
+    "muon": 36419980492800000,
+    "router": 55296000000000,
+    "ema": 7274856960000,
+    "indices": 24000000000
+  },
+  "segundos": 4671.0,
+  "horas_gpu": 1.2975,
+  "tokens_por_s": 107043,
+  "vram_max_gib": 22.912140369415283
+}

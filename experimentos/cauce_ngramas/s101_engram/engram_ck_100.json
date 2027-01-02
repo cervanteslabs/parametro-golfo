@@ -1,0 +1,407 @@
+{
+  "results": {
+    "spanislm_bpb_es": {
+      "name": "spanislm_bpb_es",
+      "alias": "spanislm_bpb_es",
+      "sample_len": 159,
+      "word_perplexity,none": 61.242007259633446,
+      "word_perplexity_stderr,none": "N/A",
+      "byte_perplexity,none": 1.9064029546174246,
+      "byte_perplexity_stderr,none": "N/A",
+      "bits_per_byte,none": 0.9308530925874241,
+      "bits_per_byte_stderr,none": "N/A"
+    },
+    "spanislm_bpb_ca": {
+      "name": "spanislm_bpb_ca",
+      "alias": "spanislm_bpb_ca",
+      "sample_len": 117,
+      "word_perplexity,none": 98.18279295606906,
+      "word_perplexity_stderr,none": "N/A",
+      "byte_perplexity,none": 2.043516617951242,
+      "byte_perplexity_stderr,none": "N/A",
+      "bits_per_byte,none": 1.0310539754546642,
+      "bits_per_byte_stderr,none": "N/A"
+    },
+    "spanislm_bpb_gl": {
+      "name": "spanislm_bpb_gl",
+      "alias": "spanislm_bpb_gl",
+      "sample_len": 138,
+      "word_perplexity,none": 132.42442277828636,
+      "word_perplexity_stderr,none": "N/A",
+      "byte_perplexity,none": 2.127219333155502,
+      "byte_perplexity_stderr,none": "N/A",
+      "bits_per_byte,none": 1.088968794249183,
+      "bits_per_byte_stderr,none": "N/A"
+    },
+    "spanislm_bpb_eu": {
+      "name": "spanislm_bpb_eu",
+      "alias": "spanislm_bpb_eu",
+      "sample_len": 186,
+      "word_perplexity,none": 894.7333465647501,
+      "word_perplexity_stderr,none": "N/A",
+      "byte_perplexity,none": 2.2839438921402517,
+      "byte_perplexity_stderr,none": "N/A",
+      "bits_per_byte,none": 1.191527209577603,
+      "bits_per_byte_stderr,none": "N/A"
+    },
+    "spanislm_bpb_heldout": {
+      "alias": "spanislm_bpb_heldout",
+      "name": "spanislm_bpb_heldout"
+    }
+  },
+  "group_subtasks": {
+    "spanislm_bpb_heldout": [
+      "spanislm_bpb_es",
+      "spanislm_bpb_ca",
+      "spanislm_bpb_gl",
+      "spanislm_bpb_eu"
+    ]
+  },
+  "configs": {
+    "spanislm_bpb_ca": {
+      "task": "spanislm_bpb_ca",
+      "custom_dataset": "def load_bpb(**kwargs):\n    kwargs.pop(\"config_source\", None)\n    lang = kwargs.pop(\"lang\")\n    path = DATA / f\"bpb_{lang}.jsonl\"\n    if not path.exists():\n        raise FileNotFoundError(\n            f\"No encuentro {path}. Los ficheros del held-out congelado van en evals/bpb_heldout/data/.\"\n        )\n    ds = datasets.load_dataset(\"json\", data_files={\"test\": str(path)})\n    return ds\n",
+      "dataset_kwargs": {
+        "lang": "ca"
+      },
+      "test_split": "test",
+      "doc_to_text": "",
+      "doc_to_target": "{{text}}",
+      "unsafe_code": false,
+      "description": "",
+      "target_delimiter": "",
+      "fewshot_delimiter": "\n\n",
+      "fewshot_config": {
+        "sampler": "default",
+        "split": null,
+        "process_docs": null,
+        "fewshot_indices": null,
+        "samples": null,
+        "doc_to_text": "",
+        "doc_to_choice": null,
+        "doc_to_target": "{{text}}",
+        "gen_prefix": null,
+        "fewshot_delimiter": "\n\n",
+        "target_delimiter": ""
+      },
+      "num_fewshot": 0,
+      "metric_list": [
+        {
+          "metric": "bits_per_byte",
+          "aggregation": "bits_per_byte",
+          "higher_is_better": false
+        },
+        {
+          "metric": "byte_perplexity",
+          "aggregation": "weighted_perplexity",
+          "higher_is_better": false
+        },
+        {
+          "metric": "word_perplexity",
+          "aggregation": "weighted_perplexity",
+          "higher_is_better": false
+        }
+      ],
+      "output_type": "loglikelihood_rolling",
+      "repeats": 1,
+      "should_decontaminate": false,
+      "metadata": {
+        "version": 1.2,
+        "language": "ca",
+        "domain": "boletin_oficial+wikipedia",
+        "pretrained": "C:\\Users\\pksiam\\mg_prueba\\repo\\resultados\\cauce_ngramas\\cauce_engram_s101\\ck_100",
+        "prefix_token_id": 1,
+        "dtype": "bfloat16",
+        "trust_remote_code": true,
+        "config_source": "C:\\Users\\pksiam\\mg_prueba\\repo\\evals\\bpb_heldout\\tasks\\spanislm_bpb_ca.yaml"
+      }
+    },
+    "spanislm_bpb_es": {
+      "task": "spanislm_bpb_es",
+      "custom_dataset": "def load_bpb(**kwargs):\n    kwargs.pop(\"config_source\", None)\n    lang = kwargs.pop(\"lang\")\n    path = DATA / f\"bpb_{lang}.jsonl\"\n    if not path.exists():\n        raise FileNotFoundError(\n            f\"No encuentro {path}. Los ficheros del held-out congelado van en evals/bpb_heldout/data/.\"\n        )\n    ds = datasets.load_dataset(\"json\", data_files={\"test\": str(path)})\n    return ds\n",
+      "dataset_kwargs": {
+        "lang": "es"
+      },
+      "test_split": "test",
+      "doc_to_text": "",
+      "doc_to_target": "{{text}}",
+      "unsafe_code": false,
+      "description": "",
+      "target_delimiter": "",
+      "fewshot_delimiter": "\n\n",
+      "fewshot_config": {
+        "sampler": "default",
+        "split": null,
+        "process_docs": null,
+        "fewshot_indices": null,
+        "samples": null,
+        "doc_to_text": "",
+        "doc_to_choice": null,
+        "doc_to_target": "{{text}}",
+        "gen_prefix": null,
+        "fewshot_delimiter": "\n\n",
+        "target_delimiter": ""
+      },
+      "num_fewshot": 0,
+      "metric_list": [
+        {
+          "metric": "bits_per_byte",
+          "aggregation": "bits_per_byte",
+          "higher_is_better": false
+        },
+        {
+          "metric": "byte_perplexity",
+          "aggregation": "weighted_perplexity",
+          "higher_is_better": false
+        },
+        {
+          "metric": "word_perplexity",
+          "aggregation": "weighted_perplexity",
+          "higher_is_better": false
+        }
+      ],
+      "output_type": "loglikelihood_rolling",
+      "repeats": 1,
+      "should_decontaminate": false,
+      "metadata": {
+        "version": 1.2,
+        "language": "es",
+        "domain": "boletin_oficial+wikipedia",
+        "pretrained": "C:\\Users\\pksiam\\mg_prueba\\repo\\resultados\\cauce_ngramas\\cauce_engram_s101\\ck_100",
+        "prefix_token_id": 1,
+        "dtype": "bfloat16",
+        "trust_remote_code": true,
+        "config_source": "C:\\Users\\pksiam\\mg_prueba\\repo\\evals\\bpb_heldout\\tasks\\spanislm_bpb_es.yaml"
+      }
+    },
+    "spanislm_bpb_eu": {
+      "task": "spanislm_bpb_eu",
+      "custom_dataset": "def load_bpb(**kwargs):\n    kwargs.pop(\"config_source\", None)\n    lang = kwargs.pop(\"lang\")\n    path = DATA / f\"bpb_{lang}.jsonl\"\n    if not path.exists():\n        raise FileNotFoundError(\n            f\"No encuentro {path}. Los ficheros del held-out congelado van en evals/bpb_heldout/data/.\"\n        )\n    ds = datasets.load_dataset(\"json\", data_files={\"test\": str(path)})\n    return ds\n",
+      "dataset_kwargs": {
+        "lang": "eu"
+      },
+      "test_split": "test",
+      "doc_to_text": "",
+      "doc_to_target": "{{text}}",
+      "unsafe_code": false,
+      "description": "",
+      "target_delimiter": "",
+      "fewshot_delimiter": "\n\n",
+      "fewshot_config": {
+        "sampler": "default",
+        "split": null,
+        "process_docs": null,
+        "fewshot_indices": null,
+        "samples": null,
+        "doc_to_text": "",
+        "doc_to_choice": null,
+        "doc_to_target": "{{text}}",
+        "gen_prefix": null,
+        "fewshot_delimiter": "\n\n",
+        "target_delimiter": ""
+      },
+      "num_fewshot": 0,
+      "metric_list": [
+        {
+          "metric": "bits_per_byte",
+          "aggregation": "bits_per_byte",
+          "higher_is_better": false
+        },
+        {
+          "metric": "byte_perplexity",
+          "aggregation": "weighted_perplexity",
+          "higher_is_better": false
+        },
+        {
+          "metric": "word_perplexity",
+          "aggregation": "weighted_perplexity",
+          "higher_is_better": false
+        }
+      ],
+      "output_type": "loglikelihood_rolling",
+      "repeats": 1,
+      "should_decontaminate": false,
+      "metadata": {
+        "version": 1.2,
+        "language": "eu",
+        "domain": "boletin_oficial+wikipedia",
+        "pretrained": "C:\\Users\\pksiam\\mg_prueba\\repo\\resultados\\cauce_ngramas\\cauce_engram_s101\\ck_100",
+        "prefix_token_id": 1,
+        "dtype": "bfloat16",
+        "trust_remote_code": true,
+        "config_source": "C:\\Users\\pksiam\\mg_prueba\\repo\\evals\\bpb_heldout\\tasks\\spanislm_bpb_eu.yaml"
+      }
+    },
+    "spanislm_bpb_gl": {
+      "task": "spanislm_bpb_gl",
+      "custom_dataset": "def load_bpb(**kwargs):\n    kwargs.pop(\"config_source\", None)\n    lang = kwargs.pop(\"lang\")\n    path = DATA / f\"bpb_{lang}.jsonl\"\n    if not path.exists():\n        raise FileNotFoundError(\n            f\"No encuentro {path}. Los ficheros del held-out congelado van en evals/bpb_heldout/data/.\"\n        )\n    ds = datasets.load_dataset(\"json\", data_files={\"test\": str(path)})\n    return ds\n",
+      "dataset_kwargs": {
+        "lang": "gl"
+      },
+      "test_split": "test",
+      "doc_to_text": "",
+      "doc_to_target": "{{text}}",
+      "unsafe_code": false,
+      "description": "",
+      "target_delimiter": "",
+      "fewshot_delimiter": "\n\n",
+      "fewshot_config": {
+        "sampler": "default",
+        "split": null,
+        "process_docs": null,
+        "fewshot_indices": null,
+        "samples": null,
+        "doc_to_text": "",
+        "doc_to_choice": null,
+        "doc_to_target": "{{text}}",
+        "gen_prefix": null,
+        "fewshot_delimiter": "\n\n",
+        "target_delimiter": ""
+      },
+      "num_fewshot": 0,
+      "metric_list": [
+        {
+          "metric": "bits_per_byte",
+          "aggregation": "bits_per_byte",
+          "higher_is_better": false
+        },
+        {
+          "metric": "byte_perplexity",
+          "aggregation": "weighted_perplexity",
+          "higher_is_better": false
+        },
+        {
+          "metric": "word_perplexity",
+          "aggregation": "weighted_perplexity",
+          "higher_is_better": false
+        }
+      ],
+      "output_type": "loglikelihood_rolling",
+      "repeats": 1,
+      "should_decontaminate": false,
+      "metadata": {
+        "version": 1.2,
+        "language": "gl",
+        "domain": "boletin_oficial+wikipedia",
+        "pretrained": "C:\\Users\\pksiam\\mg_prueba\\repo\\resultados\\cauce_ngramas\\cauce_engram_s101\\ck_100",
+        "prefix_token_id": 1,
+        "dtype": "bfloat16",
+        "trust_remote_code": true,
+        "config_source": "C:\\Users\\pksiam\\mg_prueba\\repo\\evals\\bpb_heldout\\tasks\\spanislm_bpb_gl.yaml"
+      }
+    }
+  },
+  "versions": {
+    "spanislm_bpb_ca": 1.2,
+    "spanislm_bpb_es": 1.2,
+    "spanislm_bpb_eu": 1.2,
+    "spanislm_bpb_gl": 1.2,
+    "spanislm_bpb_heldout": "1.2"
+  },
+  "n-shot": {
+    "spanislm_bpb_ca": 0,
+    "spanislm_bpb_es": 0,
+    "spanislm_bpb_eu": 0,
+    "spanislm_bpb_gl": 0,
+    "spanislm_bpb_heldout": 0
+  },
+  "higher_is_better": {
+    "spanislm_bpb_ca": {
+      "bits_per_byte": false,
+      "byte_perplexity": false,
+      "word_perplexity": false
+    },
+    "spanislm_bpb_es": {
+      "bits_per_byte": false,
+      "byte_perplexity": false,
+      "word_perplexity": false
+    },
+    "spanislm_bpb_eu": {
+      "bits_per_byte": false,
+      "byte_perplexity": false,
+      "word_perplexity": false
+    },
+    "spanislm_bpb_gl": {
+      "bits_per_byte": false,
+      "byte_perplexity": false,
+      "word_perplexity": false
+    },
+    "spanislm_bpb_heldout": {
+      "bits_per_byte": false,
+      "byte_perplexity": false,
+      "word_perplexity": false
+    }
+  },
+  "n-samples": {
+    "spanislm_bpb_es": {
+      "original": 159,
+      "effective": 159
+    },
+    "spanislm_bpb_ca": {
+      "original": 117,
+      "effective": 117
+    },
+    "spanislm_bpb_gl": {
+      "original": 138,
+      "effective": 138
+    },
+    "spanislm_bpb_eu": {
+      "original": 186,
+      "effective": 186
+    }
+  },
+  "config": {
+    "model": "hf",
+    "model_args": {
+      "pretrained": "C:\\Users\\pksiam\\mg_prueba\\repo\\resultados\\cauce_ngramas\\cauce_engram_s101\\ck_100",
+      "prefix_token_id": 1,
+      "dtype": "bfloat16",
+      "trust_remote_code": true
+    },
+    "model_num_parameters": 122280338,
+    "model_dtype": "torch.bfloat16",
+    "model_revision": "main",
+    "model_sha": "",
+    "batch_size": "16",
+    "batch_sizes": [],
+    "device": "cuda:0",
+    "use_cache": null,
+    "limit": null,
+    "bootstrap_iters": 100000,
+    "gen_kwargs": {},
+    "random_seed": 0,
+    "numpy_seed": 1234,
+    "torch_seed": 1234,
+    "fewshot_seed": 1234
+  },
+  "git_hash": "835929b",
+  "date": 1798579136.4337077,
+  "pretty_env_info": "PyTorch version: 2.16.0+cu132\nIs debug build: False\nCUDA used to build PyTorch: 13.2\nROCm SDK used to build PyTorch: N/A\nHIP used to build PyTorch: N/A\n\nOS: Microsoft Windows 11 Pro (10.0.26300 64 bits)\nGCC version: (MinGW-W64 x86_64-ucrt-posix-seh, built by Brecht Sanders, r8) 13.2.0\r\nClang version: Could not collect\nCMake version: version 3.29.2\nLibc version: N/A\n\nPython version: 3.12.10 (tags/v3.12.10:0cc8128, Apr  8 2025, 12:21:36) [MSC v.1943 64 bit (AMD64)] (64-bit runtime)\nPython platform: Windows-11-10.0.26300-SP0\nIs CUDA available: True\nCUDA runtime version: 12.9.41\r\nCUDA_MODULE_LOADING set to: \nGPU models and configuration: GPU 0: NVIDIA GeForce RTX 5090\nNvidia driver version: Could not collect\ncuDNN version: Could not collect\nIs XPU available: False\nHIP runtime version: N/A\nMIOpen runtime version: N/A\nIs XNNPACK available: False\nCaching allocator config: N/A\n\nCPU:\nName: Intel(R) Core(TM) i7-14700KF\nManufacturer: GenuineIntel\nFamily: 198\nArchitecture: 9\nProcessorType: 3\nDeviceID: CPU0\nCurrentClockSpeed: 3400\nMaxClockSpeed: 3400\nL2CacheSize: 28672\nL2CacheSpeed: None\nRevision: None\n\nVersions of relevant libraries:\n[pip3] numpy==2.6.0\n[pip3] nvidia-cublas==13.4.1.3\n[pip3] nvidia-cuda-cupti==13.2.86\n[pip3] nvidia-cuda-nvrtc==13.2.86\n[pip3] nvidia-cuda-runtime==13.2.86\n[pip3] nvidia-cudnn-cu13==9.28.1.4\n[pip3] nvidia-cufft==12.2.0.57\n[pip3] nvidia-curand==10.4.2.66\n[pip3] nvidia-cusolver==12.2.0.11\n[pip3] nvidia-cusparse==12.7.10.12\n[pip3] nvidia-cusparselt-cu13==0.8.1.post1\n[pip3] nvidia-nvjitlink==13.5.79\n[pip3] nvidia-nvtx==13.2.86\n[pip3] torch==2.16.0+cu132\n[conda] Could not collect",
+  "transformers_version": "4.57.6",
+  "lm_eval_version": "0.4.13",
+  "upper_git_hash": null,
+  "tokenizer_pad_token": [
+    "<eos>",
+    "1"
+  ],
+  "tokenizer_eos_token": [
+    "<eos>",
+    "1"
+  ],
+  "tokenizer_bos_token": [
+    "<bos>",
+    "0"
+  ],
+  "eot_token_id": 1,
+  "max_length": 1000,
+  "task_hashes": {},
+  "model_source": "hf",
+  "model_name": "C:\\Users\\pksiam\\mg_prueba\\repo\\resultados\\cauce_ngramas\\cauce_engram_s101\\ck_100",
+  "model_name_sanitized": "C__Users__pksiam__mg_prueba__repo__resultados__cauce_ngramas__cauce_engram_s101__ck_100",
+  "system_instruction": null,
+  "system_instruction_sha": null,
+  "fewshot_as_multiturn": null,
+  "chat_template": null,
+  "chat_template_sha": null,
+  "total_evaluation_time_seconds": "29.241504500154406"
+}

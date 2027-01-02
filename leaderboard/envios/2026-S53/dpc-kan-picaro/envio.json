@@ -1,0 +1,99 @@
+{
+ "nombre": "dpc-kan-picaro",
+ "autores": [
+  "EduardGilM"
+ ],
+ "semana": "2026-S53",
+ "base": "baseline",
+ "aporta": "Fusión DPC-KAN-Pícaro (16L d=640: 4 DPCNetV3Mixer + 12 GQA-5, ROSA trigrama L0, 36.864 splines KAN de 7 nudos en FP32, puntero de copia de 2 cabezas + continuación 1..4-gram, doble tabla coprima de bigramas, NorMuon V4 y ponderación progresiva suave) que alcanza 1,0205 BPB.",
+ "cambios": [
+  "Backbone híbrido 16L d=640 (ffn=2304): 12 capas GQA-5 (10 cabezas Q, 5 KV) con XSA, Gated Attention, Value Residual, U-Net skips y CanonConv (k=4, reinicio en EOS) intercaladas con 4 capas DPCNetV3Mixer (0, 4, 8, 12; 8×64 DeltaProductR2V2 + 128 AxisWrite + caché VerifiedPKMCache LRU-816), combinando PR #81/#82 y PR #88.",
+  "Lector causal de trigramas estilo ROSA en la capa 0 (CausalTrigramReader, ventana W=1000, tope 0,5) con aislamiento estricto intradocumento por EOS (PR #88).",
+  "Activaciones FFN con 36.864 splines cuadráticas C¹ de 7 nudos (0, ±0,6, ±1,5, ±3,0; 331.776 coeficientes en FP32) en las 16 capas (PR #89/#90).",
+  "Entrada con lag+lag2 y doble tabla coprima de bigramas sin colisiones (65521×32 + 65519×32); mezcla de salida en 3 ramas: generación (z_loss=1e-4, calibración afín), puntero de copia causal de 2 cabezas con null-key, enrutamiento contextual, temperaturas aprendidas y features de sufijo, y continuación exacta 1..4-gram.",
+  "Optimizador NorMuon V4 con ortogonalización dividida (QKV y Q/K1/K2/V1/V2 en DPCNet, 5 NS, Cautious WD) + AdamW, lote 32 (15.625 pasos, 500 M tokens), schedule 1-sqrt WSD (decay 25 %), EMA=0,005 y rampa progresiva suave de pérdida por idioma/dominio (55 % inicial, lang_alpha=0,45, byte_lang_beta=0,35, wiki_boost=1,30)."
+ ],
+ "codigo": "https://github.com/EduardGilM/parametro-golfo/commit/c7946b86138c9a58400e0bf6b6a911711e0736dd",
+ "pesos": {
+  "repo": "EduardGM/dpc-kan-picaro-minigolfo-s101",
+  "revision": "dfcb7d372f426e91464bf1c1866ec79fe58cd9dc"
+ },
+ "parametros": {
+  "totales": 98178008,
+  "activos": 97850328
+ },
+ "tokens": 500000000,
+ "flops": 296424125999125000,
+ "como_se_cuentan_los_flops": "Auditoría entera conservadora (dpc_kan_picaro/audit.py): 296.424.125.999.125.000 FLOPs (margen 1,192 % bajo 3e17; supera tanto 6ND de entrenables 2,9355e17 como 6ND con buffers 2,9453e17). Los pesos safetensors contienen 97.850.328 parámetros entrenables (83.171.992 activos excluyendo filas inactivas de lookups) más 327.680 buffers ortogonales fijos de VerifiedPKMCache (98.178.008 totales). Se cobra 3× el pase directo sin descuentos por BF16: todas las multiplicaciones lineales, atención causal (12 capas), reservas completas de DPCNet en 4 capas (Conv4, WY R=2, centroides PKM completos, AxisWrite), 56 ops/canal para las 36.864 splines de 7 nudos, CanonConv, normas/RoPE/XSA/puertas, puntero de 2 cabezas y rama de sufijo, entropía cruzada + z_loss, reserva entera de ROSA capa 0 (64·W), iteraciones Newton-Schulz de NorMuon V4, AdamW, EMA y recorte de gradiente.",
+ "semilla": 101,
+ "revision_datos": "afaac338583a34e7437504a26f2bfb12f7424285",
+ "gpu": "NVIDIA H200",
+ "horas_gpu": 0.7497,
+ "tokens_por_s": 185252.3,
+ "vram_max_gb": 43.65,
+ "hiperparametros": {
+  "receta": "dpc4_kan_rosa_2h",
+  "capas": 16,
+  "capas_dpcnet": [
+   0,
+   4,
+   8,
+   12
+  ],
+  "capas_rosa_trigrama": [
+   0
+  ],
+  "ancho": 640,
+  "cabezas_q": 10,
+  "cabezas_kv": 5,
+  "ffn": 2304,
+  "activacion_ffn": "spline7 (36.864 splines cuadráticas C¹ de 7 nudos en FP32)",
+  "canon_conv": true,
+  "canon_kernel": 4,
+  "unet_skips": true,
+  "xsa": true,
+  "gated_attention": true,
+  "value_residual": true,
+  "lag2": true,
+  "dual_bigrams": "65521x32 + 65519x32",
+  "cabezas_copia": 2,
+  "pointer_null_key": true,
+  "suffix_branch": true,
+  "logit_calib": true,
+  "z_loss_weight": 0.0001,
+  "lote": 32,
+  "pasos": 15625,
+  "contexto": 1000,
+  "optimizador": "NorMuon V4 (Split QKV y Split DPCNet Q/K1/K2/V1/V2, Cautious WD) + AdamW",
+  "lr": {
+   "muon": 0.01,
+   "tokens": 0.007,
+   "pairs": 0.006,
+   "head": 0.0014,
+   "spline": 0.003,
+   "dpc_aux": 0.002,
+   "scalar": 0.008
+  },
+  "wd": {
+   "muon": 0.02,
+   "head": 0.1,
+   "tokens_pairs_spline": 0.0
+  },
+  "ns_iters": 5,
+  "decay_shape": "sqrt",
+  "decay_frac": 0.25,
+  "floor": 0.03,
+  "ema_rate": 0.005,
+  "ponderacion_progresiva": {
+   "lang_ramp_frac": 0.55,
+   "lang_alpha": 0.45,
+   "byte_lang_beta": 0.35,
+   "wiki_boost": 1.3
+  }
+ },
+ "pesos_github": {
+  "publicacion": "https://github.com/EduardGilM/parametro-golfo/releases/tag/dpc-kan-picaro-minigolfo-s101",
+  "revision": "c7946b86138c9a58400e0bf6b6a911711e0736dd",
+  "sha256_archivo_de_sumas": "4ec5b29b103ed39f6bcc3b851518fa48eee0a1c6e1b1ad82bdc98b90ac19408b"
+ }
+}

@@ -1,0 +1,407 @@
+{
+  "results": {
+    "spanislm_bpb_es": {
+      "name": "spanislm_bpb_es",
+      "alias": "spanislm_bpb_es",
+      "sample_len": 159,
+      "word_perplexity,none": 43.928714248604834,
+      "word_perplexity_stderr,none": "N/A",
+      "byte_perplexity,none": 1.809622073762122,
+      "byte_perplexity_stderr,none": "N/A",
+      "bits_per_byte,none": 0.8556884325354858,
+      "bits_per_byte_stderr,none": "N/A"
+    },
+    "spanislm_bpb_ca": {
+      "name": "spanislm_bpb_ca",
+      "alias": "spanislm_bpb_ca",
+      "sample_len": 117,
+      "word_perplexity,none": 62.300260093640134,
+      "word_perplexity_stderr,none": "N/A",
+      "byte_perplexity,none": 1.9037007943669784,
+      "byte_perplexity_stderr,none": "N/A",
+      "bits_per_byte,none": 0.9288067473414992,
+      "bits_per_byte_stderr,none": "N/A"
+    },
+    "spanislm_bpb_gl": {
+      "name": "spanislm_bpb_gl",
+      "alias": "spanislm_bpb_gl",
+      "sample_len": 138,
+      "word_perplexity,none": 82.37743653937105,
+      "word_perplexity_stderr,none": "N/A",
+      "byte_perplexity,none": 1.97680426458503,
+      "byte_perplexity_stderr,none": "N/A",
+      "bits_per_byte,none": 0.9831700281270879,
+      "bits_per_byte_stderr,none": "N/A"
+    },
+    "spanislm_bpb_eu": {
+      "name": "spanislm_bpb_eu",
+      "alias": "spanislm_bpb_eu",
+      "sample_len": 186,
+      "word_perplexity,none": 414.7793724572351,
+      "word_perplexity_stderr,none": "N/A",
+      "byte_perplexity,none": 2.0802391088546117,
+      "byte_perplexity_stderr,none": "N/A",
+      "bits_per_byte,none": 1.0567493655454983,
+      "bits_per_byte_stderr,none": "N/A"
+    },
+    "spanislm_bpb_heldout": {
+      "alias": "spanislm_bpb_heldout",
+      "name": "spanislm_bpb_heldout"
+    }
+  },
+  "group_subtasks": {
+    "spanislm_bpb_heldout": [
+      "spanislm_bpb_es",
+      "spanislm_bpb_ca",
+      "spanislm_bpb_gl",
+      "spanislm_bpb_eu"
+    ]
+  },
+  "configs": {
+    "spanislm_bpb_ca": {
+      "task": "spanislm_bpb_ca",
+      "custom_dataset": "def load_bpb(**kwargs):\n    kwargs.pop(\"config_source\", None)\n    lang = kwargs.pop(\"lang\")\n    path = DATA / f\"bpb_{lang}.jsonl\"\n    if not path.exists():\n        raise FileNotFoundError(\n            f\"No encuentro {path}. Los ficheros del held-out congelado van en evals/bpb_heldout/data/.\"\n        )\n    ds = datasets.load_dataset(\"json\", data_files={\"test\": str(path)})\n    return ds\n",
+      "dataset_kwargs": {
+        "lang": "ca"
+      },
+      "test_split": "test",
+      "doc_to_text": "",
+      "doc_to_target": "{{text}}",
+      "unsafe_code": false,
+      "description": "",
+      "target_delimiter": "",
+      "fewshot_delimiter": "\n\n",
+      "fewshot_config": {
+        "sampler": "default",
+        "split": null,
+        "process_docs": null,
+        "fewshot_indices": null,
+        "samples": null,
+        "doc_to_text": "",
+        "doc_to_choice": null,
+        "doc_to_target": "{{text}}",
+        "gen_prefix": null,
+        "fewshot_delimiter": "\n\n",
+        "target_delimiter": ""
+      },
+      "num_fewshot": 0,
+      "metric_list": [
+        {
+          "metric": "bits_per_byte",
+          "aggregation": "bits_per_byte",
+          "higher_is_better": false
+        },
+        {
+          "metric": "byte_perplexity",
+          "aggregation": "weighted_perplexity",
+          "higher_is_better": false
+        },
+        {
+          "metric": "word_perplexity",
+          "aggregation": "weighted_perplexity",
+          "higher_is_better": false
+        }
+      ],
+      "output_type": "loglikelihood_rolling",
+      "repeats": 1,
+      "should_decontaminate": false,
+      "metadata": {
+        "version": 1.2,
+        "language": "ca",
+        "domain": "boletin_oficial+wikipedia",
+        "pretrained": "Mindcraft/picaro-v8/ck_100",
+        "prefix_token_id": 1,
+        "dtype": "float32",
+        "trust_remote_code": true,
+        "config_source": "evals/bpb_heldout/tasks/spanislm_bpb_ca.yaml"
+      }
+    },
+    "spanislm_bpb_es": {
+      "task": "spanislm_bpb_es",
+      "custom_dataset": "def load_bpb(**kwargs):\n    kwargs.pop(\"config_source\", None)\n    lang = kwargs.pop(\"lang\")\n    path = DATA / f\"bpb_{lang}.jsonl\"\n    if not path.exists():\n        raise FileNotFoundError(\n            f\"No encuentro {path}. Los ficheros del held-out congelado van en evals/bpb_heldout/data/.\"\n        )\n    ds = datasets.load_dataset(\"json\", data_files={\"test\": str(path)})\n    return ds\n",
+      "dataset_kwargs": {
+        "lang": "es"
+      },
+      "test_split": "test",
+      "doc_to_text": "",
+      "doc_to_target": "{{text}}",
+      "unsafe_code": false,
+      "description": "",
+      "target_delimiter": "",
+      "fewshot_delimiter": "\n\n",
+      "fewshot_config": {
+        "sampler": "default",
+        "split": null,
+        "process_docs": null,
+        "fewshot_indices": null,
+        "samples": null,
+        "doc_to_text": "",
+        "doc_to_choice": null,
+        "doc_to_target": "{{text}}",
+        "gen_prefix": null,
+        "fewshot_delimiter": "\n\n",
+        "target_delimiter": ""
+      },
+      "num_fewshot": 0,
+      "metric_list": [
+        {
+          "metric": "bits_per_byte",
+          "aggregation": "bits_per_byte",
+          "higher_is_better": false
+        },
+        {
+          "metric": "byte_perplexity",
+          "aggregation": "weighted_perplexity",
+          "higher_is_better": false
+        },
+        {
+          "metric": "word_perplexity",
+          "aggregation": "weighted_perplexity",
+          "higher_is_better": false
+        }
+      ],
+      "output_type": "loglikelihood_rolling",
+      "repeats": 1,
+      "should_decontaminate": false,
+      "metadata": {
+        "version": 1.2,
+        "language": "es",
+        "domain": "boletin_oficial+wikipedia",
+        "pretrained": "Mindcraft/picaro-v8/ck_100",
+        "prefix_token_id": 1,
+        "dtype": "float32",
+        "trust_remote_code": true,
+        "config_source": "evals/bpb_heldout/tasks/spanislm_bpb_es.yaml"
+      }
+    },
+    "spanislm_bpb_eu": {
+      "task": "spanislm_bpb_eu",
+      "custom_dataset": "def load_bpb(**kwargs):\n    kwargs.pop(\"config_source\", None)\n    lang = kwargs.pop(\"lang\")\n    path = DATA / f\"bpb_{lang}.jsonl\"\n    if not path.exists():\n        raise FileNotFoundError(\n            f\"No encuentro {path}. Los ficheros del held-out congelado van en evals/bpb_heldout/data/.\"\n        )\n    ds = datasets.load_dataset(\"json\", data_files={\"test\": str(path)})\n    return ds\n",
+      "dataset_kwargs": {
+        "lang": "eu"
+      },
+      "test_split": "test",
+      "doc_to_text": "",
+      "doc_to_target": "{{text}}",
+      "unsafe_code": false,
+      "description": "",
+      "target_delimiter": "",
+      "fewshot_delimiter": "\n\n",
+      "fewshot_config": {
+        "sampler": "default",
+        "split": null,
+        "process_docs": null,
+        "fewshot_indices": null,
+        "samples": null,
+        "doc_to_text": "",
+        "doc_to_choice": null,
+        "doc_to_target": "{{text}}",
+        "gen_prefix": null,
+        "fewshot_delimiter": "\n\n",
+        "target_delimiter": ""
+      },
+      "num_fewshot": 0,
+      "metric_list": [
+        {
+          "metric": "bits_per_byte",
+          "aggregation": "bits_per_byte",
+          "higher_is_better": false
+        },
+        {
+          "metric": "byte_perplexity",
+          "aggregation": "weighted_perplexity",
+          "higher_is_better": false
+        },
+        {
+          "metric": "word_perplexity",
+          "aggregation": "weighted_perplexity",
+          "higher_is_better": false
+        }
+      ],
+      "output_type": "loglikelihood_rolling",
+      "repeats": 1,
+      "should_decontaminate": false,
+      "metadata": {
+        "version": 1.2,
+        "language": "eu",
+        "domain": "boletin_oficial+wikipedia",
+        "pretrained": "Mindcraft/picaro-v8/ck_100",
+        "prefix_token_id": 1,
+        "dtype": "float32",
+        "trust_remote_code": true,
+        "config_source": "evals/bpb_heldout/tasks/spanislm_bpb_eu.yaml"
+      }
+    },
+    "spanislm_bpb_gl": {
+      "task": "spanislm_bpb_gl",
+      "custom_dataset": "def load_bpb(**kwargs):\n    kwargs.pop(\"config_source\", None)\n    lang = kwargs.pop(\"lang\")\n    path = DATA / f\"bpb_{lang}.jsonl\"\n    if not path.exists():\n        raise FileNotFoundError(\n            f\"No encuentro {path}. Los ficheros del held-out congelado van en evals/bpb_heldout/data/.\"\n        )\n    ds = datasets.load_dataset(\"json\", data_files={\"test\": str(path)})\n    return ds\n",
+      "dataset_kwargs": {
+        "lang": "gl"
+      },
+      "test_split": "test",
+      "doc_to_text": "",
+      "doc_to_target": "{{text}}",
+      "unsafe_code": false,
+      "description": "",
+      "target_delimiter": "",
+      "fewshot_delimiter": "\n\n",
+      "fewshot_config": {
+        "sampler": "default",
+        "split": null,
+        "process_docs": null,
+        "fewshot_indices": null,
+        "samples": null,
+        "doc_to_text": "",
+        "doc_to_choice": null,
+        "doc_to_target": "{{text}}",
+        "gen_prefix": null,
+        "fewshot_delimiter": "\n\n",
+        "target_delimiter": ""
+      },
+      "num_fewshot": 0,
+      "metric_list": [
+        {
+          "metric": "bits_per_byte",
+          "aggregation": "bits_per_byte",
+          "higher_is_better": false
+        },
+        {
+          "metric": "byte_perplexity",
+          "aggregation": "weighted_perplexity",
+          "higher_is_better": false
+        },
+        {
+          "metric": "word_perplexity",
+          "aggregation": "weighted_perplexity",
+          "higher_is_better": false
+        }
+      ],
+      "output_type": "loglikelihood_rolling",
+      "repeats": 1,
+      "should_decontaminate": false,
+      "metadata": {
+        "version": 1.2,
+        "language": "gl",
+        "domain": "boletin_oficial+wikipedia",
+        "pretrained": "Mindcraft/picaro-v8/ck_100",
+        "prefix_token_id": 1,
+        "dtype": "float32",
+        "trust_remote_code": true,
+        "config_source": "evals/bpb_heldout/tasks/spanislm_bpb_gl.yaml"
+      }
+    }
+  },
+  "versions": {
+    "spanislm_bpb_ca": 1.2,
+    "spanislm_bpb_es": 1.2,
+    "spanislm_bpb_eu": 1.2,
+    "spanislm_bpb_gl": 1.2,
+    "spanislm_bpb_heldout": "1.2"
+  },
+  "n-shot": {
+    "spanislm_bpb_ca": 0,
+    "spanislm_bpb_es": 0,
+    "spanislm_bpb_eu": 0,
+    "spanislm_bpb_gl": 0,
+    "spanislm_bpb_heldout": 0
+  },
+  "higher_is_better": {
+    "spanislm_bpb_ca": {
+      "bits_per_byte": false,
+      "byte_perplexity": false,
+      "word_perplexity": false
+    },
+    "spanislm_bpb_es": {
+      "bits_per_byte": false,
+      "byte_perplexity": false,
+      "word_perplexity": false
+    },
+    "spanislm_bpb_eu": {
+      "bits_per_byte": false,
+      "byte_perplexity": false,
+      "word_perplexity": false
+    },
+    "spanislm_bpb_gl": {
+      "bits_per_byte": false,
+      "byte_perplexity": false,
+      "word_perplexity": false
+    },
+    "spanislm_bpb_heldout": {
+      "bits_per_byte": false,
+      "byte_perplexity": false,
+      "word_perplexity": false
+    }
+  },
+  "n-samples": {
+    "spanislm_bpb_es": {
+      "original": 159,
+      "effective": 159
+    },
+    "spanislm_bpb_ca": {
+      "original": 117,
+      "effective": 117
+    },
+    "spanislm_bpb_gl": {
+      "original": 138,
+      "effective": 138
+    },
+    "spanislm_bpb_eu": {
+      "original": 186,
+      "effective": 186
+    }
+  },
+  "config": {
+    "model": "hf",
+    "model_args": {
+      "pretrained": "Mindcraft/picaro-v8/ck_100",
+      "prefix_token_id": 1,
+      "dtype": "float32",
+      "trust_remote_code": true
+    },
+    "model_num_parameters": 717073089,
+    "model_dtype": "torch.float32",
+    "model_revision": "main",
+    "model_sha": "",
+    "batch_size": "16",
+    "batch_sizes": [],
+    "device": "cuda:0",
+    "use_cache": null,
+    "limit": null,
+    "bootstrap_iters": 100000,
+    "gen_kwargs": {},
+    "random_seed": 0,
+    "numpy_seed": 1234,
+    "torch_seed": 1234,
+    "fewshot_seed": 1234
+  },
+  "git_hash": "1dc2be8",
+  "date": 1798765979.5597064,
+  "pretty_env_info": "PyTorch version: 2.16.0+cu132\nIs debug build: False\nCUDA used to build PyTorch: 13.2\nROCm SDK used to build PyTorch: N/A\nHIP used to build PyTorch: N/A\n\nOS: Ubuntu 24.04.5 LTS (aarch64)\nGCC version: (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0\nClang version: Could not collect\nCMake version: version 3.28.3\nLibc version: glibc-2.39\n\nPython version: 3.12.3 (main, Aug 31 2026, 10:18:26) [GCC 13.3.0] (64-bit runtime)\nPython platform: Linux-7.0.0-1024-nvidia-aarch64-with-glibc2.39\nIs CUDA available: True\nCUDA runtime version: Could not collect\nCUDA_MODULE_LOADING set to: \nGPU models and configuration: GPU 0: NVIDIA GB10\nNvidia driver version: 580.178.04\ncuDNN version: Could not collect\nIs XPU available: False\nHIP runtime version: N/A\nMIOpen runtime version: N/A\nIs XNNPACK available: False\nCaching allocator config: N/A\n\nCPU:\nArchitecture:                            aarch64\nCPU op-mode(s):                          64-bit\nByte Order:                              Little Endian\nCPU(s):                                  20\nOn-line CPU(s) list:                     0-19\nVendor ID:                               ARM\nModel name:                              Cortex-X925\nModel:                                   1\nThread(s) per core:                      1\nCore(s) per socket:                      10\nSocket(s):                               1\nStepping:                                r0p1\nFrequency boost:                         disabled\nCPU(s) scaling MHz:                      100%\nCPU max MHz:                             3900.0000\nCPU min MHz:                             1378.0000\nBogoMIPS:                                2000.00\nFlags:                                   fp asimd evtstrm aes pmull sha1 sha2 crc32 atomics fphp asimdhp cpuid asimdrdm jscvt fcma lrcpc dcpop sha3 sm3 sm4 asimddp sha512 sve asimdfhm dit uscat ilrcpc flagm sb paca pacg dcpodp sve2 sveaes svepmull svebitperm svesha3 svesm4 flagm2 frint svei8mm svebf16 i8mm bf16 dgh bti ecv afp wfxt\nModel name:                              Cortex-A725\nModel:                                   1\nThread(s) per core:                      1\nCore(s) per socket:                      10\nSocket(s):                               1\nStepping:                                r0p1\nCPU(s) scaling MHz:                      100%\nCPU max MHz:                             2808.0000\nCPU min MHz:                             338.0000\nBogoMIPS:                                2000.00\nFlags:                                   fp asimd evtstrm aes pmull sha1 sha2 crc32 atomics fphp asimdhp cpuid asimdrdm jscvt fcma lrcpc dcpop sha3 sm3 sm4 asimddp sha512 sve asimdfhm dit uscat ilrcpc flagm sb paca pacg dcpodp sve2 sveaes svepmull svebitperm svesha3 svesm4 flagm2 frint svei8mm svebf16 i8mm bf16 dgh bti ecv afp wfxt\nL1d cache:                               1.3 MiB (20 instances)\nL1i cache:                               1.3 MiB (20 instances)\nL2 cache:                                25 MiB (20 instances)\nL3 cache:                                24 MiB (2 instances)\nNUMA node(s):                            1\nNUMA node0 CPU(s):                       0-19\nVulnerability Gather data sampling:      Not affected\nVulnerability Ghostwrite:                Not affected\nVulnerability Indirect target selection: Not affected\nVulnerability Itlb multihit:             Not affected\nVulnerability L1tf:                      Not affected\nVulnerability Mds:                       Not affected\nVulnerability Meltdown:                  Not affected\nVulnerability Mmio stale data:           Not affected\nVulnerability Old microcode:             Not affected\nVulnerability Reg file data sampling:    Not affected\nVulnerability Retbleed:                  Not affected\nVulnerability Spec rstack overflow:      Not affected\nVulnerability Spec store bypass:         Mitigation; Speculative Store Bypass disabled via prctl\nVulnerability Spectre v1:                Mitigation; __user pointer sanitization\nVulnerability Spectre v2:                Mitigation; CSV2, BHB\nVulnerability Srbds:                     Not affected\nVulnerability Tsa:                       Not affected\nVulnerability Tsx async abort:           Not affected\nVulnerability Vmscape:                   Not affected\n\nVersions of relevant libraries:\n[pip3] numpy==2.6.0\n[pip3] nvidia-cublas==13.4.3.11\n[pip3] nvidia-cuda-cupti==13.2.86\n[pip3] nvidia-cuda-nvrtc==13.2.86\n[pip3] nvidia-cuda-runtime==13.2.86\n[pip3] nvidia-cudnn-cu13==9.28.1.4\n[pip3] nvidia-cufft==12.2.0.57\n[pip3] nvidia-cusolver==12.2.0.11\n[pip3] nvidia-cusparse==12.7.10.12\n[pip3] nvidia-cusparselt-cu13==0.8.1.post1\n[pip3] nvidia-nccl-cu13==2.32.3\n[pip3] nvidia-nvjitlink==13.5.79\n[pip3] nvidia-nvtx==13.2.86\n[pip3] torch==2.16.0\n[pip3] triton==3.9.0\n[conda] Could not collect",
+  "transformers_version": "4.57.6",
+  "lm_eval_version": "0.4.13",
+  "upper_git_hash": null,
+  "tokenizer_pad_token": [
+    "<eos>",
+    "1"
+  ],
+  "tokenizer_eos_token": [
+    "<eos>",
+    "1"
+  ],
+  "tokenizer_bos_token": [
+    "<bos>",
+    "0"
+  ],
+  "eot_token_id": 1,
+  "max_length": 1000,
+  "task_hashes": {},
+  "model_source": "hf",
+  "model_name": "Mindcraft/picaro-v8/ck_100",
+  "model_name_sanitized": "__home__arthur__pg_train__v8_runs__PICARO_V8_2027_INNER3__ck_100",
+  "system_instruction": null,
+  "system_instruction_sha": null,
+  "fewshot_as_multiturn": null,
+  "chat_template": null,
+  "chat_template_sha": null,
+  "total_evaluation_time_seconds": "1110.508711706847"
+}

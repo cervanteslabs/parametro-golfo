@@ -1,0 +1,101 @@
+{
+  "nombre": "picaro-v8",
+  "autores": [
+    "ArthurOstapenko"
+  ],
+  "semana": "2026-S53",
+  "base": "#303",
+  "aporta": "Extensión de post-entrenamiento sin reentrenar el tronco sobre picaro-v7-2027 (#303) dentro del límite de 3,0e17 FLOPs (2,9915e17 medidos por FlopCounterMode): adaptador documental causal a doble escala temporal (DT-CLDA, -0,264 mBPB OOF), copia morfológica con huecos Smith-Waterman (GBMC) + 5 rasgos intra-documento + refinador competitivo 2L/18ch de 4 pliegues (EG-CLR V2, -1,301 mBPB OOF; 0,9364 BPB en 1 pasada) y mezcla interna de 3 rutas MoE (Inner3, receta de #304/#307): 0,9360 BPB (0,936021).",
+  "cambios": [
+    "Conserva intactos los cortes causales ck_010..ck_075 de picaro-v6-s101 / picaro-v7-2027 (0 filas extra) y calibra ck_100 estrictamente sobre las mismas 4.000 filas secuenciales consecutivas de época 2 [258.400, 262.400) dentro del tramo 4 (filas_repetidas=262.400) con tablas disjuntas sin tramo 4 (L4, hdcm_no_L4, prefijo_500000_no_L4) antes del intercambio sin pérdida a [0, 500.000).",
+    "Añade DT-CLDA (Dual-Timescale Closed-Loop Document Adapter, 489.820 params/pliegue, ensamble 4-fold, 0,1062 PF medidos por FlopCounterMode, -0,264 mBPB OOF en 4/4 idiomas): pesos rápidos causales acoplados en escalas disjuntas rápida A_f in [0,50, 0,88] y lenta A_s in [0,94, 0,998] con centrado de media cero, contracción de Lyapunov ||M_t||_2 < 1, resolución exacta por bloques C=64 mediante solve_triangular con reinicios exactos en <eos> y compuerta PE-Gate basada en apalancamiento ridge.",
+    "Añade GBMC (alineamiento semi-local Smith-Waterman en banda W=12 sobre vistas canon y stem4 con Softmax-1, 0 params) + 5 rasgos estrictamente causales de entidad intra-documento (in_doc_seen, in_doc_cnt, in_doc_recency, in_doc_canon_seen, in_doc_bigram_hit) e inyección de candidatos de memoria de frases en la cohorte Top-48 (Recall@48 88,03 % -> 88,17 %), alimentando un refinador EG-CLR V2 de 2 capas (d_r=64, 4 cabezas, 18 canales de procedencia, 182.586 params/pliegue, ensamble de 4 pliegues con conservación exacta de LSE, 1,1977 PF medidos, -1,301 mBPB OOF en 4/4 idiomas): 0,9364 BPB en una sola pasada (ES 0,8560, CA 0,9293, GL 0,9838, EU 1,0572).",
+    "Integra la mezcla fija de 3 rutas de expertos MoE de @VictorUceda (#304/#305/#306/#307: 0,5*top-6 + 0,25*6->7 + 0,25*top-7, 0 parámetros y 0,00 PF extra) directamente dentro de _base_dist_full_v6 (Inner3) junto a un bucle per-experto FP32 ordenado 13,7x más rápido, ejecutando r3..r7, HDCM-Fusion, OGRD-Phrase, DT-CLDA, GBMC y EG-CLR V2 una sola vez sobre la distribución neuronal combinada: 0,9360 BPB (0,936021; ES 0,8557, CA 0,9288, GL 0,9832, EU 1,0567, -1,004 mBPB vs #303 y -3,257 mBPB vs #291)."
+  ],
+  "codigo": "https://github.com/ArthurOstapenko/parametro-golfo/commit/875635afece75e1681ba74fb12c6f4dc94a477a8",
+  "pesos": {
+    "repo": "Mindcraft/picaro-v8",
+    "revision": "ae0d9b433b184d23a78885e857457b1af3abc0a6"
+  },
+  "parametros": {
+    "totales": 2849698753,
+    "activos": 68012375
+  },
+  "tokens": 762400000,
+  "filas_repetidas": 262400,
+  "flops": 299153907482631813,
+  "como_se_cuentan_los_flops": "Suma exacta y conservadora medida con torch.utils.flop_counter.FlopCounterMode de: (1) entrenamiento conjunto desde cero del tronco picaro-v6-s101 = 2,97218e17 FLOPs (758.400 filas = 500.000 distintas + 258.400 repetidas), más (2) post-entrenamiento sobre las 4.000 filas secuenciales consecutivas [258.400, 262.400) = 1,9359e15 FLOPs: pasada forward compartida de caché sobre 4.000 filas (0,5225 PF), CV 4-fold de HDCM-Fusion y OGRD-Phrase (0,0088 PF), CV 4-fold de DT-CLDA (3 épocas, 2,94M FLOPs/tok medidos = 0,1062 PF), ablación rechazada CBPR incluida conservadoramente (0,1008 PF) y CV 4-fold de EG-CLR V2 (2 capas d_r=64, 5 épocas, 49.883.362 tokens activos x 24,01M FLOPs/tok medidos = 1,1977 PF; 0 FLOPs de reajuste final al usar ensamble directo de los 4 pliegues). Total = 2,99154e17 <= 3,00e17 FLOPs (+0,85 PF de margen). La mezcla interna de rutas MoE Inner3 (receta fija de #304/#307) no añade parámetros ni pasos de entrenamiento. `parametros.totales` (2.849.698.753) suma todos los elementos exactos de los 3 shards safetensors de `ck_100`.",
+  "semilla": 101,
+  "revision_datos": "afaac338583a34e7437504a26f2bfb12f7424285",
+  "gpu": "NVIDIA B200 / NVIDIA GB10",
+  "horas_gpu": 2.63,
+  "tokens_por_s": 172150.6,
+  "vram_max_gb": 119.68,
+  "hiperparametros": {
+    "filas_distintas": 500000,
+    "filas_repetidas": 262400,
+    "filas_calibracion_secuencial": 4000,
+    "rango_calibracion_secuencial": [
+      258400,
+      262400
+    ],
+    "epocas": 1.5248,
+    "capas": 18,
+    "d_model": 512,
+    "attn_dim": 384,
+    "cabezas_q": 6,
+    "cabezas_kv": 2,
+    "head_dim": 64,
+    "clean_clb_streams": 2,
+    "value_embeds": 2,
+    "moe_experts": 128,
+    "moe_topk": 6,
+    "moe_expert_dim": 160,
+    "moe_shared_dim": 576,
+    "contexto": 1000,
+    "batch": 48,
+    "pasos_tronco": 15800,
+    "ck100_interp_ck075_alpha": 0.2,
+    "hdcm_raw_orders": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+    ],
+    "hdcm_canon_orders": [
+      3,
+      4,
+      5,
+      6
+    ],
+    "hdcm_support_k": 24,
+    "hdcm_params": 5973,
+    "ogrd_phrase_params": 20,
+    "dtclda_heads": 4,
+    "dtclda_dk": 24,
+    "dtclda_dv": 48,
+    "dtclda_chunk_size": 64,
+    "dtclda_params_per_fold": 489820,
+    "dtclda_ensemble_members": 4,
+    "gbmc_window": 12,
+    "gbmc_views": [
+      "canon",
+      "stem4"
+    ],
+    "indoc_cohort_features": 5,
+    "egclr_v2_cohort_k": 48,
+    "egclr_v2_layers": 2,
+    "egclr_v2_d_r": 64,
+    "egclr_v2_heads": 4,
+    "egclr_v2_ev_channels": 18,
+    "egclr_v2_params_per_fold": 182586,
+    "egclr_v2_ensemble_members": 4,
+    "egclr_v2_exact_lse_invariance": true,
+    "inner_route_blend": "0.5*top6 + 0.25*swap6to7 + 0.25*top7",
+    "utf8_dfa_states": 12,
+    "entrenables": 717073089
+  }
+}

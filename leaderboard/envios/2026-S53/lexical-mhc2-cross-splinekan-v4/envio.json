@@ -1,0 +1,93 @@
+{
+ "nombre": "lexical-mhc2-cross-splinekan-v4",
+ "autores": [
+  "EduardGilM"
+ ],
+ "semana": "2026-S53",
+ "base": "baseline",
+ "aporta": "Lexical mHC2 Cross-SplineKAN v4 une transporte residual doblemente estocástico de dos corrientes (mHC2), splines cruzadas temporales limpias en EOS, banco léxico compacto con atención local rotatoria, puntero de copia causal con sufijos exactos y Headwise-64 QKV NorMuon (NS=3).",
+ "cambios": [
+  "12 bloques independientes (ancho 704, 11 cabezas de 64, FFN 2.528) con transporte residual de dos corrientes mHC2 mediante matrices 2x2 exactamente doblemente estocásticas.",
+  "30.336 splines cuadráticas C¹ de 5 nudos (0, ±0,6, ±1,5) en FP32 inicializadas en prior par z²/√2 con producto cruzado temporal filtrado por delimitador EOS (cross_spline).",
+  "Convolución causal de 3 pasos con máscara EOS, desplazamientos locales en espacio rotado (100 % FlashAttention SDPA causal), QK-Norm, value residuals y puerta sigmoide por cabeza.",
+  "Banco léxico compacto sin colisiones en unigramas previos (131.072 bigramas + 16.384 prev + 16.384 older de dim. 96) con puerta sigmoide (-21,8 M parámetros respecto a kan_v3) y spline residual de 7 nudos antes de readout.",
+  "Cabeza de copia causal intradocumento de 2 cabezas con coincidencia exacta de sufijos (r=1..3), caché empírica de continuaciones y spline delta3 de evidencia.",
+  "Optimizador Headwise-64 QKV NorMuon (3 iteraciones Newton-Schulz, normalización de varianza por filas y cautious decay 0,05) + AdamW con warmups rápidos por grupo y betas (0,8, 0,999) en readout; 7.812 pasos (499,97 M tokens) bajo 3 × 10¹⁷ FLOPs."
+ ],
+ "codigo": "https://github.com/cervanteslabs/parametro-golfo/commit/6c388bf797c44497e781188315a645a8ae03f74e",
+ "pesos": {
+  "repo": "EduardGM/lexical-mhc2-cross-splinekan-v4-minigolfo-s101",
+  "revision": "9949d6dcc5c395549e9c8ff598344278820cf3b2"
+ },
+ "parametros": {
+  "totales": 106280287,
+  "activos": 79018303
+ },
+ "tokens": 499968000,
+ "flops": 299630188659999456,
+ "como_se_cuentan_los_flops": "Contabilidad entera conservadora (kan_v4/audit.py): 2 FLOPs por MAC y factor 3x sobre el pase directo para incluir retropropagación, sin descuentos por BF16. Cobra proyecciones de atención, QK y AV como matriz cuadrada completa T², softmax/máscara, RMSNorm/RoPE/residuales, proyecciones FFN, splines cruzadas (57*m), convolución causal con máscara EOS, transporte mHC2 completo (proyección dinámica, mezcla 2x2 y colapso), puerta por cabeza, desplazamientos rotatorios, spline de lectura kan_read, banco léxico con puerta, puntero de copia causal completo (sufijos r=1..3, caché y delta3), proyección a vocabulario, entropía cruzada, Newton-Schulz por cabeza (NS=3), escalares de Muon y AdamW, recorte de gradiente y margen auxiliar.",
+ "semilla": 101,
+ "revision_datos": "afaac338583a34e7437504a26f2bfb12f7424285",
+ "gpu": "NVIDIA H200",
+ "horas_gpu": 0.665202,
+ "tokens_por_s": 208779,
+ "vram_max_gb": 74.229,
+ "hiperparametros": {
+  "optimizador": "Headwise-64 QKV NorMuon (NS=3) + AdamW",
+  "lr": {
+   "normuon": 0.014,
+   "emb": 0.008,
+   "readout": 0.003,
+   "pairs": 0.003,
+   "aux": 0.002,
+   "kan_spline_cross": 0.003,
+   "scalar_mhc_local": 0.008
+  },
+  "warmups": {
+   "normuon": 75,
+   "readout": 10,
+   "emb_aux": 16,
+   "pairs": 20,
+   "kan_scalar": 25
+  },
+  "lote": 64,
+  "pasos": 7812,
+  "contexto": 1000,
+  "capas": 12,
+  "ancho": 704,
+  "cabezas": 11,
+  "ffn": 2528,
+  "mhc_corrientes": 2,
+  "kan_nudos": [
+   -1.5,
+   -0.6,
+   0.0,
+   0.6,
+   1.5
+  ],
+  "kan_init": "prior par z^2/sqrt(2)",
+  "kan_precision": "FP32",
+  "conv_causal": "3 pasos con máscara EOS",
+  "banco_lexico": "131072 bigramas + 16384 prev + 16384 older (dim 96) con puerta sigmoide",
+  "cabezas_copia": "2 cabezas + sufijos exactos r=1..3 + caché + delta3",
+  "precision": "BF16 (splines, transporte mHC2 y pérdida en FP32)",
+  "schedule": "Warmup lineal por grupo y caída lineal en el 60 % final hasta el 1,5 % del máximo",
+  "clip_norm": 1.0,
+  "muon_ns_steps": 3,
+  "betas_adamw": {
+   "general": [
+    0.9,
+    0.95
+   ],
+   "readout": [
+    0.8,
+    0.999
+   ]
+  }
+ },
+ "pesos_github": {
+  "publicacion": "https://github.com/EduardGilM/parametro-golfo/releases/tag/lexical-mhc2-cross-splinekan-v4-minigolfo-s101",
+  "revision": "6c388bf797c44497e781188315a645a8ae03f74e",
+  "sha256_archivo_de_sumas": "374720eb9dd0622f3d71d654d1425de8c7df4aec8e771706a6d51323b68e729e"
+ }
+}

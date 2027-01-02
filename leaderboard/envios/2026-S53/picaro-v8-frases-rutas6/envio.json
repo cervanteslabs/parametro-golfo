@@ -1,0 +1,148 @@
+{
+ "nombre": "picaro-v8-frases-rutas6",
+ "autores": [
+  "Neorichi"
+ ],
+ "semana": "2026-S53",
+ "base": "#316",
+ "aporta": "Dos cambios de inferencia sobre picaro-v8 (#316), sin reentrenar nada ni ajustar ningún parámetro: la mezcla de 6 rutas de expertos (Inner6, receta «todas@0,5» de VictorUceda, #304) en lugar de las 3 de V8, y la capa de frases de CalvoSeko (#283/#284) en modo fijo, con 1.024 huecos, sobre la distribución final. Los pesos y los cortes ck_010..ck_075 son los de V8 byte a byte. BPB ponderado de 0,936021 a 0,935814.",
+ "cambios": [
+  "ck_100, Inner6: la mezcla interna de rutas MoE de V8 pasa de 3 rutas (0,5·top-6 + 0,25·6->7 + 0,25·top-7) a 6 (0,5·top-6 + 0,1·6->7 + 0,1·6->7 si el margen 6.º-7.º < 0,5 + 0,1·top-7 + 0,1·top-8 + 0,1·top-5), la receta «todas@0,5» del piloto de la #304. Se mezclan probabilidades y la pila final de V8 corre una vez. No añade parámetros.",
+  "ck_100, frases32: la capa de frases de la #284 en modo fijo (sin parámetros ajustados), con 1.024 huecos y profundidad 32, sobre la distribución final de V8. El índice de las 500.000 filas se reconstruye al cargar y se comprueba con la huella de la #284/#296 (d5337ee9…).",
+  "Prerregistro (10:13 UTC, antes del piloto y de cualquier examen): piloto de frases32 en ck_050 sobre 80 filas de entreno fuera del índice (-0,82 mBPB con 1.024 huecos, IC95 [-1,23, -0,49], mejoran las 4 lenguas), un único examen de e3 y envío solo si baja de 0,936596. Antes de los exámenes se anotaron tres cambios: los criterios de identidad y de la #149 pasan a referirse al ruido de V8, y no se reexaminan ck_010..ck_075 (sus bpb son los de la #316, mismos ficheros byte a byte).",
+  "Comprobaciones: identidad con el parche apagado (3,8e-6 en log-p, frente a 6,7e-6 de V8 contra sí mismo), prueba de la #149 (future 1,14e-5 frente a 9,5e-6 de V8; lote 7,6e-6; logsumexp 4,8e-7) y control x0: V8 examinado aquí da 0,936020825, frente a 0,936020601 en la #316.",
+  "Conserva intactos los cortes causales ck_010..ck_075 de picaro-v6-s101 / picaro-v7-2027 (0 filas extra) y calibra ck_100 estrictamente sobre las mismas 4.000 filas secuenciales consecutivas de época 2 [258.400, 262.400) dentro del tramo 4 (filas_repetidas=262.400) con tablas disjuntas sin tramo 4 (L4, hdcm_no_L4, prefijo_500000_no_L4) antes del intercambio sin pérdida a [0, 500.000).",
+  "Añade DT-CLDA (Dual-Timescale Closed-Loop Document Adapter, 489.820 params/pliegue, ensamble 4-fold, 0,1062 PF medidos por FlopCounterMode, -0,264 mBPB OOF en 4/4 idiomas): pesos rápidos causales acoplados en escalas disjuntas rápida A_f in [0,50, 0,88] y lenta A_s in [0,94, 0,998] con centrado de media cero, contracción de Lyapunov ||M_t||_2 < 1, resolución exacta por bloques C=64 mediante solve_triangular con reinicios exactos en <eos> y compuerta PE-Gate basada en apalancamiento ridge.",
+  "Añade GBMC (alineamiento semi-local Smith-Waterman en banda W=12 sobre vistas canon y stem4 con Softmax-1, 0 params) + 5 rasgos estrictamente causales de entidad intra-documento (in_doc_seen, in_doc_cnt, in_doc_recency, in_doc_canon_seen, in_doc_bigram_hit) e inyección de candidatos de memoria de frases en la cohorte Top-48 (Recall@48 88,03 % -> 88,17 %), alimentando un refinador EG-CLR V2 de 2 capas (d_r=64, 4 cabezas, 18 canales de procedencia, 182.586 params/pliegue, ensamble de 4 pliegues con conservación exacta de LSE, 1,1977 PF medidos, -1,301 mBPB OOF en 4/4 idiomas): 0,9364 BPB en una sola pasada (ES 0,8560, CA 0,9293, GL 0,9838, EU 1,0572).",
+  "Integra la mezcla fija de 3 rutas de expertos MoE de @VictorUceda (#304/#305/#306/#307: 0,5*top-6 + 0,25*6->7 + 0,25*top-7, 0 parámetros y 0,00 PF extra) directamente dentro de _base_dist_full_v6 (Inner3) junto a un bucle per-experto FP32 ordenado 13,7x más rápido, ejecutando r3..r7, HDCM-Fusion, OGRD-Phrase, DT-CLDA, GBMC y EG-CLR V2 una sola vez sobre la distribución neuronal combinada: 0,9360 BPB (0,936021; ES 0,8557, CA 0,9288, GL 0,9832, EU 1,0567, -1,004 mBPB vs #303 y -3,257 mBPB vs #291)."
+ ],
+ "codigo": "https://github.com/Neorichi/parametro-golfo/tree/f8fecca1932752f018d1af48af379e1b1fdfe029/experimentos/picaro-v8-frases-rutas6",
+ "pesos": {
+  "repo": "neorichi/minigolfo-picaro-v8-frases-rutas6",
+  "revision": "c7b34ceed3d2d5690b54d2123ad9477559407cb6"
+ },
+ "parametros": {
+  "totales": 2849698753,
+  "activos": 68012375
+ },
+ "tokens": 762492000,
+ "filas_repetidas": 262492,
+ "flops": 299177768732030725,
+ "como_se_cuentan_los_flops": "Los de picaro-v8 (PR #316). 299.153.907.482.631.813, más lo de este envío, medido con torch.utils.flop_counter.FlopCounterMode como mide V8 y con las mismas entradas de cada paso: piloto (ck_050 de V8, 80 filas 380.096–380.175, FlopCounterMode): 1.062937e+13; identidad (V8 dos veces y el parche apagado una, filas 258.400–258.401): 2.695327e+12; prueba de la PR #149 sobre E3 y sobre V8: 1.300916e+12; diagnóstico de la PR #149 (E3, E3 determinista y V8): 3.750252e+12; medida de FLOPs (V8, parche apagado y E3): 5.485382e+12. Añadido: 23.861.249.398.912. Total 299.177.768.732.030.725 <= 3e17 (cuenta exacta con enteros). El examen hace 6 pasadas de la red por documento: es inferencia y no se cuenta. La reconstrucción del índice de frases solo usa hash, ordenación y comparaciones con enteros. `tokens` y `filas_repetidas` suman a los de V8 las 92 pasadas de 1.000 tokens sobre filas de entreno: 80 del piloto, 6 de la identidad y 6 de la medida de FLOPs. Las pruebas de la PR #149 usan tokens aleatorios. Parámetros: los de V8; ni la mezcla de rutas ni la capa de frases en modo fijo añaden ninguno. Los activos se declaran como en V8 (ruta normal, top-6); la mezcla evalúa hasta 8 expertos por token y capa, y eso va en los FLOPs medidos.",
+ "semilla": 101,
+ "revision_datos": "afaac338583a34e7437504a26f2bfb12f7424285",
+ "gpu": "NVIDIA B200 / NVIDIA GB10 (picaro-v8) y NVIDIA RTX A6000 (piloto, comprobaciones y examen de este envío)",
+ "horas_gpu": 5.8835,
+ "tokens_por_s": 172150.6,
+ "vram_max_gb": 119.68,
+ "hiperparametros": {
+  "filas_distintas": 500000,
+  "filas_repetidas": 262400,
+  "filas_calibracion_secuencial": 4000,
+  "rango_calibracion_secuencial": [
+   258400,
+   262400
+  ],
+  "epocas": 1.5248,
+  "capas": 18,
+  "d_model": 512,
+  "attn_dim": 384,
+  "cabezas_q": 6,
+  "cabezas_kv": 2,
+  "head_dim": 64,
+  "clean_clb_streams": 2,
+  "value_embeds": 2,
+  "moe_experts": 128,
+  "moe_topk": 6,
+  "moe_expert_dim": 160,
+  "moe_shared_dim": 576,
+  "contexto": 1000,
+  "batch": 48,
+  "pasos_tronco": 15800,
+  "ck100_interp_ck075_alpha": 0.2,
+  "hdcm_raw_orders": [
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8
+  ],
+  "hdcm_canon_orders": [
+   3,
+   4,
+   5,
+   6
+  ],
+  "hdcm_support_k": 24,
+  "hdcm_params": 5973,
+  "ogrd_phrase_params": 20,
+  "dtclda_heads": 4,
+  "dtclda_dk": 24,
+  "dtclda_dv": 48,
+  "dtclda_chunk_size": 64,
+  "dtclda_params_per_fold": 489820,
+  "dtclda_ensemble_members": 4,
+  "gbmc_window": 12,
+  "gbmc_views": [
+   "canon",
+   "stem4"
+  ],
+  "indoc_cohort_features": 5,
+  "egclr_v2_cohort_k": 48,
+  "egclr_v2_layers": 2,
+  "egclr_v2_d_r": 64,
+  "egclr_v2_heads": 4,
+  "egclr_v2_ev_channels": 18,
+  "egclr_v2_params_per_fold": 182586,
+  "egclr_v2_ensemble_members": 4,
+  "egclr_v2_exact_lse_invariance": true,
+  "inner_route_blend": "0.5*top6 + 0.25*swap6to7 + 0.25*top7",
+  "utf8_dfa_states": 12,
+  "entrenables": 717073089,
+  "e3_inner6": true,
+  "e3_rutas": [
+   [
+    "top6",
+    0.5
+   ],
+   [
+    "6->7",
+    0.1
+   ],
+   [
+    "6->7 si margen < 0,5",
+    0.1
+   ],
+   [
+    "top7",
+    0.1
+   ],
+   [
+    "top8",
+    0.1
+   ],
+   [
+    "top5",
+    0.1
+   ]
+  ],
+  "e3_frases_huecos": 1024,
+  "e3_frases_profundidad": 32,
+  "piloto_filas": [
+   380096,
+   380176
+  ],
+  "piloto_indice_filas": [
+   0,
+   379200
+  ],
+  "filas_repetidas_piloto": 80,
+  "filas_repetidas_comprobaciones": 12,
+  "horas_gpu_desglose": {
+   "picaro-v8 (#316)": 2.63,
+   "E3, 1× RTX A6000 (alquiler hasta el fin del examen de e3, con el control x0)": 3.2535
+  }
+ }
+}

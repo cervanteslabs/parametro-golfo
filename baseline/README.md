@@ -63,6 +63,41 @@ BPB en el [examen v1.2](../evals/bpb_heldout/README.md) con `prefix_token_id=1`,
 
 Los [pesos de los cinco checkpoints](https://huggingface.co/rubenfb23/parametro-golfo-baseline) están en Hugging Face. La ejecución usó 4 RTX 3090 y tardó 38 minutos (2,52 horas de GPU), a 220.044 tokens por segundo y con 11,12 GiB de VRAM por GPU. El resto de datos está en [resumen_minigolfo.json](resumen_minigolfo.json).
 
+### Variación entre semillas
+
+El mismo minigolfo se ha entrenado con las semillas 101, 102, 103 y 104 en el commit [`f617b4e`](https://github.com/cervanteslabs/parametro-golfo/commit/f617b4e2b8e33a9fd0604bb0ec4b7d71ec9b3392), con el mismo tipo de máquina que la referencia (4 RTX 3090, torch 2.14.1+cu130). Cada semilla se evaluó con `evaluar_ejecucion.py` en el examen v1.2, con lm-eval 0.4.13 y transformers 4.57.6. Desde ese commit no ha cambiado nada en `baseline/`, `evals/` ni `tokenizer/`.
+
+```bash
+torchrun --nproc_per_node=4 baseline/train.py --semilla 102
+python evals/bpb_heldout/tools/evaluar_ejecucion.py resultados/baseline/minigolfo/base-s102 --salida resultados/eval/base-s102
+```
+
+BPB ponderado:
+
+| Tokens | s101 | s102 | s103 | s104 | Media | Desv. típica | Rango |
+|---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|
+| 50 M | 1,8546 | 1,8546 | 1,8480 | 1,8473 | 1,8511 | 4,0 mBPB | 7,4 mBPB |
+| 125 M | 1,4084 | 1,4063 | 1,4073 | 1,4052 | 1,4068 | 1,4 mBPB | 3,3 mBPB |
+| 250 M | 1,2671 | 1,2626 | 1,2649 | 1,2643 | 1,2647 | 1,9 mBPB | 4,5 mBPB |
+| 375 M | 1,1973 | 1,1950 | 1,1952 | 1,1970 | 1,1961 | 1,2 mBPB | 2,3 mBPB |
+| **500 M** | **1,1693** | **1,1659** | **1,1662** | **1,1691** | **1,1676** | **1,8 mBPB** | **3,4 mBPB** |
+
+Por lengua, en el checkpoint final:
+
+| | ES | CA | GL | EU | Ponderado |
+|---|:---:|:---:|:---:|:---:|:---:|
+| Media | 1,0474 | 1,1725 | 1,2290 | 1,3418 | 1,1676 |
+| Desv. típica (mBPB) | 1,4 | 1,9 | 2,8 | 1,9 | 1,8 |
+| Rango (mBPB) | 2,7 | 3,7 | 6,1 | 4,4 | 3,4 |
+
+La desviación típica es la muestral (n − 1) y 1 mBPB es 0,001 de BPB.
+
+- **Cómo comparar dos envíos de una semilla.** La diferencia entre ambos tiene una desviación típica de √2 · 1,8 ≈ 2,6 mBPB. Al 95 % hace falta que se separen unos 5 mBPB (1,96 · 2,6) para descartar que sea ruido de semilla.
+- **La estimación es aproximada.** Con 4 semillas, el intervalo del 95 % para la desviación típica va de 1,0 a 6,9 mBPB. Además, otras arquitecturas pueden variar más o menos que este GPT denso.
+- **Ruido sin cambiar la semilla.** La semilla 101 queda a +0,5 mBPB de la referencia en el checkpoint final (1,1693 frente a 1,1688), pero a −4,4 en el de 125 M (1,4084 frente a 1,4128). Las dos ejecuciones usan el mismo código y la misma semilla; la diferencia sale del no determinismo de la GPU.
+
+Las cifras completas, con la precisión de lm-eval, horas de GPU y tokens por segundo de cada semilla, están en [semillas_minigolfo.json](semillas_minigolfo.json).
+
 ### COPA
 
 Es opcional y no entra en la métrica principal. El checkpoint final se ha evaluado en zero-shot con las semillas por defecto de lm-eval y la versión 1 de cada tarea.

@@ -115,7 +115,7 @@ El minigolfo guarda sus resultados en `resultados/baseline/minigolfo/base-s101/`
 
 ### Puntuación a mejorar
 
-El minigolfo de referencia queda en **1,1688 de BPB ponderado**. Estos son sus cinco checkpoints, con una sola semilla.
+El minigolfo de referencia queda en **1,1688 de BPB ponderado**. Estos son sus cinco checkpoints, con una sola semilla. Con cuatro semillas, el checkpoint final varía con una desviación típica de 1,8 mBPB ([variación entre semillas](baseline/README.md#variación-entre-semillas)).
 
 | Tokens | ES | CA | GL | EU | Ponderado |
 |---:|:---:|:---:|:---:|:---:|:---:|

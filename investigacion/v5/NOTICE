@@ -1,0 +1,14 @@
+Golfo-Titán v5 — Atribuciones y licencias (Apache-2.0)
+
+Obra derivada bajo licencia Apache-2.0 sobre:
+- parametro-golfo (CervantesLabs, Apache-2.0): https://github.com/cervanteslabs/parametro-golfo
+- alberti-v4 / Wave 7 y modal_w7.py (@Iznardo, PR #193, Apache-2.0)
+- moe128g-sobre-alberti-v4, moe128g-ns5 y moe128g-ns5-memoria (@Neorichi, PR #211, #212, #251, #255, Apache-2.0)
+- moe128-memoria (@pablosanchezcontento-afk, PR #246, Apache-2.0) — base inspiradora de Memoria Exacta Enriquecida v2
+- Golfo-Titán v3.1 y v4 (@Javipercor, PR #252, Apache-2.0)
+- Cauce Léxico (@EduardGilM), Pícaro (@ArthurOstapenko), Engram-MoE (@hsilvosa), Stack2/4 (@DAG00DAG33)
+
+Referencias científicas:
+- Polar Express (Amsel et al., 2025), AdEMAMix (Pagliardini et al., ICLR 2025),
+  Cautious Weight Decay (arXiv:2510.12402), Gated DeltaNet (Yang et al., 2024),
+  DeepSeekMoE / Engram, Mixture of Softmaxes (Yang et al., ICLR 2018), lowbias32.

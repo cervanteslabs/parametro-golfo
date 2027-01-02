@@ -1,0 +1,35 @@
+{
+  "path": "ck_100",
+  "torch": "2.11.0+cu128",
+  "device": "cuda",
+  "gpu": "NVIDIA GeForce RTX 4070 Ti SUPER",
+  "max_length": 1000,
+  "prefix_token_id": 1,
+  "rows": 500000,
+  "tensors": 528,
+  "elements": 1721420282,
+  "parameters": 713476370,
+  "dictionary": 615454578,
+  "modeling_sha256": "284cad9cc8781ef4166a781af11b5d3f9f4c60e5e222f1dd62393d3a5463765f",
+  "lexical_elements": 391627483,
+  "other_buffers": 861851,
+  "synthetic": {
+    "shape": [
+      4,
+      128
+    ],
+    "cut": 64,
+    "finite": true,
+    "logsumexp_err": 2.384185791015625e-07,
+    "loss_err": 0.0,
+    "future_diff": 0.0,
+    "batch_diff": 0.0,
+    "order_diff": 0.0,
+    "repeat_diff": 0.0,
+    "truncated_diff": 0.0,
+    "memory_effect": 0.514047384262085,
+    "ok": true
+  },
+  "ok": true,
+  "peak_gib": 10.154
+}

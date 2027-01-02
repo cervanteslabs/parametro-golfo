@@ -1,0 +1,17 @@
+marea-f-rutas6, Parámetro Minigolfo 2026. Aportación de Neorichi.
+Licencia: Apache License 2.0 (http://www.apache.org/licenses/LICENSE-2.0), como todo el material de origen.
+
+Es Iberia Marea Rutas Foco Plus F de FranciscoAndreo (PR #325, envío #326, Apache-2.0), con un solo cambio de inferencia
+en ck_100 y sin reentrenar nada: su lector de rutas mezcla 6 rutas de expertos, con la receta «todas@0,5» del piloto de
+ns5-compuerta-rutas de VictorUceda (PR #304/#305, Apache-2.0), en lugar de 3.
+Pesos de partida: https://huggingface.co/FranJAndreo/iberia-marea-rutas-foco-plus-f-s102 (revisión
+b435358c420ada878e314948208da28d922bf8e0). Los pesos, el tokenizador y los cortes ck_010..ck_075 son los de Marea F byte
+a byte.
+
+Código de terceros que se reutiliza:
+- ck_100/modeling_marea.py (en los pesos): el de Marea F con las tres sustituciones de e5_rutas.py, el aviso de
+  modificación de la línea 2 y, al final, las rutas 3, 4 y 5 y la clave e5_rutas.
+- verify_hf.py: la comprobación de la PR #325 (FranciscoAndreo), sin cambios.
+- pr149.py: la prueba de la PR #149.
+
+Los NOTICE de Marea F, con el resto de obras de las que deriva, van en los pesos (NOTICE, NOTICE-ns5 y NOTICE-titan5).

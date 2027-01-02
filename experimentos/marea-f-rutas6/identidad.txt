@@ -1,0 +1,1 @@
+{"publicado_contra_publicado": {"max_dif_logp": 0.0, "max_dif_p": 0.0}, "apagado_contra_publicado": {"max_dif_logp": 0.0, "max_dif_p": 0.0}, "exacto": true, "ok": true}

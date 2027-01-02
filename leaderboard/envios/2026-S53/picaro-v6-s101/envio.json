@@ -1,0 +1,115 @@
+{
+  "nombre": "picaro-v6-s101",
+  "autores": [
+    "ArthurOstapenko"
+  ],
+  "semana": "2026-S53",
+  "base": "#281",
+  "aporta": "Co-entrenamiento conjunto desde cero de Clean-CLB S=2 + B=48/NS-5 con memoria exacta de n-gramas (máscara <eos> y unanimidad M/B; 0,9411 BPB base), interpolación 80/20 en pesos de una sola red, memoria causal de frases de aparición única + HMM y autómata UTF-8 (RFC 3629): 0,9393 BPB (0,939267) con una única pasada y 0 filas extra de calibración.",
+  "cambios": [
+    "Evoluciona picaro-v5-s101 (#280/#281, Clean-CLB S=2 + B=48 + NorMuon NS-5 2D/3D sobre moe128g-ns5 #251 y alberti-v4 #193) entrenando la red conjuntamente desde el paso 0 con tablas causales exactas de n-gramas 3..7 (S1..S8, L0..L4, R, siguiendo moe128-memoria-conjunta #267/#268 de pablosanchezcontento-afk con pérdida 0,5*mix_nll + 0,5*net_nll), ampliadas con máscara estricta de fronteras <eos>, rasgo de unanimidad M/B por contexto, división exacta de micro-lotes en fronteras de tramo/época y exportación determinista blend50 (0,5*raw + 0,5*ema) sin dependencia de otros ficheros: 0,9411 BPB en ck_100 sin interpolación ni memoria de frases.",
+    "Aplica interpolación 0,8·W(ck_100) + 0,2·W(ck_075) en el espacio de pesos de una sola red (siguiendo #254 de fj-blanco y #274 de VictorUceda), interpolando conjuntamente el tronco neuronal y la compuerta de n-gramas con 0 FLOPs adicionales y 0 filas de calibración.",
+    "Integra en inferencia (segundo shard de safetensors, 0 pasos de entrenamiento extra) la memoria causal de frases de aparición única (LENS = 4, 5, 7, 11, 19), filtro HMM persistente (stay=0,94), posterior bayesiano, supresión certificada de pares BPE incompatibles y prior de continuaciones léxicas (adaptada de Baciyelmo v2 #264/#265 de fj-blanco) construida estrictamente sobre los prefijos vistos de cada corte (75.840 / 189.600 / 379.200 / 500.000 filas), junto con el autómata determinista UTF-8 de 12 estados (RFC 3629): 0,9393 BPB (0,939267) con future_diff=0,0 y batch_diff=0,0 verificados en los 5 cortes."
+  ],
+  "codigo": "https://github.com/ArthurOstapenko/parametro-golfo/commit/39c6ad99da480061ff9a24b2ae3b1fe225ed0a84",
+  "pesos": {
+    "repo": "Mindcraft/picaro-v6-minigolfo-s101",
+    "revision": "095a4d01d70f5f056398ed2e9ae6b54c0b7ed2f7"
+  },
+  "parametros": {
+    "totales": 1949875111,
+    "activos": 65316992
+  },
+  "tokens": 758400000,
+  "filas_repetidas": 258400,
+  "flops": 297218440396800000,
+  "como_se_cuentan_los_flops": "Cómputo exacto del entrenamiento conjunto desde cero medido antes del paso 1 con auditoría dual max(6*N_act*D, FlopCounterMode MATH causal incluyendo ng_gate + NorMuon NS-5 2D/3D + Canon + ROSA + EMA + hash) = max(2,97218e17, 2,93605e17) = 2,97218e17 <= 3,0e17 FLOPs (+2,78 PF de margen libre) sobre 758.400 filas (500.000 distintas en orden + 258.400 repetidas, 0 filas adicionales de calibración). La interpolación 80/20 en pesos y el empaquetado de tablas enteras en CPU/GPU no añaden pasos de optimización y se declaran fuera del cómputo de entrenamiento. `parametros.totales` (1.949.875.111) suma todos los elementos exactos de ambos shards safetensors de `ck_100` (714.377.472 parámetros entrenables + buffers deterministas + tablas exactas r3..r7 + DFA UTF-8 + memoria de frases de aparición única), coincidiendo exactamente con `verificar.py`.",
+  "semilla": 101,
+  "revision_datos": "afaac338583a34e7437504a26f2bfb12f7424285",
+  "gpu": "NVIDIA B200",
+  "horas_gpu": 1.2237,
+  "tokens_por_s": 172150.6,
+  "vram_max_gb": 119.68,
+  "hiperparametros": {
+    "filas_distintas": 500000,
+    "filas_repetidas": 258400,
+    "filas_calibracion_extra": 0,
+    "epocas": 1.5168,
+    "capas": 18,
+    "d_model": 512,
+    "attn_dim": 384,
+    "cabezas_q": 6,
+    "cabezas_kv": 2,
+    "head_dim": 64,
+    "clean_clb_streams": 2,
+    "value_embeds": 2,
+    "readout_layers": [
+      5,
+      8
+    ],
+    "backout_layer": 12,
+    "canon_kernel": 8,
+    "moe_experts": 128,
+    "moe_topk": 6,
+    "moe_expert_dim": 160,
+    "moe_shared_dim": 576,
+    "moe_shared_gate": true,
+    "ffn_act": "splinekan7_c1",
+    "lex_tables": 10,
+    "lex_buckets": 262144,
+    "lex_dim": 96,
+    "lex_ple_rank": 48,
+    "engram_layers": [
+      5,
+      12,
+      "post"
+    ],
+    "rosa_capa0_max_order": 16,
+    "morph_dim": 48,
+    "mos_rank": 48,
+    "contexto": 1000,
+    "batch": 48,
+    "micro": 48,
+    "pasos": 15800,
+    "optimizador": "NorMuon (NS-5 2D y NS-5 3D en expertos, Cautious WD=0.025) + Safe Dense-Only AdEMAMix (alpha=3.0, beta3=0.995) + AdamW (wd_pairs=0.03)",
+    "lr_matrix": 0.011,
+    "lr_tokens": 0.008,
+    "lr_pairs": 0.008,
+    "lr_head": 0.0016,
+    "lr_scalar": 0.006,
+    "ema_rate": 0.0015,
+    "fast_ema_warmup": true,
+    "ck100_avg_mode": "blend50",
+    "ck100_interp_ck075_alpha": 0.2,
+    "memoria_conjunta_ordenes": [
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "memoria_conjunta_net_w": 0.5,
+    "memoria_conjunta_eos_masked": true,
+    "memoria_conjunta_unanimity_feature": true,
+    "memoria_frases_lens": [
+      4,
+      5,
+      7,
+      11,
+      19
+    ],
+    "memoria_frases_hmm_stay": 0.94,
+    "memoria_frases_bpe_penalty": 0.00390625,
+    "memoria_frases_lex_odds": 1.65,
+    "memoria_frases_prefijos": {
+      "ck_010": 75840,
+      "ck_025": 189600,
+      "ck_050": 379200,
+      "ck_075": 500000,
+      "ck_100": 500000
+    },
+    "utf8_dfa_states": 12,
+    "entrenables": 714377472,
+    "pasadas_inferencia": 1
+  }
+}

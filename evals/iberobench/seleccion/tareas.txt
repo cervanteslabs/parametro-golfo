@@ -1,0 +1,14 @@
+belebele_spa_Latn,belebele_cat_Latn,belebele_glg_Latn,belebele_eus_Latn
+copa_es,copa_ca,xcopa_eu
+xstorycloze_es,xstorycloze_ca,xstorycloze_gl_fijo,xstorycloze_eu
+hellaswag_es_fijo,hellaswag_ca_fijo,hellaswag_eu_fijo
+arc_es,arc_ca_easy,arc_ca_challenge,arc_eu_easy,arc_eu_challenge
+openbookqa_es,openbookqa_ca,openbookqa_gl
+piqa_ca,piqa_eu,siqa_ca
+global_piqa_parallel_cloze_spa_latn_spai,global_piqa_parallel_cloze_cat_latn,global_piqa_parallel_cloze_glg_latn,global_piqa_parallel_cloze_eus_latn
+multiblimp_spa,multiblimp_cat,multiblimp_glg,multiblimp_eus
+lambada_openai_mt_es
+xnli_es,xnli_ca,xnli_gl,xnli_eu
+paws_es_spanish_bench,paws_ca,paws_gl,paws_eu
+wnli_es,wnli_ca,wnli_eu
+escola,catcola

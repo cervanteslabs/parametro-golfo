@@ -1,0 +1,13 @@
+pr	nombre	repo	rev	bpb
+base	baseline	rubenfb23/parametro-golfo-baseline	c189f59ea71dba6ea6024bca417bad80d575182a	1.1688
+97	glm4-moe-32e	Champikch/minigolfo-glm4-moe-32e-normuon	b3d49c96854177a391c4fb1b8d3054dd33753924	1.0238
+96	glm4-moe-16e	Champikch/minigolfo-glm4-moe-16e-normuon	d72fafaf2399356eef0526b0fa6f39bb5fa6c59e	1.0447
+67	normuon-v4	maarcoscuesta18/parametro-golfo-minigolfo-normuon-v4-s101	f6f76cd6291359617608c47a96b6bdf4346abde3	1.0830
+95	lfm2-52m	Champikch/minigolfo-lfm2-52m-normuon	9b3275eb1915761eaed2876b7057d6df0991babd	1.0917
+117	soap-full-wsd	maurovidal/parametro-golfo-minigolfo-soap-full-wsd-cwd-s101	e2dd788fc549758dbbd5308b6764bca7c03170fd	1.0918
+94	olmo3-52m	Champikch/minigolfo-olmo3-52m-normuon	27501a09a31cdc8907c1df18f888354deb4ebc14	1.0950
+69	qwen3-muon	Javixy/parametro-golfo-minigolfo-qwen3-muon-5080	b63c3d19264c9b5647381d239cec4339f7421b6a	1.0955
+65	normuon-plus	maurovidal/parametro-golfo-minigolfo-normuon-plus-s101	c7affa101c220179cb41d4aa829160e97c9cd317	1.1089
+57	loop-69m-k2	AlexDopico/minigolfo-loop-69m-k2-muon	9aab621280322fd571c7138c57d06c2108be6758	1.1142
+73	loop-55m-k3	hsilvosa/minigolfo-loop-55m-k3-qwen3	32a80b214f9605a3ae10b1bae9ed63fe9e11cc99	1.1143
+56	normuon-101	maarcoscuesta18/parametro-golfo-minigolfo-normuon-101	c4ba1478a1c5dfebd70a3e1448fd2ecb56453820	1.1317

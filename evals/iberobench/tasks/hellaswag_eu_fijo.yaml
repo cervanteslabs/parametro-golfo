@@ -1,0 +1,20 @@
+task: hellaswag_eu_fijo
+dataset_path: json
+dataset_kwargs:
+  data_files:
+    validation: hf://datasets/alexandrainst/m_hellaswag@9d31dc982bd6285e081e3e3136332a38b9c1d7b7/data/eu/val.jsonl
+output_type: multiple_choice
+validation_split: validation
+process_docs: !function utils.process_docs
+doc_to_text: "query"
+doc_to_target: "{{label.lstrip()}}"
+doc_to_choice: "choices"
+metric_list:
+  - metric: acc
+    aggregation: mean
+    higher_is_better: true
+  - metric: acc_norm
+    aggregation: mean
+    higher_is_better: true
+metadata:
+  version: 1.0

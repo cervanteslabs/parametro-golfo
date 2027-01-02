@@ -1,0 +1,12 @@
+group: iberobench_senal
+task:
+  - lambada_openai_mt_es
+  - multiblimp_spa
+  - hellaswag_es_fijo
+  - multiblimp_cat
+  - xnli_ca
+  - piqa_ca
+  - xnli_gl
+  - multiblimp_glg
+metadata:
+  version: 1.0

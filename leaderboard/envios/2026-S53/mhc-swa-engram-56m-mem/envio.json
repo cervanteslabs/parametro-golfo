@@ -1,0 +1,46 @@
+{
+ "nombre": "mhc-swa-engram-56m-mem",
+ "autores": [
+  "hsilvosa"
+ ],
+ "semana": "2026-S53",
+ "base": "#272",
+ "aporta": "Memoria causal unificada de corpus 3..20g por Suffix-Trie inverso exacto sin colisiones + Hot-Context Cache (B_c>48) + racha verbatim de puntero de corpus + compuerta bayesiana causal con EMA <eos>-aislada del log-likelihood ratio del prefijo (8.651 params) sobre mhc-swa-engram-56m (#272): 0,9439 BPB (-0,0044 BPB vs #272; mejora monótona de -0,0044 a -0,0149 BPB en los 5/5 cortes)",
+ "cambios": [
+  "Índice exacto sin colisiones de sufijos invertidos de profundidad 2..20 (sa_corpus int16, sa_idx int32, sa_bucket1 int32) construido determinísticamente solo sobre las filas de entrenamiento vistas hasta cada corte (ck_010: 76.500; ck_025: 191.200; ck_050: 382.500; ck_075/ck_100: 500.000) con fronteras <eos>=1 estrictas",
+  "Hot-Context Cache exacta (hot_n3..hot_n7, indexada por lo) para contextos frecuentes con B_c>48 (top-24 continuaciones exactas) y consulta exacta O(log N) por acotación binaria en 6 bandas (3g, 4g, 5g, 6g, 7g, largo 8..20g) con min_count=1",
+  "Suavizado Dirichlet + descuento absoluto aprendido por banda con retorno exacto de la masa residual (1 - M_o) a la distribución neuronal p_net de mhc-swa-engram-56m (#272, pesos neuronales sin modificar)",
+  "Compuerta bayesiana causal en línea (MLP 60-64-64-7, 8.651 params) alimentada con 60 características estrictamente causales: acuerdo cruzado con p_net, entropía/top-1 de red, longitud del match 8..20g, racha verbatim de puntero de corpus (>=4g) y 5 EMAs causales <eos>-aisladas del LLR del prefijo, ajustada out-of-index sobre las últimas 2.000 filas vistas de cada corte (ck_100: [498.000, 500.000))",
+  "Implementación 100 % PyTorch puro autocontenida (auto_map local sin dependencias externas en inferencia/evaluación), auditada en FP32 sobre secuencias reales (logsumexp_err=8,82e-6, future_diff PR #149=3,43e-5, max_prefix_diff=3,05e-5, doc_leak <eos>=2,29e-5)"
+ ],
+ "codigo": "https://github.com/hsilvosa/parametro-golfo/commit/f3a391c387bfe2a7427ed9a2a76f7f0e29158e01",
+ "pesos": {
+  "repo": "hsilvosa/minigolfo-mhc-swa-engram-56m-mem",
+  "revision": "561675a345a6ac69fa7cb8bd36f6e475b4b35bd3"
+ },
+ "parametros": {
+  "totales": 1984245173,
+  "activos": 56230857
+ },
+ "tokens": 767000000,
+ "filas_repetidas": 267000,
+ "flops": 293033260706906250,
+ "como_se_cuentan_los_flops": "Base #272 analítico estricto (2,92781e17: 6ND activo 2,5806e17 + mHC-4 1,5041e15 + atención híbrida 2,3513e16 + puntero 5,8752e14 + NorMuon V4 9,0484e15 + reserva 6,8785e13) + pasada forward de calibración out-of-index de la compuerta sobre 2.000 filas (2,0M tokens: 2,50e14) + ajuste 18 épocas MLP compuerta 8.651 params (2,00e12) = 2,9303e17 <= 3,000e17; total medido real con FlopCounterMode (SDPBackend.MATH, ctx=1000) + NorMuon V4 + calibración = 2,9016e17",
+ "semilla": 101,
+ "revision_datos": "afaac338583a34e7437504a26f2bfb12f7424285",
+ "gpu": "NVIDIA RTX PRO 6000 Blackwell (entrenamiento base #272) + NVIDIA GeForce RTX 3060 12GB (calibración compuerta)",
+ "horas_gpu": 5.481,
+ "tokens_por_s": 40641,
+ "vram_max_gb": 74.64,
+ "hiperparametros": {
+  "modelo_base": "#272 mhc-swa-engram-56m (20L x d=512, 14x SWA-128 + 6x Global, mHC-4, MoE-128x160 top-6, Engram-to-Logits 64d)",
+  "contexto": 1000,
+  "memoria_corpus": "Suffix-Trie inverso exacto profundidad 2..20 (6 bandas: 3g, 4g, 5g, 6g, 7g, 8..20g; min_count=1; <eos>=1 estricto)",
+  "hot_cache": "Exacta indexada por lo para n=3..7 con B_c>48 (top-24 continuaciones exactas)",
+  "compuerta_memoria": "MLP 60-64-64-7 + LayerNorm + alpha/discount por banda (8.651 params); 60 features causales con racha verbatim y 5 EMAs LLR <eos>-aisladas",
+  "calibracion_compuerta": "Estrictamente out-of-index (ck_100/ck_075: [498k, 500k) sobre índice [0, 498k); ck_050/025/010: últimas 1.000 filas vistas), AdamW lr=3e-3 cosine 18 épocas",
+  "parametros_desglose": "1.984.245.173 safetensors = 863.854.546 flotantes (863.840.775 red + 5.120 buffers MoE + 8.651 compuerta) + 1.120.390.627 buffers enteros int16/int32",
+  "filas_por_corte": "ck_010: 76.500 | ck_025: 191.200 | ck_050: 382.500 | ck_075: 500.000 | ck_100: 500.000 (<= 500.000 distintas)",
+  "epocas": "1.53 entrenamiento base (500.000 filas distintas + 265.000 repetidas) + 2.000 filas repetidas de calibración out-of-index"
+ }
+}

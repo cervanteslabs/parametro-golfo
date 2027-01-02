@@ -1,0 +1,14 @@
+Paola Conjunta (minigolfo-paola-conjunta)
+Copyright 2027 Pablosc528. Licencia: Apache-2.0.
+
+Este trabajo parte de material de terceros con licencia Apache-2.0, que se conserva con su autoría:
+
+- UltraGolfo-v9 y GolfoUltra v8 de ikergarcia1996 (cervanteslabs/parametro-golfo #334, #335, #347 y #348): arquitectura,
+  entrenador, memoria de n-gramas y frases, ajuste posterior (pg_posthoc), rutas6 y empaquetado. La red de este
+  repositorio se ha entrenado de nuevo con su código y una memoria de n-gramas entrenada junto con la red (idea de #267).
+- modeling_fin_texto.py y modeling_fin_texto_mezcla.py de Neorichi (#355), sin cambios.
+  - La penalización de <bos>/<eos> es de FranciscoAndreo (#325).
+  - La mezcla con el corte anterior es de Greg3001 (#329), con la idea de CalvoSeko (#288/#289).
+
+Las filas del dataset oficial (rubenfb23/parametro-golfo-train) no se redistribuyen: el modelo recupera el prefijo del
+primer fichero oficial y comprueba su SHA-256.

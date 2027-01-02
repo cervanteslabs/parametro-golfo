@@ -1,0 +1,132 @@
+{
+ "audit": {
+  "steps": 12247,
+  "global_batch_rows": 64,
+  "micro_rows": 16,
+  "seq_len": 1000,
+  "tokens": 783808000,
+  "rows": 783808,
+  "N_matmul_active": 51074248,
+  "N_matmul_breakdown": {
+   "lm_head": 9437184,
+   "attn_q_o": 7077888,
+   "attn_k_v": 2359296,
+   "head_gate": 55296,
+   "canon": 147456,
+   "router": 7077888,
+   "shared_expert": 3621888,
+   "routed_experts_topk": 17694720,
+   "lex_proj_gate": 558720,
+   "ple": 875520,
+   "pointer_proj": 221184,
+   "mixture_router": 8456,
+   "lm_head_moe": 0,
+   "rosa_gates": 1152,
+   "output_lex": 149760,
+   "bigram_gate": 576,
+   "delta_readout": 370368,
+   "copy_abstain": 42944,
+   "lex_mid_inject": 558720,
+   "mos_morph": 815232,
+   "total": 51074248
+  },
+  "model_matmul_flops": 240194425058304000,
+  "moe_padding_flops": 3195478216802304,
+  "head_moe_padding_flops": 0,
+  "morph_flops": 276113912758272,
+  "world_size": 1,
+  "attn_executed_flops": 35150260384825344,
+  "attn_causal_flops": 28405984473907200,
+  "attn_full_square_flops": 86682894336000000,
+  "attn_executed_with_bwd_recompute_info": 41008637115629568,
+  "attention": {
+   "impl": "flex",
+   "block_size": 128,
+   "layers": {
+    "swa256_tile": {
+     "n_layers": 12,
+     "executed_pairs": 344064,
+     "causal_pairs": 270100
+    },
+    "global": {
+     "n_layers": 4,
+     "executed_pairs": 589824,
+     "causal_pairs": 500500
+    }
+   },
+   "executed_per_seq": 44845498368,
+   "causal_per_seq": 36240998400,
+   "full_square_per_seq": 110592000000
+  },
+  "pointer_matmul_flops": 601964544000000,
+  "pointer_flops_causal_formula_info": 301283254272000,
+  "elementwise_reserve_flops": 3332394199552000,
+  "optimizer_per_step": {
+   "newton_schulz": 1000742060032,
+   "muon_elementwise": 46648147968,
+   "adamw": 7474226244,
+   "grad_clip": 3989713078,
+   "ema": 5984606481,
+   "ademamix": 132544128,
+   "total": 1064971297931
+  },
+  "optimizer_flops": 13042703485760957,
+  "expert_optimizer": "muon_gram_ns3",
+  "pointer_flops": 3934358743552000,
+  "total_executed_flops": 297121000820882877,
+  "delta_readout_tt_flops": 1203929088000000,
+  "ng_joint_flops": 123731930880000,
+  "flops_6nd": 240194425058304000,
+  "attn_bwd_products": 7,
+  "total_executed_flops_9prod": 297121000820882877,
+  "filas_distintas": 500000,
+  "filas_repetidas": 283808
+ },
+ "plan": {
+  "flop_budget": 3e+17,
+  "flop_target": 2.9713e+17,
+  "max_rows": 1000000,
+  "limited_by": "flops",
+  "total_steps": 12247,
+  "full_steps": 12247,
+  "rows_used": 783808,
+  "tokens": 783808000,
+  "flops_6nd": 240194425058304000,
+  "flops_6nd_backbone": 240194425058304000,
+  "flops_attn_causal": 35150260384825344,
+  "flops_total_executed": 297121000820882877,
+  "budget_fraction": 0.9904033360696096,
+  "filas_distintas": 500000,
+  "filas_repetidas": 283808
+ },
+ "params": {
+  "n_total": 1994833045,
+  "n_embed": 9437184,
+  "n_lex_tables": 318724288,
+  "n_routed_total": 1358954496,
+  "n_persistent_buffers": 487424,
+  "n_safetensors": 1995320469,
+  "n_matmul_active": 51074248,
+  "n_routed_active": 17694720,
+  "n_active": 51074248,
+  "n_active_train": 51074248
+ },
+ "flop_counter_crosscheck": {
+  "T": 1000,
+  "by_op": {
+   "aten.mm": 310889801984,
+   "aten.addmm": 105984000,
+   "aten.bmm": 76032000000
+  },
+  "counted_mm_addmm": 310995785984,
+  "analytic_mm": 310995785984,
+  "mm_rel_err": 0.0,
+  "counted_bmm": 76032000000,
+  "analytic_bmm_attn_full_plus_pointer": 76032000000,
+  "bmm_rel_err": 0.0,
+  "canon_elementwise_excluded": 884736000,
+  "morph_mm_per_forward": 5435817984,
+  "dynamic_k_pairs": [],
+  "dynamic_k_delta_mm": 0
+ }
+}

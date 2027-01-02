@@ -1,0 +1,48 @@
+{
+ "nombre": "paola-conjunta",
+ "autores": [
+  "pablosanchezcontento-afk"
+ ],
+ "semana": "2026-S53",
+ "base": "#348",
+ "aporta": "Reentreno de UltraGolfo-v9 (#347/#348) con la compuerta de la memoria de n-gramas entrenada junto con la red (idea de #267), ajuste posterior de la v9 partiendo de esa compuerta y, en ck_100, mezcla 0,95/0,05 con ck_075 y penalizaciÃ³n de <bos>/<eos> con los mÃ³dulos de #355.",
+ "cambios": [
+  "La red, el optimizador, el calendario, la regularizaciÃ³n, la semilla 101 y el orden de filas son los de UltraGolfo-v9 (ikergarcia1996, #347/#348), entrenados de nuevo desde cero con su cÃ³digo.",
+  "Memoria conjunta de n-gramas (Ã³rdenes 3 a 7, con lÃ­mites de documento): cada lote consulta tablas exactas construidas solo con tramos anteriores de 62.400 filas (S1â€¦S8). En la segunda pasada, las filas repetidas usan tablas L_k sin su propio tramo. La compuerta de n-gramas recibe gradiente de 0,5Â·NLL(mezcla) + 0,5Â·NLL(red) y cada corte la exporta en ng_joint.safetensors.",
+  "Ajuste posterior de la v9 (fit_posthoc_v9.py) con --ng-joint: la compuerta de n-gramas parte de la conjunta de ck_100, interpolada 0,8/0,2 con la de ck_075, y se calibra como en la v9 (2.048 filas, tramo [249.600, 312.000) fuera de las tablas, rutas6). Los cortes anteriores usan su propia compuerta conjunta, sin calibraciÃ³n futura.",
+  "Solo en ck_100: log(0,95Â·p100 + 0,05Â·p075) con el paquete ck_075 del mismo entreno (Greg3001, #329; idea de CalvoSeko, #288/#289) y despuÃ©s ln 256 restado a <bos>/<eos> y renormalizaciÃ³n (FranciscoAndreo, #325), con modeling_fin_texto*.py de Neorichi (#355) sin cambios. La receta se fijÃ³ antes de cualquier examen.",
+  "Cada corte se examinÃ³ una vez. El control de ck_100 sin mezcla ni penalizaciÃ³n da 0,9261508 y solo se informa."
+ ],
+ "codigo": "https://github.com/pablosanchezcontento-afk/parametro-golfo/commit/6b81ed44a58e3c738eda8e8fa89920732e89ab09",
+ "pesos": {
+  "repo": "Pablosc528/minigolfo-paola-conjunta",
+  "revision": "2dbe8fe389a50f97dfce761d52dae6567e0e2ddf"
+ },
+ "parametros": {
+  "totales": 7313724366,
+  "activos": 51074248
+ },
+ "tokens": 785856000,
+ "filas_repetidas": 285856,
+ "flops": 298534333301560188,
+ "como_se_cuentan_los_flops": "Entreno de la red con la memoria conjunta, contado con flops_audit.py de la v9 (matrices activas, atenciÃ³n por bloques ejecutados, expertos, morfologÃ­a, punteros, lectura delta, optimizador y EMA) mÃ¡s la compuerta y la mezcla de la memoria conjunta: 297.121.000.820.882.877 (flops_audit.json). El ajuste posterior suma 8.192 pasadas de fila con la red congelada, rutas mÃ¡s anchas, compuertas y reserva, segÃºn posthoc_audit.json: total 298.534.333.301.560.188. La construcciÃ³n entera de tablas e Ã­ndices no suma operaciones de coma flotante. La evaluaciÃ³n queda fuera. ParÃ¡metros totales: los elementos de los safetensors de ck_100 (3.656.862.183) mÃ¡s los del ck_075 que usa la mezcla (3.656.862.183), como en #329 y #359. Activos: los de la red por token en el entreno (51.074.248).",
+ "semilla": 101,
+ "revision_datos": "afaac338583a34e7437504a26f2bfb12f7424285",
+ "gpu": "NVIDIA H200 (entreno, Modal); NVIDIA A100 80 GB (ajuste posterior, Verda)",
+ "horas_gpu": 2.86,
+ "tokens_por_s": 76181,
+ "vram_max_gb": 69.22,
+ "hiperparametros": {
+  "arquitectura": "UltraGolfo-v9 (GolfoUltra v8 + DirectBigramLogits) + memoria conjunta de n-gramas",
+  "configuracion": "experimentos/paola-conjunta/config_paola_conjunta.json",
+  "pasos": 12247,
+  "lote": 64,
+  "contexto": 1000,
+  "filas_distintas": 500000,
+  "filas_repetidas_red": 283808,
+  "filas_repetidas_calibracion": 2048,
+  "memoria_conjunta": {"ordenes": [3, 7], "tramo": 62400, "peso_red": 0.5, "frases": false},
+  "calibracion": {"interp_ck075": 0.2, "rutas": "rutas6", "intervalo_excluido_del_indice": [249600, 312000]},
+  "lectura_ck100": {"mezcla_ck075": 0.05, "penalizacion_bos_eos_nats": 5.545177444479562}
+ }
+}

@@ -1,0 +1,173 @@
+{
+ "nombre": "ultragolfo-v9",
+ "autores": [
+  "@ikergarcia1996"
+ ],
+ "semana": "2026-S53",
+ "base": "baseline",
+ "aporta": "UltraGolfo-v9 combina expertos finos con cabeza directa de bigramas (DirectBigramLogits), regularización reforzada, memoria causal de n-gramas y frases, corrección BPE, interpolación y seis rutas en el corte final (versión completa emparejada con UltraGolfo-v9-Clean). Recoge ideas de #193, #212, #267, #283, #304, #321 y #325.",
+ "cambios": [
+  "Red propia entrenada desde cero con 16 capas de ancho 576, GQA 6/2 de dimensión 64, SWA-256 por bloques de 128 y una capa global de cada cuatro.",
+  "Por capa hay 768 expertos de ancho 96, diez activos por token y un experto compartido con ancho por capa. Añade memoria léxica, morfología, punteros de inducción, lectura delta, mezcla de salida y cabeza directa de bigramas (DirectBigramLogits).",
+  "Muon (5 pasos, 3 en espacio de Gram para expertos), AdamW por grupos y AdEMAMix en embeddings y cabeza, con lote 64, EMA (0,998), regularización reforzada (lex_wd=0,05, bigram_logit_wd=0,08, dropout 0,10->0,15->0,03) y ponderación progresiva por lengua y fuente. Las filas mantienen el orden oficial al repetir.",
+  "Cada corte indexa únicamente su prefijo de entrenamiento. Los n-gramas de órdenes 3 a 7 y las frases de 4 a 32 tokens respetan los límites de documento (<eos>). Se penalizan pares BPE incompatibles salvo excepciones observadas.",
+  "Solo en ck_100 se interpolan las medias móviles de ck_100 y ck_075 (0,8/0,2), se calibran 23.977 parámetros de compuertas contextuales sobre 2.048 filas repetidas (con exclusión de tramo) y se mezclan seis rutas (rutas6) por probabilidad.",
+  "Envío emparejado con UltraGolfo-v9-Clean (0,932895 BPB, exactamente la misma red neuronal base en una sola pasada sin capa post-hoc ni rutas múltiples). Las filas originales no se redistribuyen: la primera consulta recupera el prefijo del primer fichero oficial y comprueba su SHA-256."
+ ],
+ "codigo": "https://github.com/ikergarcia1996/parametro-golfo/commit/a06bb93d63ec33ae65574a2a6de17adb14f2cbd1",
+ "pesos": {
+  "repo": "Iker/UltraGolfo-v9",
+  "revision": "f003b871168cd37eb29661634ef011f84589d396"
+ },
+ "parametros": {
+  "totales": 3156362183,
+  "activos": 51074248
+ },
+ "tokens": 785856000,
+ "filas_repetidas": 285856,
+ "flops": 298410596479252882,
+ "como_se_cuentan_los_flops": "La red procesa 12.247 pasos × 64 filas × 1.000 tokens. Las matrices activas cuestan 6 × 51.074.248 × 783.808.000 = 240.194.425.058.304.000 FLOPs. En FlexAttention se cobran íntegros los bloques ejecutados de 128 × 128. Por fila se usan (12 × 344.064 + 4 × 589.824) pares × 2 × 6 cabezas × 64 × 9 productos (2 de ida y 7 de vuelta), en total 35.150.260.384.825.344. Se añaden 3.195.478.216.802.304 por relleno de expertos, 276.113.912.758.272 de morfología, 3.934.358.743.552.000 por punteros y reserva elemento a elemento, 1.203.929.088.000.000 de lectura delta y 13.042.698.594.333.651 por optimizador, recorte y EMA. Subtotal de flops_audit.json con nueve productos por par de atención = 296.997.263.998.575.571. posthoc_audit.json suma 5.984.499.135 por interpolación, 1.365.199.874.637.824 por 8.192 pasadas de fila con la red congelada (incluido el panel), 13.045.963.161.600 por rutas más anchas, 589.258.752.000 por matrices de compuertas, 589.258.752 por AdamW, recorte y EMA y 34.490.810.368.000 de reserva. Total = 298.410.596.479.252.882. La construcción entera de índices no suma operaciones de coma flotante. La evaluación queda fuera del entrenamiento.",
+ "semilla": 101,
+ "revision_datos": "afaac338583a34e7437504a26f2bfb12f7424285",
+ "gpu": "NVIDIA H200",
+ "horas_gpu": 3.21,
+ "tokens_por_s": 67878,
+ "vram_max_gb": 67.11,
+ "hiperparametros": {
+  "arquitectura": "UltraGolfo-v9 (GolfoUltra v8 + DirectBigramLogits + capa post-hoc v9)",
+  "capas": 16,
+  "ancho": 576,
+  "contexto": 1000,
+  "atencion": "GQA 6/2 × 64, SWA-256 alineada a bloques de 128, global cada 4 capas, máscara por documento",
+  "expertos": 768,
+  "ancho_experto": 96,
+  "top_k": 10,
+  "experto_compartido_por_capa": [
+   448,
+   128,
+   128,
+   128,
+   128,
+   128,
+   128,
+   128,
+   128,
+   128,
+   128,
+   128,
+   128,
+   128,
+   384,
+   640
+  ],
+  "activacion": "splinekan7_w7",
+  "bigram_logits": true,
+  "bigram_gate_bias_init": -2.0,
+  "bigram_logit_lr": 0.004,
+  "bigram_logit_wd": 0.08,
+  "lex_wd": 0.05,
+  "dropout_schedule": [
+   [
+    0.0,
+    0.1,
+    0.0,
+    0.02,
+    0.02
+   ],
+   [
+    0.58,
+    0.1,
+    0.0,
+    0.02,
+    0.02
+   ],
+   [
+    0.58,
+    0.15,
+    0.0,
+    0.03,
+    0.04
+   ],
+   [
+    0.88,
+    0.15,
+    0.0,
+    0.03,
+    0.04
+   ],
+   [
+    1.0,
+    0.03,
+    0.0,
+    0.0,
+    0.0
+   ]
+  ],
+  "lote": 64,
+  "microlote": 16,
+  "pasos": 12247,
+  "optimizador": "Muon (5 iteraciones, 3 en espacio de Gram para expertos), AdamW por grupos y AdEMAMix en embeddings y cabeza",
+  "lr_muon": 0.0125,
+  "wd_muon": 0.025,
+  "lr_embeddings": 0.008,
+  "lr_cabeza": 0.0016,
+  "calendario": "wsd_1sqrt",
+  "fraccion_calentamiento": 0.0026,
+  "fraccion_descenso": 0.4,
+  "fraccion_lr_minima": 0.005,
+  "recorte": 1.0,
+  "ema": 0.998,
+  "precision": "BF16 en el entrenamiento de la red, FP32 en calibración y evaluación",
+  "filas_distintas": 500000,
+  "filas_repetidas_red": 283808,
+  "filas_repetidas_calibracion": 2048,
+  "pasos_cortes": [
+   1225,
+   3062,
+   6124,
+   9185,
+   12247
+  ],
+  "prefijo_indice_por_corte": {
+   "ck_010": 78400,
+   "ck_025": 195968,
+   "ck_050": 391936,
+   "ck_075": 500000,
+   "ck_100": 500000
+  },
+  "calibracion": {
+   "receta": {
+    "batch": 2,
+    "lr": 0.004,
+    "weight_decay": 0.01,
+    "clip": 0.1,
+    "ema_update": 0.02,
+    "seed": 101
+   },
+   "intervalo_semiabierto": [
+    283808,
+    285856
+   ],
+   "intervalo_excluido_del_indice": [
+    249600,
+    312000
+   ],
+   "parametros": 23977,
+   "peso_ck_075": 0.2,
+   "rutas": "rutas6",
+   "pesos_rutas": [
+    0.5,
+    0.1,
+    0.1,
+    0.1,
+    0.1,
+    0.1
+   ]
+  },
+  "parametros_aprendidos": 1994857022,
+  "criterio_parametros": "Totales según verificar.py, con índices y búferes persistentes. Activos de matrices por token de la red durante el entrenamiento con top-10. Las compuertas posteriores se cobran aparte.",
+  "alcance_medidas": "Horas GPU (3,21), tokens/s (67.878) y VRAM máxima (67,11 GiB) proceden del resumen de los 783.808.000 tokens de la red en una H200. No se midieron por separado durante el ajuste posterior. El total de tokens y FLOPs sí incluye el ajuste.",
+  "envio_emparejado": "UltraGolfo-v9-Clean (0,932895 BPB; misma red neuronal base sin tablas post-hoc, máscara BPE, interpolación ni rutas múltiples)",
+  "configuracion": "experimentos/ultragolfo-v9/config_gu840.json"
+ }
+}

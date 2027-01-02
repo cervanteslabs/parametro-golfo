@@ -1,0 +1,47 @@
+{
+ "nombre": "alberti-v4-loop18-moe128g",
+ "autores": [
+  "AlejandroDopico2"
+ ],
+ "semana": "2026-S53",
+ "base": "baseline",
+ "aporta": "Looped Transformer 18L (3 preludio + 6 núcleo x 2 vueltas + 3 coda = 12 capas físicas, 581,6M totales / 65,2M activos, -133M parámetros frente a alberti-v4) con routers, biases de balanceo y escalas residuales independientes por iteración (iter-router) sobre el chasis moe128-sobre-alberti-v4 (#212): alcanza 0,9553 BPB (0,9563 EMA sin mezcla), a +1,9 mBPB de alberti-v4 con 33 % menos capas físicas.",
+ "cambios": [
+  "Sustituye las 18 capas físicas de moe128-sobre-alberti-v4 (#212) por 12 capas físicas en bucle 3 + 6x2 + 3 = 18 capas efectivas (581.618.730 parámetros totales / 65.164.310 ejecutados por token, -132,6M parámetros frente a #212)",
+  "Routers independientes por iteración de bucle (iter-router: routers[k], router_biases[k] y mix[k] separados para k=1 y k=2 en las 6 capas del núcleo), desbloqueando especialización de expertos por profundidad mientras cada experto recibe el doble de gradiente",
+  "Mismo chasis, datos y presupuesto estricto que #212: 764.992.000 tokens (1,53 épocas sobre <=500.000 filas, filas_repetidas=264.992), 2,991e17 FLOPs auditados contando cada pasada ejecutada del núcleo",
+  "Mezcla euclídea ck_100 = 0,80*ck_100_ema + 0,20*ck_075 (-1,0 mBPB: 0,9563 -> 0,9553; ck_100_ema incluido en HF), 100 % puramente neuronal sin tablas post-hoc"
+ ],
+ "codigo": "https://github.com/AlejandroDopico2/parametro-golfo/commit/9b7ceef4f8e6da89543add9cd25a02d6ef49e7cd",
+ "pesos": {
+  "repo": "AlexDopico/minigolfo-alberti-v4-loop18-moe128g",
+  "revision": "43be2cb23bb9655f834a2336392882a97cefab5a"
+ },
+ "parametros": {
+  "totales": 581618730,
+  "activos": 65164310
+ },
+ "tokens": 764992000,
+ "filas_repetidas": 264992,
+ "flops": 299101055013120000,
+ "como_se_cuentan_los_flops": "max(6*N_ejec*D, FlopCounterMode causal bajo SDPBackend.MATH con use_grouped_mm=False contando las 18 pasadas ejecutadas incluyendo las 2 vueltas del núcleo + Canon 6N + ROSA + NorMuon + AdEMAMix + EMA) = max(2,9910e17, 2,7898e17) = 2,9910e17 <= 3,00e17 (margen +0,30 %).",
+ "semilla": 101,
+ "revision_datos": "afaac338583a34e7437504a26f2bfb12f7424285",
+ "gpu": "NVIDIA GeForce RTX 4090",
+ "horas_gpu": 11.52,
+ "tokens_por_s": 18442,
+ "vram_max_gb": 18.41,
+ "hiperparametros": {
+  "preset": "alberti_v4_loop18_moe128g",
+  "loop_layout": "3 prelude + 6 core x 2 loops + 3 coda (12 physical / 18 executed)",
+  "iter_router": true,
+  "batch": 64,
+  "micro": 4,
+  "pasos": 11953,
+  "contexto": 1000,
+  "ancho": 512,
+  "moe": "128x160 top-6 + shared=576 (Spline-KAN7)",
+  "ck_100_blend": "0.80*ck_100_ema + 0.20*ck_075",
+  "precision": "bf16 (eval fp32)"
+ }
+}

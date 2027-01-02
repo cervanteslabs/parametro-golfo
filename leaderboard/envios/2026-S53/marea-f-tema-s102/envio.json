@@ -1,0 +1,220 @@
+{
+  "nombre": "marea-f-tema-s102",
+  "autores": [
+    "VictorUceda"
+  ],
+  "semana": "2026-S53",
+  "base": "#326",
+  "aporta": "Memoria temática causal sobre Marea F de FranciscoAndreo. Reparte por separado la probabilidad entre las 32 primeras opciones y dentro del resto del vocabulario a partir de filas afines al prefijo visible.",
+  "cambios": [
+    "Solo cambia el lector de ck_100. Se conservan la red, Foco y las tres rutas de #326. Los cuatro primeros cortes y sus evaluaciones proceden de esa misma revisión.",
+    "Índice de frecuencia por fila y bigramas del primer parquet en orden. Tras 32 tokens visibles se consultan 32 filas similares y la consulta se renueva cada 64 tokens dentro del segmento.",
+    "Corrección de las 96 primeras candidatas, normalizada por grupos. Fuera de las 96 primeras, mezcla del 1 % con las continuaciones de esas filas cuando hay soporte.",
+    "El piloto pareado sobre 384 filas del corpus común confirmó la mejora dentro y fuera de las 32 primeras antes de evaluar el corte final."
+  ],
+  "codigo": "https://github.com/VictorUceda/parametro-golfo/commit/3a6111047438e20a088c8e14636e584b9a5ca889",
+  "pesos": {
+    "repo": "victorucd/minigolfo-marea-f-tema-s102",
+    "revision": "94e6f2b6adf96e4467239586a546eccc9e8e533c"
+  },
+  "parametros": {
+    "totales": 2357617620,
+    "activos": 65595538
+  },
+  "tokens": 745536000,
+  "filas_repetidas": 245536,
+  "flops": 299639452237154574,
+  "como_se_cuentan_los_flops": "Se heredan 298211452237154574 FLOPs de entrenamiento de Marea F (#326, FranciscoAndreo), que incluyen la interpolación de las EMA y el ajuste de Foco. Se conservan los 713476370 parámetros aprendidos. Los activos son los de entrenamiento. Las tres rutas de inferencia usan 65595538, 65595538 y 67954834 activos. No se actualizan pesos de red. Se suman reservas de desarrollo de 2 × 10^12 por cada una de 512 filas de sonda con Pícaro V8, 10^12 por cada una de 384 filas de diagnóstico con Marea y 2 × 10^13 para estadísticas, tablas enteras y aritmética del lector. Son estimaciones conservadoras, no medidas de hardware. Las sondas no añaden pasos de optimizador a Marea. El lector añade 636197338 enteros en Safetensors al recuento de 1721420282 elementos original. La lectura del índice y las tres rutas del examen son inferencia. Véanse el README, ajuste.json y medidas/ en el commit enlazado y la auditoría de la base en https://github.com/FranciscoAndreo/parametro-golfo/tree/e5f3c2dc2f3f40cd32a5140dd34be6932bdab7d9/experimentos/iberia_marea_v2.",
+  "semilla": 102,
+  "revision_datos": "afaac338583a34e7437504a26f2bfb12f7424285",
+  "gpu": "NVIDIA GeForce RTX 5090 + NVIDIA GeForce RTX 4070",
+  "horas_gpu": 6.07795,
+  "tokens_por_s": 34072.9,
+  "vram_max_gb": 30.77,
+  "hiperparametros": {
+    "preset": "alberti_v4_b_moe128g",
+    "seed": 102,
+    "max_rows": 742080,
+    "wrap_rows": 500000,
+    "batch": 48,
+    "micro": 8,
+    "ademamix": true,
+    "ademamix_alpha": 3.0,
+    "ademamix_beta3": 0.995,
+    "lr_matrix": 0.011,
+    "lr_tokens": 0.008,
+    "lr_pairs": 0.008,
+    "lr_head": 0.0016,
+    "lr_scalar": 0.006,
+    "wd_matrix": 0.025,
+    "wd_tokens": 0.0,
+    "wd_pairs": 0.03,
+    "wd_head": 0.015,
+    "decay_frac": 0.4,
+    "lr_floor": 0.005,
+    "ema_rate": 0.002,
+    "router_gamma": 0.005,
+    "router_freeze_frac": 0.9,
+    "no_dropout": false,
+    "dropout_final": "decay",
+    "polar_express": true,
+    "segmented": true,
+    "fast_ema": true,
+    "regularize_repeat": true,
+    "expert_ns_iters": 6,
+    "da_fase3": "on",
+    "replay_block_rows": 1024,
+    "vocab_size": 16384,
+    "num_hidden_layers": 18,
+    "hidden_size": 512,
+    "max_position_embeddings": 1000,
+    "attn_dim": 384,
+    "head_dim": 64,
+    "moe_experts": 160,
+    "moe_topk": 8,
+    "moe_expert_dim": 128,
+    "moe_shared_dim": 512,
+    "neural_aux": 0.4,
+    "lex_buckets": 262144,
+    "lex_dim": 96,
+    "optimizador": "normuon_pe6+safe_ademamix",
+    "pasos": 15460,
+    "ordenes": [
+      3,
+      4,
+      5,
+      6,
+      8,
+      12
+    ],
+    "max_observaciones": 128,
+    "prefix_token_id": 1,
+    "evaluacion": "float32",
+    "contexto": 1000,
+    "parametros_aprendidos": 713476370,
+    "elementos_indice": 615454578,
+    "elementos_lexicos": 54141452,
+    "otros_buffers": 861851,
+    "lector": "low_r0.4",
+    "torch": "2.14.1+cu130",
+    "interpolacion_ema": {
+      "ck_100": 0.8,
+      "ck_075": 0.2
+    },
+    "elementos_archivo": 224016322,
+    "ordenes_archivo": [
+      8,
+      10,
+      12,
+      16,
+      22,
+      32
+    ],
+    "max_votos_archivo": 128,
+    "confianza_archivo": {
+      "sorpresa": 0.3,
+      "longitud": 0.3,
+      "sesgo": -3.3,
+      "historial": 0.5,
+      "maximo": 0.93,
+      "ventana": 32
+    },
+    "elementos_respaldo": 113469709,
+    "ordenes_respaldo": [
+      5,
+      6,
+      7
+    ],
+    "prioridad": "archivo largo",
+    "foco_top_k": 32,
+    "foco_parametros": 37440,
+    "foco_lote": 2,
+    "foco_semilla": 103,
+    "foco_filas": [
+      242080,
+      245536
+    ],
+    "foco_pasos": 1728,
+    "foco_ema": 0.01,
+    "foco_tasa_maxima": 0.0016,
+    "foco_optimizador": "AdamW",
+    "foco_flops": 1728000000000000,
+    "rutas": {
+      "corte": "ck_100",
+      "pesos": [
+        0.5,
+        0.25,
+        0.25
+      ],
+      "expertos_por_paso": [
+        8,
+        8,
+        9
+      ],
+      "parametros_activos_por_paso": [
+        65595538,
+        65595538,
+        67954834
+      ],
+      "parametros_entrenados_extra": 0,
+      "flops_entrenamiento_extra": 0
+    },
+    "memoria_tematica": {
+      "origen": {
+        "repo": "FranJAndreo/iberia-marea-rutas-foco-plus-f-s102",
+        "revision": "b435358c420ada878e314948208da28d922bf8e0"
+      },
+      "autor_base": "FranciscoAndreo",
+      "codigo_base": "https://github.com/FranciscoAndreo/parametro-golfo/commit/e5f3c2dc2f3f40cd32a5140dd34be6932bdab7d9",
+      "corte": "ck_100",
+      "prefijo_filas": 500000,
+      "vecinos": 32,
+      "primer_tramo": 32,
+      "intervalo": 64,
+      "max_terminos": 64,
+      "df_maxima": "floor(n/12)",
+      "candidatos": 96,
+      "grupo_inicial": 32,
+      "corregir_grupo_inicial": true,
+      "mezcla_condicional": 0.01,
+      "elementos_enteros": 636197338,
+      "reserva_desarrollo_flops": 1428000000000000,
+      "coeficientes": "experimentos/marea_f_tema/tema.py",
+      "estadisticas_ajuste": "experimentos/marea_f_tema/ajuste.json",
+      "sonda_anterior": {
+        "modelo": "Mindcraft/picaro-v8",
+        "revision": "ae0d9b433b184d23a78885e857457b1af3abc0a6",
+        "corte": "ck_050",
+        "prefijo_indice": 379200,
+        "panel": [
+          381000,
+          381256
+        ]
+      },
+      "panel_confirmacion_sonda": [
+        408000,
+        408256
+      ],
+      "piloto_marea_f": {
+        "prefijo": 371040,
+        "filas": [
+          371040,
+          371424
+        ],
+        "delta_bpb": -0.0005075102498768895,
+        "ic95": [
+          -0.000612605383809988,
+          -0.00040528366568765245
+        ]
+      },
+      "medicion": "Los campos de GPU, horas, velocidad y VRAM del entrenamiento son los publicados por #326. La H200 solo interviene en la nueva evaluación, el piloto y las comprobaciones.",
+      "gpu_piloto_y_evaluacion": "NVIDIA H200",
+      "segundos_trabajo_completo": 1148.867,
+      "segundos_lm_eval": "927.9735501910327",
+      "vram_maxima_controles_bytes": 13503502336,
+      "evaluacion": "BPB v1.2, FP32, batch 1, prefix_token_id 1, ventana 1000",
+      "version_transformers": "4.57.6",
+      "version_lm_eval": "0.4.13"
+    }
+  }
+}

@@ -1,0 +1,48 @@
+NOTICE — Third-Party Code Attribution (Apache-2.0)
+
+Picaro V7 (`picaro-v7-2027`, `experimentos/picaro-v7-2027/`) is released under the Apache License,
+Version 2.0, and builds upon open-source contributions from the Parametro Golfo community:
+
+1. `alberti-v4` (Wave 7) by @Iznardo — PR #159, #165, #193 (Apache-2.0).
+   Provides the 18L x d=512 backbone, decoupled 6Q/2KV attention, 2 symmetric Value Embeddings,
+   ReadoutSkip/backout, U-Net per-channel skips, Canon-A/C (k=8), lex_v6 (10 coprime tables) + PLE=48,
+   multi-layer Engram, causal 2-depth ROSA, CausalDeltaReadout, 11-branch CopyAbstain router,
+   NorMuon + Safe Dense-Only AdEMAMix optimizer, and FlopCounterMode FLOPs auditor.
+2. `moe128-sobre-alberti-v4` and `moe128g-ns5` by @Neorichi — PR #211, #212, #251, #255, #286, #287, #296 (Apache-2.0).
+   Provides the fine-grained MoE-128 x 160 top-6 + gated shared=576 architecture and 5-iteration
+   Newton-Schulz orthogonalization on 3D MoE expert tensors.
+3. `moe128-memoria` and `moe128-memoria-conjunta` by @pablosanchezcontento-afk — PR #246, #267, #268 (Apache-2.0).
+   Provides the exact multi-order (3..7) corpus n-gram count memory, chunked leave-one-out / causal
+   prefix table schedule (`S1..S8`, `L0..L4`, `R`), and joint training objective `0.5 * mix_nll + 0.5 * net_nll`.
+4. `Baciyelmo` / `Baciyelmo v2` by @fj-blanco — PR #253, #254, #264, #265 (Apache-2.0) and
+   `ns5-memoria-interp` / `ns5-conjunta-frases` / `ns5-conjunta-compuerta` by @VictorUceda — PR #273, #274, #292, #293, #294, #295 (Apache-2.0).
+   Provides the 80/20 `ck_100 + ck_075` weight interpolation recipe and the single-occurrence phrase
+   memory (`LENS = 4, 5, 7, 11, 19`), sticky causal HMM tracker, causal Bayesian filter, certified
+   BPE merge suppression, and observed lexical continuation prior.
+5. Earlier and concurrent architectural & methodological precedents from Parametro Golfo contributors:
+   - @rubenfb23 (PR #154 `bretema`: discrete corpus transition memory precedent)
+   - @hsilvosa (PR #124 / #272: multi-layer Engram injection & SWA/mHC ablations)
+   - @FranciscoAndreo (PR #125: MorphEmbed and MoS-Morph output head)
+   - @Greg3001 (PR #186 / #198 `llull`: lexical table regularization & dropout findings)
+   - @RHerAle (PR #226 / #263: mHC 4-stream negative ablation on `alberti-v4`)
+   - @Javipercor (PR #269: Polar Express / AntiMem v2 findings)
+   - @EduardGilM (PR #275 / #276) and @CalvoSeko (PR #283 / #284 / #288 / #289)
+
+New contributions in `picaro-v7-2027` (building on `picaro-v6-s101`, PR #290 / #291, and
+`ArthurOstapenko/discoveries-pretrain`, MIT):
+- Zero-retrain post-training stack (+155,147 trainable parameters, +1.36 PF total including shared
+  forward cache and 4-fold cross-validation) calibrated strictly on the next 4,000 sequential
+  Epoch-2 continuation rows `[258,400, 262,400)` inside Chunk 4 with strictly disjoint leave-chunk-out
+  tables (`L4`, `hdcm_no_L4`, `prefijo_500000_no_L4`) and zero-loss swap to full `[0, 500,000)` tables:
+  1. `HDCM-Fusion` (Hierarchical Document-Frequency Calibrated Memory Fusion): adds exact distinct-document
+     counts `df` for `r3..r7`, selective raw bigram `r2_sel` (`df>=4, M/B>=0.25`), raw 8-gram `r8`, and
+     accent/case-folded canonical orders `c3..c6`, fused via longest-hit `provider/altpred` cascade and
+     uncertainty-conditioned Sparse-Support Product-of-Experts with relative-surprise boost (`5,973` params).
+  2. `OGRD-Phrase` (Oracle-Guided Retrieval Disambiguation): replaces uniform `1/n` multi-hit smearing
+     inside single-occurrence phrase retrieval with an entropy-centered base-model oracle functional
+     `psi_t(v) = log q(v) + H_t` and depth-conditioned softmax-1 null abstention (`20` scalars), raising
+     multi-hit HMM follow accuracy from `28.97%` to `34.68%`.
+  3. `EG-CLR` (Entropy-Gated Top-48 Competitive Logit Refiner): breaks the rank-512 softmax bottleneck
+     over the unified `Top-48` candidate cohort with zero new vocabulary embeddings, reusing frozen
+     `[W_head, W_tok, MorphEmbed]` and a deterministic `48x48x6` lexical-conflict adjacency tensor inside
+     a 1-layer 4-head competitive self-attention block with exact LogSumExp partition conservation (`149,154` params).

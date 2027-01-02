@@ -1,0 +1,43 @@
+{
+ "nombre": "loom-moe-48e",
+ "autores": [
+  "Jamarlli"
+ ],
+ "semana": "2026-S53",
+ "base": "baseline",
+ "aporta": "Looped MoE (2 + 4x2 + 2) con 48 expertos aplanados en el núcleo compartido, atención GQA sin compartir, router y balanceo independientes por vuelta (LOOM), Value Residual y DepthAttnRes.",
+ "cambios": [
+  "Núcleo recursivo de 4 capas x 2 vueltas con pool compartido de 48 expertos SwiGLU (top-2 + 1 compartido) y routers + sesgos de balanceo independientes por vuelta",
+  "Atención GQA (8/2, head_dim=64) sin compartir pesos entre vueltas, con QK-Norm y Value Residual desde v0",
+  "Preludio (2L) y epílogo (2L) con 32 expertos top-2 + 1 compartido, y DepthAttnRes entre etapas",
+  "Optimizador NorMuon (Newton-Schulz en FP32) para matrices 2D/3D y AdamW para embeddings, routers y normas; 960,96 M tokens (~44,8 M parámetros activos)"
+ ],
+ "codigo": "https://github.com/Jamarlli/parametro-golfo/commit/4cb10e5",
+ "pesos": {
+  "repo": "javiermtinez/minigolfo-loom-moe-48e-s101",
+  "revision": "07fd8b3e78750be7eace8000b1e6b4cfa633353e"
+ },
+ "parametros": {
+  "totales": 274480667,
+  "activos": 44842512
+ },
+ "tokens": 960960000,
+ "filas_repetidas": 0,
+ "flops": 293996563660800000,
+ "como_se_cuentan_los_flops": "F_tri conservador por token = 6 * P_mat_activos + 6 * L_eff * q_dim * (T + 1) + reserva de router (6*top_k*d + 512 por capa efectiva), con L_eff=12, T=1000, 44.842.512 parámetros activos y 960.960.000 tokens (2,940e17 FLOPs; 6ND = 2,586e17 FLOPs).",
+ "semilla": 101,
+ "revision_datos": "afaac338583a34e7437504a26f2bfb12f7424285",
+ "gpu": "NVIDIA GeForce RTX 5090",
+ "horas_gpu": 10.148163,
+ "tokens_por_s": 26303.6,
+ "vram_max_gb": 15.961,
+ "hiperparametros": {
+  "arquitectura": "LOOM-MoE 2 + 4x2 + 2 (12 capas efectivas), d=512, GQA 8/2 hd=64",
+  "expertos": "32e en preludio/epílogo, 48e en núcleo compartido, top-2 + 1 compartido (h=512)",
+  "optimizador": "NorMuon (lr=0.02, wd=0.01, NS5 FP32) + AdamW (embed_lr=0.0015, norm/router_lr=0.0006)",
+  "lote": "64 filas (micro-batch 16 x 4) = 64.000 tokens/paso",
+  "pasos": 15015,
+  "contexto": 1000,
+  "schedule": "warmup 2% + coseno hasta 10% del LR pico"
+ }
+}

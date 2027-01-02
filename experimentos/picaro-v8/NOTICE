@@ -1,0 +1,58 @@
+NOTICE — Third-Party Code Attribution (Apache-2.0)
+
+Picaro V8 (`picaro-v8`, `experimentos/picaro-v8/`) is released under the Apache License,
+Version 2.0, and builds upon open-source contributions from the Parametro Golfo community:
+
+1. `alberti-v4` (Wave 7) by @Iznardo — PR #159, #165, #193 (Apache-2.0).
+   Provides the 18L x d=512 backbone, decoupled 6Q/2KV attention, 2 symmetric Value Embeddings,
+   ReadoutSkip/backout, U-Net per-channel skips, Canon-A/C (k=8), lex_v6 (10 coprime tables) + PLE=48,
+   multi-layer Engram, causal 2-depth ROSA, CausalDeltaReadout, 11-branch CopyAbstain router,
+   NorMuon + Safe Dense-Only AdEMAMix optimizer, and FlopCounterMode FLOPs auditor.
+2. `moe128-sobre-alberti-v4` and `moe128g-ns5` by @Neorichi — PR #211, #212, #251, #255, #286, #287, #296 (Apache-2.0).
+   Provides the fine-grained MoE-128 x 160 top-6 + gated shared=576 architecture and 5-iteration
+   Newton-Schulz orthogonalization on 3D MoE expert tensors.
+3. `moe128-memoria` and `moe128-memoria-conjunta` by @pablosanchezcontento-afk — PR #246, #267, #268 (Apache-2.0).
+   Provides the exact multi-order (3..7) corpus n-gram count memory, chunked leave-one-out / causal
+   prefix table schedule (`S1..S8`, `L0..L4`, `R`), and joint training objective `0.5 * mix_nll + 0.5 * net_nll`.
+4. `Baciyelmo` / `Baciyelmo v2` by @fj-blanco — PR #253, #254, #264, #265 (Apache-2.0) and
+   `ns5-memoria-interp` / `ns5-conjunta-frases` / `ns5-conjunta-compuerta` / `ns5-compuerta-rutas` /
+   `picaro-v7-rutas` by @VictorUceda — PR #273, #274, #292, #293, #294, #295, #304, #305, #306, #307 (Apache-2.0).
+   Provides the 80/20 `ck_100 + ck_075` weight interpolation recipe, the single-occurrence phrase
+   memory (`LENS = 4, 5, 7, 11, 19`), sticky causal HMM tracker, causal Bayesian filter, certified
+   BPE merge suppression, observed lexical continuation prior, and the zero-parameter 3-route MoE
+   expert mixture (`0.5 * top-6 + 0.25 * swap 6th->7th + 0.25 * top-7`), which we integrate cleanly
+   inside the base backbone forward pass (`Inner3`) so the downstream memory and refiner stack runs once.
+5. Earlier and concurrent architectural & methodological precedents from Parametro Golfo contributors:
+   - @rubenfb23 (PR #154 `bretema`: discrete corpus transition memory precedent)
+   - @hsilvosa (PR #124 / #272 / #308: multi-layer Engram injection & SWA/mHC ablations)
+   - @FranciscoAndreo (PR #125: MorphEmbed and MoS-Morph output head)
+   - @Greg3001 (PR #186 / #198 `llull`: lexical table regularization & dropout findings)
+   - @RHerAle (PR #226 / #263: mHC 4-stream negative ablation on `alberti-v4`)
+   - @Javipercor (PR #269 / #297 / #300: Polar Express / AntiMem v2 & exact memory findings)
+   - @EduardGilM (PR #275 / #276), @CalvoSeko (PR #283 / #284 / #288 / #289 / #298 / #299),
+     and @AlejandroLavandeira (PR #209 / #301 / #309)
+
+New contributions in `picaro-v8` (building on `picaro-v6-s101` PR #290/#291, `picaro-v7-2027` PR #302/#303,
+and `ArthurOstapenko/discoveries-pretrain`, MIT):
+- Zero-retrain post-training stack (`+1.936 PF` measured via PyTorch `FlopCounterMode` including shared
+  4,000-row forward cache, all 4-fold cross-validation, and rejected ablations; grand total `2.9915e17 <= 3.00e17`)
+  calibrated strictly on the sequential Epoch-2 continuation `[258,400, 262,400)` inside Chunk 4 with
+  strictly disjoint leave-chunk-out tables (`L4`, `hdcm_no_L4`, `prefijo_500000_no_L4`) and zero-loss
+  swap to full `[0, 500,000)` tables:
+  1. `HDCM-Fusion` (`5,973` params) + `OGRD-Phrase` (`20` scalars) retained from `picaro-v7-2027`.
+  2. `DT-CLDA` (Dual-Timescale Closed-Loop Document Adapter, `489,820` params/fold, 4-fold ensemble):
+     test-time causal fast-weight adapter with zero-mean corpus-baseline centering, provably
+     Lyapunov-contractive Fast (`[0.50, 0.88]`) + Slow (`[0.94, 0.998]`) Rank-1 DPLR memory,
+     exact `C=64` chunkwise `solve_triangular` with exact intra-document `<eos>` resets, and
+     closed-form ridge-leverage `PE-Gate` excitation (`-0.264 mBPB` OOF across 4/4 languages).
+  3. `GBMC` (Gapped Morphology-Aware Local Copy, `0` params) + 5 strictly causal intra-document
+     entity/repetition channels: banded semi-local Smith-Waterman alignment (`W=12`, indel-tolerant)
+     over accent/case-folded `canon` and 4-char `stem4` views with Softmax-1 scoring.
+  4. `EG-CLR V2` (2-layer `d_r=64` 4-head Top-48 Competitive Logit Refiner, `182,586` params/fold,
+     4-fold variance-reduced ensemble with exact LogSumExp partition conservation): 18 provenance
+     channels fusing base/V6/HDCM/OGRD, BPE/lexicon flags, 5 intra-document entity features,
+     2 GBMC gapped-alignment probabilities, and `DT-CLDA` shift & `PE-Gate` channels (`-1.301 mBPB`
+     OOF on top of `DT-CLDA` across 4/4 languages).
+  5. Inner 3-route MoE backbone mixture (`Inner3`, adopting @VictorUceda's `#304/#307` fixed 3-route
+     recipe inside `_base_dist_full_v6` with a `13.7x` faster sorted per-expert FP32 evaluation loop),
+     so the entire post-training stack runs once on the variance-reduced backbone distribution.

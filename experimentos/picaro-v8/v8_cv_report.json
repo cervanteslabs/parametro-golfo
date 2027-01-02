@@ -1,0 +1,104 @@
+{
+  "cal_range": [
+    258400,
+    262400
+  ],
+  "v7_reference_oof_bpb": 0.9459895632173841,
+  "ogrd_v2": {
+    "skipped": true,
+    "note": "Previously gated out on 4-fold CV (-0.009 mBPB, indoc_b=-1.4914, ACCEPT=False); using frozen V7 OGRD-Phrase.",
+    "use_ogrd_v2": false
+  },
+  "dt_clda": {
+    "pre_oof": {
+      "weighted_bpb": 0.9470571064653092,
+      "es": 0.9228018218830445,
+      "ca": 0.9814314895960832,
+      "gl": 0.9263300003768209,
+      "eu": 0.9819203985875523
+    },
+    "clda_oof": {
+      "weighted_bpb": 0.9467933702825797,
+      "es": 0.9225679860574308,
+      "ca": 0.9811453526109827,
+      "gl": 0.92604544562301,
+      "eu": 0.9816400810640435
+    },
+    "delta_mbpb": -0.2637,
+    "langs_improved": 4,
+    "use_dtclda": true,
+    "params": 489820,
+    "epochs": 3,
+    "measured_flops": 106244446617600,
+    "sec": 242.3
+  },
+  "cbpr": {
+    "pre_oof": {
+      "weighted_bpb": 0.9467933473429861,
+      "es": 0.9225679761683309,
+      "ca": 0.9811453444918568,
+      "gl": 0.9260453950437665,
+      "eu": 0.9816400448426454
+    },
+    "cbpr_oof": {
+      "weighted_bpb": 0.9467840284548269,
+      "es": 0.9225660785065201,
+      "ca": 0.9811212361218985,
+      "gl": 0.9260340410352309,
+      "eu": 0.9816327081039647
+    },
+    "delta_mbpb": -0.0093,
+    "langs_improved": 4,
+    "use_cbpr": false,
+    "params": 196710,
+    "epochs": 4,
+    "measured_flops": 64963051962368,
+    "sec": 263.2
+  },
+  "egclr_v2": {
+    "pre_oof": {
+      "weighted_bpb": 0.9467933473429861,
+      "es": 0.9225679761683309,
+      "ca": 0.9811453444918568,
+      "gl": 0.9260453950437665,
+      "eu": 0.9816400448426454
+    },
+    "egclr_v2_oof": {
+      "weighted_bpb": 0.9454924832633368,
+      "es": 0.9212750872806528,
+      "ca": 0.9798779441071046,
+      "gl": 0.9247743833193425,
+      "eu": 0.9802599143289308
+    },
+    "delta_mbpb": -1.3009,
+    "langs_improved": 4,
+    "recall48": 0.88167,
+    "active_toks_trained": 49883362,
+    "measured_flops_per_active_tok": 24009798.1,
+    "measured_flops": 1197689452014213,
+    "best_eps": [
+      5,
+      5,
+      4,
+      4
+    ],
+    "params_per_fold": 182586,
+    "params_ensemble4": 730344,
+    "use_egclr_v2": true,
+    "sec": 2860.6
+  },
+  "flops": {
+    "base_v6_pf": 297.218,
+    "fwd_cache_pf": 0.5225,
+    "hdcm_pf": 0.0086,
+    "ogrd_pf": 0.0,
+    "dt_clda_pf": 0.1062,
+    "cbpr_pf": 0.1008,
+    "egclr_v2_pf": 1.1977,
+    "stage2_total_pf": 1.9359,
+    "grand_total_flops": 299153907482631813,
+    "grand_total_pf": 299.1539,
+    "within_cap": true
+  },
+  "total_sec": 3539.9
+}

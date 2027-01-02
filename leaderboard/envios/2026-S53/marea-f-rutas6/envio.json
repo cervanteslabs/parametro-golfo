@@ -1,0 +1,204 @@
+{
+ "nombre": "marea-f-rutas6",
+ "autores": [
+  "Neorichi"
+ ],
+ "semana": "2026-S53",
+ "base": "#326",
+ "aporta": "Un cambio de inferencia sobre Marea F (#326), sin reentrenar nada ni ajustar ningún parámetro: el lector de rutas de ck_100 mezcla 6 rutas de expertos en lugar de 3, con la receta «todas@0,5» del piloto de VictorUceda (#304): 0,5·top-8 + 0,1·(8.º→9.º) + 0,1·(8.º→9.º si el margen < 0,5) + 0,1·top-9 + 0,1·top-10 + 0,1·top-7. Cada ruta es una lectura completa de Marea (red, Concordance, lector, archivo, respaldo y Foco). Los pesos y los cortes ck_010..ck_075 son los de Marea F byte a byte. BPB ponderado de 0,934005 a 0,933944.",
+ "cambios": [
+  "ck_100: el lector de rutas de Marea pasa de 3 rutas (0,5/0,25/0,25) a 6 (todas@0,5 de la #304). Se mezclan las probabilidades de lecturas completas con logaddexp, como en Marea. No añade parámetros. Sin la clave e5_rutas del config, el módulo es el de Marea F.",
+  "Prerregistro (13:57 UTC del 1-ene, commit 220b67a, antes de cualquier examen de E5-A): receta fija, un control x0 (Marea F tal cual, tolerancia 1e-5) y un único examen; envío solo si baja de min(0,9340051761; x0).",
+  "Comprobaciones: prueba de la receta en CPU (rutas 0–2 bit a bit iguales que las publicadas, causalidad exacta en las 6), identidad del parche apagado (0,0 exacto), verify_hf.py de la #325 (todas las diferencias 0,0), prueba de la #149 (0,0 en futuro y lote) y control x0: Marea F examinada aquí da 0,9340049898, frente a 0,9340051761 en la #326.",
+  "Pérdida de predicción. 60 % de la mezcla con memoria y 40 % de predicción neuronal (en #311, 75 % de mezcla con memoria y 25 % de predicción neuronal).",
+  "Expertos por capa. 160 × 128, top 8 y compartido de 512 (en #311, 192 × 96, top 8 y compartido de 512).",
+  "Residual. Dos vías con rotaciones de Cayley y una proyección de diez controles por bloque (en #311, una vía principal).",
+  "Ortogonales de NorMuon. Cinco pasos de Polar Express y uno de pulido en tronco y expertos (en #311, newton–Schulz de cinco pasos).",
+  "Atención durante el entrenamiento. FlashAttention de longitud variable, con el mismo límite de documento y fila (en #311, máscara por documento).",
+  "Regularización. En la segunda vuelta se refuerza el enmascarado léxico, se suprime de forma aleatoria una contribución de experto y se atenúan los aciertos muy seguros (en #311, la de Marea B).",
+  "Arranque de EMA. Máximo de 10/(paso + 9) y 0,002 (en #311, máximo de 1/paso y 0,002).",
+  "Recorrido de la red. 742.080 filas, lote 48 y semilla 102 (en #311, 765.440 filas, lote 64 y semilla 101).",
+  "Frases largas. Firmas de 8 a 32 tokens para contextos fuera de las 128 observaciones recientes, con confianza según la sorpresa y los aciertos previos (en #311, sin archivo de frases).",
+  "Respaldo. Si no hay coincidencia larga, se buscan contextos de 5 a 7 tokens en un directorio de trigramas del mismo prefijo (en #311, sin respaldo).",
+  "Corrección de candidatos. 3.456 filas adicionales, en orden, para redistribuir la masa de los 32 candidatos principales en el corte final (en #311, sin una segunda etapa de ajuste).",
+  "Rutas al 100 %. Mezcla en probabilidad de la ruta habitual, reemplazar el experto de rango 8 por el siguiente y leer los 9 primeros (0,5/0,25/0,25) (en #311, lectura única)."
+ ],
+ "codigo": "https://github.com/Neorichi/parametro-golfo/tree/e42ad059ec970aaa14fb87628653c3f153286960/experimentos/marea-f-rutas6",
+ "pesos": {
+  "repo": "neorichi/minigolfo-marea-f-rutas6",
+  "revision": "53db605cc8925cf8ba79ddc910a6c2ba7571f310"
+ },
+ "parametros": {
+  "totales": 1721420282,
+  "activos": 65595538
+ },
+ "tokens": 746692000,
+ "filas_repetidas": 246692,
+ "flops": 298451412878379406,
+ "como_se_cuentan_los_flops": "Los de la base #326, 298.211.452.237.154.574 (los de Marea F, #326), más lo de este envío, medido con torch.utils.flop_counter.FlopCounterMode en GPU FP32 con las mismas entradas de cada paso (Marea rellena cada fila a 1.000 tokens en cada ruta, así que cada llamada cuesta filas × coste de una fila): piloto de la #304 (VictorUceda), que eligió la receta «todas@0,5»: 168.933.100.000.000; identidad, prueba de la PR #149 y medida de FLOPs sobre Marea F publicada (29 filas de 1.000 tokens a 703.135.342.464 FLOPs): 20.390.924.931.456; verify_hf.py de la #325, prueba de la PR #149 y medida de FLOPs sobre E5-A (36 filas a 1.406.572.674.816 FLOPs): 50.636.616.293.376. Añadido: 239.960.641.224.832. Total 298.451.412.878.379.406 <= 3e17 (cuenta exacta con enteros), y ck_075 sigue por encima del 74,5 %. El examen es inferencia y no se cuenta. `tokens` y `filas_repetidas` suman a los de la base 1156 pasadas de 1.000 tokens sobre filas de entreno (las del piloto de la #304); las comprobaciones de E5-A usan tokens sintéticos. Parámetros: los de la base; el cambio no añade ninguno.",
+ "semilla": 102,
+ "revision_datos": "afaac338583a34e7437504a26f2bfb12f7424285",
+ "gpu": "NVIDIA GeForce RTX 5090 + NVIDIA GeForce RTX 4070 (base #326) y NVIDIA GeForce RTX 4070 Ti SUPER (comprobaciones y examen de este envío)",
+ "horas_gpu": 7.3468,
+ "tokens_por_s": 34072.9,
+ "vram_max_gb": 30.77,
+ "hiperparametros": {
+  "preset": "alberti_v4_b_moe128g",
+  "seed": 102,
+  "max_rows": 742080,
+  "wrap_rows": 500000,
+  "batch": 48,
+  "micro": 8,
+  "ademamix": true,
+  "ademamix_alpha": 3.0,
+  "ademamix_beta3": 0.995,
+  "lr_matrix": 0.011,
+  "lr_tokens": 0.008,
+  "lr_pairs": 0.008,
+  "lr_head": 0.0016,
+  "lr_scalar": 0.006,
+  "wd_matrix": 0.025,
+  "wd_tokens": 0.0,
+  "wd_pairs": 0.03,
+  "wd_head": 0.015,
+  "decay_frac": 0.4,
+  "lr_floor": 0.005,
+  "ema_rate": 0.002,
+  "router_gamma": 0.005,
+  "router_freeze_frac": 0.9,
+  "no_dropout": false,
+  "dropout_final": "decay",
+  "polar_express": true,
+  "segmented": true,
+  "fast_ema": true,
+  "regularize_repeat": true,
+  "expert_ns_iters": 6,
+  "da_fase3": "on",
+  "replay_block_rows": 1024,
+  "vocab_size": 16384,
+  "num_hidden_layers": 18,
+  "hidden_size": 512,
+  "max_position_embeddings": 1000,
+  "attn_dim": 384,
+  "head_dim": 64,
+  "moe_experts": 160,
+  "moe_topk": 8,
+  "moe_expert_dim": 128,
+  "moe_shared_dim": 512,
+  "neural_aux": 0.4,
+  "lex_buckets": 262144,
+  "lex_dim": 96,
+  "optimizador": "normuon_pe6+safe_ademamix",
+  "pasos": 15460,
+  "ordenes": [
+   3,
+   4,
+   5,
+   6,
+   8,
+   12
+  ],
+  "max_observaciones": 128,
+  "prefix_token_id": 1,
+  "evaluacion": "float32",
+  "contexto": 1000,
+  "parametros_aprendidos": 713476370,
+  "elementos_indice": 615454578,
+  "elementos_lexicos": 54141452,
+  "otros_buffers": 861851,
+  "lector": "low_r0.4",
+  "torch": "2.14.1+cu130",
+  "interpolacion_ema": {
+   "ck_100": 0.8,
+   "ck_075": 0.2
+  },
+  "elementos_archivo": 224016322,
+  "ordenes_archivo": [
+   8,
+   10,
+   12,
+   16,
+   22,
+   32
+  ],
+  "max_votos_archivo": 128,
+  "confianza_archivo": {
+   "sorpresa": 0.3,
+   "longitud": 0.3,
+   "sesgo": -3.3,
+   "historial": 0.5,
+   "maximo": 0.93,
+   "ventana": 32
+  },
+  "elementos_respaldo": 113469709,
+  "ordenes_respaldo": [
+   5,
+   6,
+   7
+  ],
+  "prioridad": "archivo largo",
+  "foco_top_k": 32,
+  "foco_parametros": 37440,
+  "foco_lote": 2,
+  "foco_semilla": 103,
+  "foco_filas": [
+   242080,
+   245536
+  ],
+  "foco_pasos": 1728,
+  "foco_ema": 0.01,
+  "foco_tasa_maxima": 0.0016,
+  "foco_optimizador": "AdamW",
+  "foco_flops": 1728000000000000,
+  "rutas": {
+   "corte": "ck_100",
+   "pesos": [
+    0.5,
+    0.25,
+    0.25
+   ],
+   "expertos_por_paso": [
+    8,
+    8,
+    9
+   ],
+   "parametros_activos_por_paso": [
+    65595538,
+    65595538,
+    67954834
+   ],
+   "parametros_entrenados_extra": 0,
+   "flops_entrenamiento_extra": 0
+  },
+  "horas_gpu_desglose": {
+   "base #326": 6.07795,
+   "marea-f-rutas6, 1× NVIDIA GeForce RTX 4070 Ti SUPER (comprobaciones y examen, con el control)": 1.2689
+  },
+  "e5_rutas": [
+   [
+    0,
+    0.5
+   ],
+   [
+    1,
+    0.1
+   ],
+   [
+    3,
+    0.1
+   ],
+   [
+    2,
+    0.1
+   ],
+   [
+    4,
+    0.1
+   ],
+   [
+    5,
+    0.1
+   ]
+  ]
+ }
+}

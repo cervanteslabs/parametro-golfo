@@ -1,0 +1,43 @@
+{
+  "seed": 101,
+  "dataset": "rubenfb23/parametro-golfo-train",
+  "revision": "afaac338583a34e7437504a26f2bfb12f7424285",
+  "sha256": "1d67b287089091adb14c48a472801acd46a59b09dc51af12b0ce28c0feacd766",
+  "tokenizer": "05427ec66211f24c48911cfc0737fce4d4aca58e418d362741202d9639adbb55",
+  "batch": 128,
+  "length": 1000,
+  "micro": 32,
+  "device": "NVIDIA A100-SXM4-80GB",
+  "torch": "2.11.0+cu130",
+  "compile": true,
+  "params": 151880776,
+  "step_flops": {
+    "exterior": 30198988800000,
+    "atencion_exterior": 3936092160000,
+    "interior": 27745320960000,
+    "atencion_interior": 1477509120000,
+    "lexico": 63406080000,
+    "salida": 8053063680000,
+    "router": 630128148480,
+    "puente": 692060160000,
+    "ema": 8178892800,
+    "copia": 287539200000,
+    "muon": 1878209331200
+  },
+  "baseline_6nd": 292897989328896000,
+  "data_sha": "61c9dad6068f4e8c836b57d5603718d1b5de9dfa5766dd08b9d67572d3c25c9b",
+  "code": {
+    "train.py": "e90d7050efe4fac3b8a550b8c89220132917b120bcd496fb3447a2129efba80e",
+    "optim.py": "1c98de7c49d4741ebde8951f44cc44d3351dd096ef05759875f0817fd599e58c",
+    "budget.py": "15149b1e1bcf76618843b4e0185d63555c0a28ba6f070e9b7a818248757ceab5",
+    "modeling_hnet.py": "4e7ce2080a9c019ed7b7763074f2850518addecea968c908b1779b4e52456e31"
+  },
+  "steps": 3906,
+  "tokens": 499968000,
+  "chunks": 249984000,
+  "flops": 292834759455866880,
+  "seconds": 2862.7854527090003,
+  "gpu_hours": 0.7952181813080557,
+  "tokens_s": 174643.89429773358,
+  "peak_gib": 16.98016595840454
+}

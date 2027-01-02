@@ -1,0 +1,76 @@
+moe128g-ns5-memoria-conjunta: moe128-memoria-conjunta (PR #267) con Newton-Schulz de 5 iteraciones en los expertos
+Copyright 2026 los autores de moe128g-ns5 (CervantesLabs, Parámetro Minigolfo)
+
+Licensed under the Apache License, Version 2.0 (the "License"); you may not use these files except in
+compliance with the License. You may obtain a copy of the License at
+
+    http://www.apache.org/licenses/LICENSE-2.0
+
+Unless required by applicable law or agreed to in writing, software distributed under the License is
+distributed on an "AS IS" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+See the License for the specific language governing permissions and limitations under the License.
+
+Esta carpeta deriva de estas obras, todas bajo Apache License 2.0:
+
+1. moe128-memoria-conjunta, de pablosanchezcontento-afk (PR #267 de cervanteslabs/parametro-golfo):
+   https://github.com/pablosanchezcontento-afk/parametro-golfo, commit c3fd58b42604005d4b19198d71dbe009dbf0238c,
+   carpeta experimentos/moe128-memoria-conjunta. Es la memoria de conteos de n-gramas entrenada a la vez que la
+   red, con su compuerta, su pérdida conjunta, sus tablas y su receta. Su aviso original está en
+   NOTICE-moe128-memoria-conjunta.
+   Copias exactas, sin cambios: modeling_w7.py, modeling_w7ngj.py, ng_joint_addon.py, optim_w7.py,
+   flops_audit_w7.py, tablas_gpu.py, ng_hash_mod.py, tablas_feed.py, empaqueta_ngj.py, prueba_ngj.py,
+   comprueba_ngj.py, lote_red.py, diag_router.py, prep_tablas.sh, entreno_p2.sh, smoke.sh y vigila_examenes.sh
+   (SHA-256 en el README).
+2. moe128g-ns5 (PR #251, carpeta experimentos/moe128g-ns5 de este mismo fork): Newton-Schulz de 5 iteraciones
+   (4 + 1 de pulido) en los expertos 3D, en lugar de 3.
+3. moe128-sobre-alberti-v4 (PR #212) y alberti-v4, de Iznardo (PR #193,
+   https://github.com/Iznardo/parametro-golfo, commit f2c477a5346bbe77d010d7d870e1c80c0052278c), de los que
+   derivan las dos anteriores.
+
+No se usa ningún peso de terceros: la red y la compuerta se entrenan desde cero.
+
+Qué se ha cambiado:
+- train_w7ng.py es el de la PR #267 con las líneas marcadas con "[ns5]": el argumento --expert-ns-iters
+  (por defecto 3, como en la PR #267), que se pasa al optimizador y se guarda en receta.json y resumen.json.
+  Es el mismo cambio que hace la PR #251 en train_w7.py.
+
+Código nuevo de esta carpeta:
+- job_ngj.sh y job_w7_envoltorio_ngj.sh: construyen las tablas, hacen la prueba corta, entrenan, empaquetan y
+  examinan cada corte, y comprueban el corte final en la instancia de una GPU.
+- compara_tablas_267.py: comprueba que las tablas de cada corte son idénticas, byte a byte, a las de los pesos
+  publicados de la PR #267.
+- pr149.py: la prueba de la PR #149 (causalidad, invariancia al lote y suma 1) en FP32 sobre un corte.
+
+moe128-memoria-conjunta: moe128-sobre-alberti-v4 entrenado desde cero con una memoria de conteos de n-gramas
+Copyright 2026 pablosanchezcontento-afk (Parámetro Minigolfo)
+
+Licensed under the Apache License, Version 2.0 (the "License"); you may not use these files except in
+compliance with the License. You may obtain a copy of the License at
+
+    http://www.apache.org/licenses/LICENSE-2.0
+
+Unless required by applicable law or agreed to in writing, software distributed under the License is
+distributed on an "AS IS" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+See the License for the specific language governing permissions and limitations under the License.
+
+Esta obra deriva de software de terceros, también bajo Apache License 2.0:
+
+1. moe128-sobre-alberti-v4, de Neorichi (PR #212 de cervanteslabs/parametro-golfo).
+   https://github.com/Neorichi/parametro-golfo/commit/f8849b3991448825bb8951c474d7c38f4d86c2a2
+2. alberti-v4 (Generación del 27, Wave 7), de Iznardo (PR #193), en la que se basa moe128.
+   https://github.com/Iznardo/parametro-golfo, commit f2c477a5346bbe77d010d7d870e1c80c0052278c
+
+No se usa ningún peso de terceros: la red se entrena desde cero con su código y su receta.
+
+Qué se ha cambiado:
+- modeling_w7.py y optim_w7.py son copias exactas de moe128.
+- modeling_w7ngj.py = modeling_w7.py de moe128, byte a byte (SHA-256 0139150C95888328…), seguido de
+  ng_joint_addon.py, que es código nuevo: la memoria de conteos, su compuerta, la pérdida conjunta y el forward
+  de evaluación con la mezcla.
+- train_w7ng.py es train_w7.py de moe128 con las líneas marcadas con "[memoria]": usa la clase de
+  modeling_w7ngj.py, pide a tablas_feed.py los rasgos de la memoria de cada micro-lote y se los pasa a la pérdida.
+- flops_audit_w7.py es el de moe128 con un cambio marcado con "[memoria]": la medida de FLOPs pasa también por la
+  compuerta y la mezcla.
+- tablas_gpu.py, ng_hash_mod.py, tablas_feed.py, empaqueta_ngj.py, prueba_ngj.py y los .sh son código nuevo.
+
+Golfo Lab added a causal phrase index, calibrated readout and inference experiments. Phrase retrieval inspired by Baciyelmo v2 (fj-blanco).

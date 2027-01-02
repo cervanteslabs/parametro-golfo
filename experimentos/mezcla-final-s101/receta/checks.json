@@ -1,0 +1,15 @@
+{
+  "LICENSE": "3ddf9be5c28fe27dad143a5dc76eea25222ad1dd68934a047064e56ed2fa40c5",
+  "NOTICE": "6800962c9bcfe0680f5d4cc520d500218896b1f8e980fe96626f0b68263d55dd",
+  "README.md": "0359286683d95eb27c211d73c9fc23760812ef80ccfcb6302057048cf6870662",
+  "assets/ck_100/config.json": "c504f76fa4f2317a6915f345b70bf661623f0994e01f75c0a5ce188b42c3ac7f",
+  "assets/ck_100/hashes.json": "8bfb00023eff357cb201e78a3c0faf05a7bd226d570f4cf0a284b002d6139679",
+  "assets/ck_100/model.safetensors.index.json": "3034acf6b474bef72a36369e339ab1c18a0152ac5da45eecc6b95335f0a0a44c",
+  "assets/ck_100/modeling_w7ngj.py": "bc4a2ceddc7217faf7b850f2d03164fe43e2a8e5c8221c7d8ed9a02cb101191a",
+  "assets/ck_100/tokenizer_config.json": "6479063faa9841cbfecf54499d1f3eb919d90a6e773d40631c3d249ae3ab4c07",
+  "assets/tokenizer.json": "05427ec66211f24c48911cfc0737fce4d4aca58e418d362741202d9639adbb55",
+  "prefix_bpe.py": "cf4a9045b9af492bb3fc677678cd75e7fa7546ce5d864f9bfa08067b3a227696",
+  "prefix_index.py": "597418f1b9acebfc456743faf42c9fae7f0ee43bb4d7176ccf23ba77f5af92fa",
+  "rebuild.py": "fa1c83e09106c9fca9935c63ffd1c20211f76807c0857288d56b8f039357a8c0",
+  "scores/ck_100.json": "d7383f2fddb757500f33e17cd0b7339485a256ee6c4c6d7d1500d12126a94c42"
+}

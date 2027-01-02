@@ -1,0 +1,41 @@
+{
+  "inputs": {
+    "model": {
+      "tokenizer.json": "05427ec66211f24c48911cfc0737fce4d4aca58e418d362741202d9639adbb55",
+      "tokenizer_config.json": "6479063faa9841cbfecf54499d1f3eb919d90a6e773d40631c3d249ae3ab4c07",
+      "model-00001-of-00002.safetensors": "24c5ec07b4f771e71962608b69646349feb7491d7a053dd30c8a683396c889d6",
+      "model-00002-of-00002.safetensors": "d5337ee941f1ced9c444c032f16f91ce397c1336d6f1c433fc507fb80e3af6c7",
+      "earlier.safetensors": "96f9a69d99c2b32c9b0e05c68c6e9a815201bb2be2e86df8dcc4d59b69d693e3",
+      "model.safetensors.index.json": "3034acf6b474bef72a36369e339ab1c18a0152ac5da45eecc6b95335f0a0a44c",
+      "config.json": "c504f76fa4f2317a6915f345b70bf661623f0994e01f75c0a5ce188b42c3ac7f",
+      "modeling_w7ngj.py": "bc4a2ceddc7217faf7b850f2d03164fe43e2a8e5c8221c7d8ed9a02cb101191a"
+    },
+    "exam": {
+      "bpb_ponderado.py": "2f01365792d68b4b2eb1af90ebc4da8362ec72729a047a8e7c5a4ed4761f62b6",
+      "manifest.json": "78f4b4271f589ef0428a7fe8be91c995f3eef31f12fa1ab7ca20588bab52d089",
+      "bpb_data.py": "46152524677c0570e9bd6512daa94693ae100a492d8dc3303f22d16628ec90ed",
+      "spanislm_bpb_heldout.yaml": "fb9b16c00cd06c9e27be81b065ebc05769e3263b7784fe20e5fcd40d74e63516",
+      "spanislm_bpb_es.yaml": "302f5cfa1878bf34dea442cc14763d4e92cdcb5b78bee82a3a874529c40db344",
+      "spanislm_bpb_ca.yaml": "78f88c55c258cc0fe246015cc6f3dc0b03477adc2caa479c1571eabb4d03e5e5",
+      "spanislm_bpb_gl.yaml": "041c7f3970f40daed56fdaf3dedf300579d2d9b2e9ea7ed2d51861b638e2f13c",
+      "spanislm_bpb_eu.yaml": "0ca8c4b78398bc824b95bbf485efc62f9a5751ea010c3adf1547fcc1b9287762"
+    },
+    "batch": 2,
+    "device": "cuda",
+    "smoke": false,
+    "lm_eval": "0.4.13",
+    "transformers": "4.57.6",
+    "torch": "2.14.1+cu132"
+  },
+  "smoke": false,
+  "result": "attempt-hocrn4u_/__workspace__prefix-69222519__blend__ck_100/results_2026-12-31T19-10-57.612494.json",
+  "sha256": "5f097546fe2725012f1ab81cf7777857289eeef2ae001e2e7f1d3dbcf50985e0",
+  "weighted_bpb": 0.9395217193470657,
+  "by_language": {
+    "es": 0.858694195564949,
+    "ca": 0.9317641714521848,
+    "gl": 0.9871568175840602,
+    "eu": 1.0612992165691857
+  },
+  "official": "es: 0.8587\nca: 0.9318\ngl: 0.9872\neu: 1.0613\nponderado: 0.9395"
+}

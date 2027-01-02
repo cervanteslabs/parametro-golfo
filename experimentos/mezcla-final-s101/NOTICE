@@ -1,0 +1,43 @@
+Mezcla final, CalvoSeko. Se combinan las probabilidades del último corte (90 %)
+y el corte al 75 % (10 %) de una sola trayectoria. La versión pública reutiliza ambos
+ficheros de pesos y comparte las tablas de entrenamiento en memoria.
+
+Frases y compuerta, Minigolfo 2026. Aportación de CalvoSeko.
+Reutilizamos los pesos, las tablas y el código publicados por pablosanchezcontento-afk
+en la PR 267 y el repositorio Pablosc528/minigolfo-moe128-memoria-conjunta-s101,
+revisión b5e20944bd8478e69000e213cde74d63394693f4, bajo Apache 2.0.
+Cambios en modeling_w7ngj.py y config.json: recuperación de frases, penalización
+de pares BPE, ajuste de una compuerta adicional y reconstrucción del índice al cargar.
+La idea de buscar frases procede de Baciyelmo v2 de fj-blanco (PR 265).
+La descripción de entrenamiento desde cero en el aviso original se refiere
+a la red de origen. En este experimento esa red se ha mantenido congelada.
+
+Aviso original de la base
+
+moe128-memoria-conjunta: moe128-sobre-alberti-v4 entrenado desde cero con una memoria de conteos de n-gramas
+Copyright 2026 pablosanchezcontento-afk (Parámetro Minigolfo)
+
+Licensed under the Apache License, Version 2.0 (the "License"); you may not use these files except in
+compliance with the License. You may obtain a copy of the License at
+
+    http://www.apache.org/licenses/LICENSE-2.0
+
+Unless required by applicable law or agreed to in writing, software distributed under the License is
+distributed on an "AS IS" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+See the License for the specific language governing permissions and limitations under the License.
+
+Esta obra deriva de software de terceros, también bajo Apache License 2.0:
+
+1. moe128-sobre-alberti-v4, de Neorichi (PR #212 de cervanteslabs/parametro-golfo).
+   https://github.com/Neorichi/parametro-golfo/commit/f8849b3991448825bb8951c474d7c38f4d86c2a2
+2. alberti-v4 (Generación del 27, Wave 7), de Iznardo (PR #193), en la que se basa moe128.
+   https://github.com/Iznardo/parametro-golfo, commit f2c477a5346bbe77d010d7d870e1c80c0052278c
+
+No se usa ningún peso de terceros: la red se entrena desde cero con su código y su receta.
+
+Qué contiene cada corte:
+- model.safetensors = red entrenada desde cero en esta ejecución + compuerta de la memoria (ng_g1, ng_g2, ng_gh)
+  + tablas de conteo de las filas de entreno ya vistas en ese corte (buffers ng_*).
+- modeling_w7ngj.py = modeling_w7.py de moe128, byte a byte (SHA-256 0139150C95888328…), seguido de
+  ng_joint_addon.py, que es código nuevo: la memoria de conteos, su compuerta, la pérdida conjunta y el forward
+  de evaluación con la mezcla.

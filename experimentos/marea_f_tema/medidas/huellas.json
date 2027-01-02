@@ -1,0 +1,6 @@
+{
+  "config.json": "8737c25c60952ae868acab0c19f6924dfc24897289188c8ac0c87a03c7a597a2",
+  "model.safetensors.index.json": "c839eb13ea4c39d3515d53ff2e8e1e17ceb995c9b0e193d89bf90ce1a7121531",
+  "modeling_marea.py": "46b21a656c8daa1a4605c62ba8c1eed0ba6a6f4243a87257006740eb3057bde4",
+  "tema.safetensors": "7d27708b67ef0d17d2079d3e49d3baa6b6901d682df6481ee340ba07785710d1"
+}

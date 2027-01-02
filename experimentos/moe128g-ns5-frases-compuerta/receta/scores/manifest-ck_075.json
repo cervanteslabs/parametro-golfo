@@ -1,0 +1,40 @@
+{
+  "inputs": {
+    "model": {
+      "tokenizer.json": "05427ec66211f24c48911cfc0737fce4d4aca58e418d362741202d9639adbb55",
+      "tokenizer_config.json": "6479063faa9841cbfecf54499d1f3eb919d90a6e773d40631c3d249ae3ab4c07",
+      "model.safetensors.index.json": "71e256fa08099f347924b7b8606d1554bbccd42fb49ad2014874ff8ffd0b83b9",
+      "model-00001-of-00002.safetensors": "429f249eb6cb33f9651a45a758637cce11085d4a65aab6efbf51cb9d1130ad27",
+      "model-00002-of-00002.safetensors": "d5337ee941f1ced9c444c032f16f91ce397c1336d6f1c433fc507fb80e3af6c7",
+      "config.json": "bde4916e668376e493ba51c4c26e70b856a14388a77082f58090956e75ae6e11",
+      "modeling_w7ngj.py": "337786aab49a5aaf8c013385ac9e2a8dfb1a29d1cc0e6d2ed7016257fc6ca852"
+    },
+    "exam": {
+      "bpb_ponderado.py": "2f01365792d68b4b2eb1af90ebc4da8362ec72729a047a8e7c5a4ed4761f62b6",
+      "manifest.json": "cf394a23c34a9208946d5ddb951392390805021fc378e54538f35bc8cb8d99d4",
+      "bpb_data.py": "e5365039cb7cab4c5004b27de86239576b179980304ec94b9bb2a9e934e9633e",
+      "spanislm_bpb_heldout.yaml": "fa058d05e661938522a2ef3f74d011d2e72e6fa1dba774eeeb1ab5521eb49a00",
+      "spanislm_bpb_es.yaml": "5076319de57c537bb57787b2e19e45d97801800ccb5b3563077811c33ff3a8a9",
+      "spanislm_bpb_ca.yaml": "e745a08e18136a79e9d01e483604c843e40237f261839ce010c5f0da57beed4a",
+      "spanislm_bpb_gl.yaml": "9dd4b624d7617bca653fe9ccd7a7db788605cf428212d9a81a94cf813b4fa74d",
+      "spanislm_bpb_eu.yaml": "a0cb816ba7bb91af943995a40baba728d034bb913529b9430294ac9935265cc6"
+    },
+    "batch": 2,
+    "device": "cuda",
+    "smoke": false,
+    "lm_eval": "0.4.13",
+    "transformers": "4.57.6",
+    "torch": "2.16.0+cu132"
+  },
+  "smoke": false,
+  "result": "results_ck_075.json",
+  "sha256": "1fca9f644ec3e4353983d8237b6974097108d820a0208ffe7f5500179cc4d6dd",
+  "weighted_bpb": 0.9559175538138144,
+  "by_language": {
+    "es": 0.8715288671973812,
+    "ca": 0.9499774347732775,
+    "gl": 1.0042459604956628,
+    "eu": 1.0823066394053689
+  },
+  "official": "es: 0.8715\nca: 0.9500\ngl: 1.0042\neu: 1.0823\nponderado: 0.9559"
+}

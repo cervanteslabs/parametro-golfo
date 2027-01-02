@@ -1,0 +1,9 @@
+{
+  "tokenizer.json": "05427ec66211f24c48911cfc0737fce4d4aca58e418d362741202d9639adbb55",
+  "tokenizer_config.json": "6479063faa9841cbfecf54499d1f3eb919d90a6e773d40631c3d249ae3ab4c07",
+  "model.safetensors.index.json": "71e256fa08099f347924b7b8606d1554bbccd42fb49ad2014874ff8ffd0b83b9",
+  "model-00001-of-00002.safetensors": "429f249eb6cb33f9651a45a758637cce11085d4a65aab6efbf51cb9d1130ad27",
+  "model-00002-of-00002.safetensors": "d5337ee941f1ced9c444c032f16f91ce397c1336d6f1c433fc507fb80e3af6c7",
+  "config.json": "bde4916e668376e493ba51c4c26e70b856a14388a77082f58090956e75ae6e11",
+  "modeling_w7ngj.py": "337786aab49a5aaf8c013385ac9e2a8dfb1a29d1cc0e6d2ed7016257fc6ca852"
+}

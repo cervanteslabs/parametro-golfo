@@ -1,0 +1,7 @@
+{
+  "future_diff": 1.9073486328125e-06,
+  "batch_diff": 2.86102294921875e-05,
+  "logsumexp_err": 5.513429641723633e-07,
+  "nll_filas_entreno": 0.16754592955112457,
+  "ok": true
+}

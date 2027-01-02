@@ -1,0 +1,40 @@
+{
+  "inputs": {
+    "model": {
+      "tokenizer.json": "05427ec66211f24c48911cfc0737fce4d4aca58e418d362741202d9639adbb55",
+      "tokenizer_config.json": "6479063faa9841cbfecf54499d1f3eb919d90a6e773d40631c3d249ae3ab4c07",
+      "model.safetensors.index.json": "cde4e7fb657dcd760a01670acfac8831e4534d47bdd96db071e7983a95f854a0",
+      "model-00001-of-00002.safetensors": "407eceb65a1bc4a715fbbfc8673bd7bb091c31872f0abbb6d9d77e8ab049f581",
+      "model-00002-of-00002.safetensors": "3148e1d864144c7441f60c96a751e266f26d922b2020f634685765d6df20609a",
+      "config.json": "07d14db6e64417396a0fa487da8ba992b5da7285870e988c599f1fe63778811c",
+      "modeling_w7ngj.py": "afaff2a4505a135226f5de6cb0b2639f0283693d4f79c19a6bf4824048c4a296"
+    },
+    "exam": {
+      "bpb_ponderado.py": "2f01365792d68b4b2eb1af90ebc4da8362ec72729a047a8e7c5a4ed4761f62b6",
+      "manifest.json": "cf394a23c34a9208946d5ddb951392390805021fc378e54538f35bc8cb8d99d4",
+      "bpb_data.py": "e5365039cb7cab4c5004b27de86239576b179980304ec94b9bb2a9e934e9633e",
+      "spanislm_bpb_heldout.yaml": "fa058d05e661938522a2ef3f74d011d2e72e6fa1dba774eeeb1ab5521eb49a00",
+      "spanislm_bpb_es.yaml": "5076319de57c537bb57787b2e19e45d97801800ccb5b3563077811c33ff3a8a9",
+      "spanislm_bpb_ca.yaml": "e745a08e18136a79e9d01e483604c843e40237f261839ce010c5f0da57beed4a",
+      "spanislm_bpb_gl.yaml": "9dd4b624d7617bca653fe9ccd7a7db788605cf428212d9a81a94cf813b4fa74d",
+      "spanislm_bpb_eu.yaml": "a0cb816ba7bb91af943995a40baba728d034bb913529b9430294ac9935265cc6"
+    },
+    "batch": 2,
+    "device": "cuda",
+    "smoke": false,
+    "lm_eval": "0.4.13",
+    "transformers": "4.57.6",
+    "torch": "2.16.0+cu132"
+  },
+  "smoke": false,
+  "result": "results_ck_050.json",
+  "sha256": "c8f9ce523225ecc000e510451087fdb5e2b385eec76eff4a52f025411f34e6bc",
+  "weighted_bpb": 0.9863506052988976,
+  "by_language": {
+    "es": 0.8955815539275718,
+    "ca": 0.9821890491774535,
+    "gl": 1.037721347782748,
+    "eu": 1.1206795216791425
+  },
+  "official": "es: 0.8956\nca: 0.9822\ngl: 1.0377\neu: 1.1207\nponderado: 0.9864"
+}

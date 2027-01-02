@@ -1,0 +1,105 @@
+{
+ "architectures": [
+  "Gen27W7NGJForCausalLM"
+ ],
+ "attn_dim": 384,
+ "auto_map": {
+  "AutoConfig": "modeling_w7ngj.Gen27W7NGJConfig",
+  "AutoModelForCausalLM": "modeling_w7ngj.Gen27W7NGJForCausalLM"
+ },
+ "backout_layer": 12,
+ "bos_token_id": 0,
+ "canon_kernel": 8,
+ "delta_dim": 128,
+ "delta_heads": 2,
+ "delta_write_gate": true,
+ "dtype": "float32",
+ "engram_buckets": 65536,
+ "engram_dim": 32,
+ "engram_layers": [
+  5,
+  12
+ ],
+ "engram_post": true,
+ "engram_signed": true,
+ "engram_tables": 6,
+ "eos_token_id": 1,
+ "gated_attn": true,
+ "head_dim": 64,
+ "hidden_size": 512,
+ "intra_doc_mask": true,
+ "lex_buckets": 262144,
+ "lex_dim": 96,
+ "lex_mid_inject": true,
+ "lex_ple_rank": 48,
+ "lex_tables": 10,
+ "logit_calib": true,
+ "loss_chunks": 4,
+ "max_position_embeddings": 1000,
+ "model_type": "gen27_w7_golfo_ngj",
+ "moe_aux_weight": 0.005,
+ "moe_expert_dim": 160,
+ "moe_experts": 128,
+ "moe_shared_dim": 576,
+ "moe_topk": 6,
+ "moe_weighted_balance": true,
+ "morph_dim": 48,
+ "morph_nnz": 249261,
+ "morph_vocab_size": 20334,
+ "mos_rank": 48,
+ "ngram_cmax": 7,
+ "ngram_cmin": 3,
+ "ngram_gate_hidden": 64,
+ "ngram_net_w": 0.5,
+ "ngram_sizes": {
+  "3": [
+   9060369,
+   18195812
+  ],
+  "4": [
+   9437880,
+   13048710
+  ],
+  "5": [
+   7292276,
+   8528740
+  ],
+  "6": [
+   5503998,
+   5961341
+  ],
+  "7": [
+   4402236,
+   4618577
+  ]
+ },
+ "num_attention_heads": 6,
+ "num_hidden_layers": 18,
+ "num_key_value_heads": 2,
+ "num_kv_heads": 2,
+ "pointer_dim": 128,
+ "pointer_dist_buckets": 32,
+ "pointer_heads": 4,
+ "pointer_scale": 1.65,
+ "readout_layers": [
+  5,
+  8
+ ],
+ "rosa_layer0": true,
+ "rosa_mid_canon": true,
+ "soft_xsa": true,
+ "suffix_max_order": 16,
+ "suffix_recency_decay": 0.5,
+ "tie_word_embeddings": false,
+ "transformers_version": "4.57.6",
+ "unet_per_channel": true,
+ "use_cache": false,
+ "value_embeds": 2,
+ "value_residual": true,
+ "vocab_size": 16384,
+ "z_loss_weight": 0.0001,
+ "prefix_policy": "surprisal",
+ "pair_penalty": 7.0,
+ "readout_mode": "fixed",
+ "readout_weights": null
+}

@@ -1,0 +1,52 @@
+NOTICE — Third-Party Code Attribution (Apache-2.0)
+
+Picaro V6 (`experimentos/picaro-v6/`) is released under the Apache License, Version 2.0,
+and builds upon open-source contributions from the Parametro Golfo community:
+
+1. `alberti-v4` (Wave 7) by @Iznardo — PR #159, #165, #193 (Apache-2.0).
+   Provides the 18L x d=512 backbone, decoupled 6Q/2KV attention, 2 symmetric Value Embeddings,
+   ReadoutSkip/backout, U-Net per-channel skips, Canon-A/C (k=8), lex_v6 (10 coprime tables) + PLE=48,
+   multi-layer Engram, causal 2-depth ROSA, CausalDeltaReadout, 11-branch CopyAbstain router,
+   NorMuon + Safe Dense-Only AdEMAMix optimizer, and FlopCounterMode FLOPs auditor.
+2. `moe128-sobre-alberti-v4` and `moe128g-ns5` by @Neorichi — PR #211, #212, #251, #255, #286, #287 (Apache-2.0).
+   Provides the fine-grained MoE-128 x 160 top-6 + gated shared=576 architecture and 5-iteration
+   Newton-Schulz orthogonalization on 3D MoE expert tensors.
+3. `moe128-memoria` and `moe128-memoria-conjunta` by @pablosanchezcontento-afk — PR #246, #267, #268 (Apache-2.0).
+   Provides the exact multi-order (3..7) corpus n-gram count memory, chunked leave-one-out / causal
+   prefix table schedule (`S1..S8`, `L0..L4`, `R`), and joint training objective `0.5 * mix_nll + 0.5 * net_nll`.
+4. `Baciyelmo` / `Baciyelmo v2` by @fj-blanco — PR #253, #254, #264, #265 (Apache-2.0) and
+   `ns5-memoria-interp` by @VictorUceda — PR #273, #274 (Apache-2.0).
+   Provides the 80/20 `ck_100 + ck_075` weight interpolation recipe and the single-occurrence phrase
+   memory (`LENS = 4, 5, 7, 11, 19`), sticky causal HMM tracker (`stay = 0.94`), causal Bayesian
+   filter, certified BPE merge suppression, and observed lexical continuation prior.
+5. Earlier and concurrent architectural & methodological precedents from Parametro Golfo contributors:
+   - @rubenfb23 (PR #154 `bretema`: discrete corpus transition memory precedent)
+   - @hsilvosa (PR #124 / #272: multi-layer Engram injection & SWA/mHC ablations)
+   - @FranciscoAndreo (PR #125: MorphEmbed and MoS-Morph output head)
+   - @Greg3001 (PR #186 / #198 `llull`: lexical table regularization & dropout findings)
+   - @RHerAle (PR #226 / #263: mHC 4-stream negative ablation on `alberti-v4`)
+   - @Javipercor (PR #269: Polar Express / AntiMem v2 findings)
+   - @EduardGilM (PR #275 / #276) and @CalvoSeko (PR #283 / #284 / #288 / #289)
+
+New contributions in Picaro V6 (building on Picaro V5, PR #280 / #281):
+- Unifies `Clean-CLB S=2` (exact rational Cayley 2-stream orthogonal residual mixing with split
+  routed/shared write ports) and sub-critical `B=48 + NS-5` (`15,800` steps) with joint n-gram
+  memory training from scratch (`0.5 * mix_nll + 0.5 * net_nll`), upgraded with strict intra-document
+  `<eos>` boundary masking (`dlen >= o` and `y != <eos>`), per-context unanimity feature `M/B`,
+  boundary-safe microbatch splitting across chunk/epoch wraps, deterministic `blend50` ck_100 export,
+  single-model 80/20 `ck_100 + ck_075` weight interpolation, deterministic 12-state RFC 3629 UTF-8 DFA,
+  and cut-matched single-occurrence phrase memory (`75,840 / 189,600 / 379,200 / 500,000` seen rows).
+
+6. `picaro-v6` by @ArthurOstapenko — PR #290, #291 (Apache-2.0).
+   Provides the `Clean-CLB S=2 + B=48/NS-5 + joint n-gram 3..7g + 80/20 + phrase memory + 12-state UTF-8 DFA`
+   training and inference codebase adapted here in `experimentos/clb-moe128-joint-mem/`.
+7. MoE inference route mixing (`0.50 * top-6 + 0.25 * swap(6th->7th) + 0.25 * top-7`) by @VictorUceda —
+   PR #304, #305, #306, #307 (Apache-2.0).
+
+Modifications by @ferpb in `experimentos/clb-moe128-joint-mem/` (Apache-2.0):
+- RTX 4090 (24 GB VRAM) training engineering: selective `every2` block activation checkpointing with
+  per-block `torch.compile`, vectorized `torch._foreach_*` `SafeAdEMAMixOptim`, static-shape compiled
+  Newton-Schulz NS-5, CPU-offloaded FP32 EMA, 8-bucket low-VRAM on-demand causal table generation with
+  automatic disk pruning and asynchronous CPU prefetch, and elimination of per-microbatch GPU->CPU syncs.
+- Clean integration of single-network MoE route mixing (`route_mix_mode="top6_swap7_top7"`) in `ck_100`
+  directly atop the from-scratch trained `clb-moe128-joint-mem` weights without post-training fitting on v1.2.

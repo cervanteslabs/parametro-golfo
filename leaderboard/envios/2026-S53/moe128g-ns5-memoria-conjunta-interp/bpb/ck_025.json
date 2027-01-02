@@ -1,0 +1,48 @@
+{
+ "results": {
+  "spanislm_bpb_es": {
+   "bits_per_byte,none": 0.9463451600405196
+  },
+  "spanislm_bpb_ca": {
+   "bits_per_byte,none": 1.04554304699328
+  },
+  "spanislm_bpb_gl": {
+   "bits_per_byte,none": 1.1019766569340939
+  },
+  "spanislm_bpb_eu": {
+   "bits_per_byte,none": 1.1973842259869545
+  }
+ },
+ "versions": {
+  "spanislm_bpb_es": 1.2,
+  "spanislm_bpb_ca": 1.2,
+  "spanislm_bpb_gl": 1.2,
+  "spanislm_bpb_eu": 1.2
+ },
+ "n-samples": {
+  "spanislm_bpb_es": {
+   "original": 159,
+   "effective": 159
+  },
+  "spanislm_bpb_ca": {
+   "original": 117,
+   "effective": 117
+  },
+  "spanislm_bpb_gl": {
+   "original": 138,
+   "effective": 138
+  },
+  "spanislm_bpb_eu": {
+   "original": 186,
+   "effective": 186
+  }
+ },
+ "config": {
+  "limit": null,
+  "model_args": {
+   "prefix_token_id": 1
+  }
+ },
+ "lm_eval_version": "0.4.13",
+ "transformers_version": "4.57.6"
+}

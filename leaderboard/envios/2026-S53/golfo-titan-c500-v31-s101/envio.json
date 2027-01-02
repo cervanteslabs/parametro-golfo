@@ -1,0 +1,50 @@
+{
+ "nombre": "golfo-titan-c500-v31-s101",
+ "autores": [
+  "Javipercor"
+ ],
+ "semana": "2026-S53",
+ "base": "baseline",
+ "aporta": "Golfo-Titán v3.1 en 1 época estricta (500.000 filas distintas, 0 repetidas): 18L×640 híbrido SWA-256/Global, MoE-64×192 top-6 + compartido 1024 con Spline-KAN7 y wRouter, memoria léxica lex_v6 524k×48 + PostEngram 262k×24 + Char-Ngram UTF-8 y salida de 13 ramas con MoS-r64 y 4 cabezas de copia multicapa, logrando 0,9730 BPB (−5,0 mBPB frente a alberti-v3 a 1 época).",
+ "cambios": [
+  "Tronco 18L×640 con atención desacoplada Q=512/KV=256 (GQA 8/4, hd=64), 14 capas SWA-256 + 4 globales (bloques 128), máscara intra-documento <eos>, Canon-A/C k=8, Soft-XSA, GatedAttn, ValueRes v0 y conexiones U-Net por canal.",
+  "18/18 capas MoE-64×192 top-6 + experto compartido 1024 con puerta y Spline-KAN C1 de 7 nudos; balanceo aux-loss-free wRouter ponderado por idioma (40/20/20/20 × byte^0,35) desde paso 0.",
+  "Memoria léxica y morfológica 100 % causal derivada del tokenizador oficial: lex_v6 doble hash lowbias32 (524k/524k/65k×48) + 4 tablas morfológicas directas UTF-8 (suf2/suf3/suf4/pre3) + PLE-48, PostEngram 262k×24 con puerta contextual y conv causal, y FastText Char-Ngram UTF-8 16k×32 (k=2,3,4).",
+  "Salida de 13 ramas con cabeza LM completa 640→16384 + Residual MoS-r64 (CE Triton fusionada), 4 cabezas de copia multicapa (cache_heads=0), 5 ramas suffix_discount_v5, continuidad u[t,j] y rama canónica UTF-8; inferencia 100 % autocontenida sin lang_id.",
+  "Optimizador TitanOptim: NorMuon Polar Express (5 pasos en 2D / NS-3 en expertos 3D) + AdEMAMix (α=4,0, β3=0,999) solo en tensores densos auxiliares + AdamW CUDA fusionado (wd=0) en tablas dispersas, calendario WSD 1-sqrt 40 %, EMA 0,002 y 1 época estricta (500.000 filas distintas, filas_repetidas=0)."
+ ],
+ "codigo": "https://github.com/Javipercor/parametro-golfo/commit/83dd5c255ece826c67da945a211cebb5f49979f9",
+ "pesos": {
+  "repo": "javipercor/minigolfo-golfo-titan-c500-v31-s101",
+  "revision": "9202dfe3abe181b7669d98795e526484126fd09a"
+ },
+ "parametros": {
+  "totales": 760037495,
+  "activos": 93286599
+ },
+ "tokens": 500000000,
+ "filas_repetidas": 0,
+ "flops": 285958323120080000,
+ "como_se_cuentan_los_flops": "Auditoría dual verificada antes del paso 1 (0 FLOPs de discrepancia entre fórmula analítica y FlopCounterMode con fallback F.linear en MoE y SDPBackend.MATH por bloques de consulta): 6·N_act·D = 2,7986e17 (N_act=93.286.599); FlopCounterMode MATH por bloques + recomputación QK + optimizador NorMuon PE-5/NS-3 + AdEMAMix + Canon/ROSA/EMA = 2,8596e17 (declarado, máximo conservador <= 3,00e17; incluso 6ND+X = 2,9354e17 <= 3,00e17).",
+ "semilla": 101,
+ "revision_datos": "afaac338583a34e7437504a26f2bfb12f7424285",
+ "gpu": "NVIDIA GB10",
+ "horas_gpu": 11.0504,
+ "tokens_por_s": 12569,
+ "vram_max_gb": 61.578,
+ "hiperparametros": {
+  "arquitectura": "GolfoTitanV3ForCausalLM (18L, d=640, Q=512/KV=256 GQA 8/4, 14×SWA-256 + 4×Global)",
+  "moe": "64×192 top-6 + shared=1024 gated, Spline-KAN7, wRouter aux_weight=0.005",
+  "memoria_lexica": "lex_v6 524k/524k/65k×48 + 4 morph directas + PLE-48 + PostEngram 262k×24 + Char-Ngram 16k×32",
+  "salida": "13 ramas: head 640→16384 + Residual MoS-r64 + 4 copy heads + 5 suffix_discount_v5 + u[t,j] + sufijo canónico",
+  "optimizador": "NorMuon Polar Express 5/NS-3 (lr=0.0095) + AdEMAMix denso (alpha=4.0, beta3=0.999) + AdamW disperso (wd=0)",
+  "calendario": "WSD 1-sqrt 40%, lr_floor=0.005, EMA=0.002",
+  "lote": 50,
+  "microlote": 25,
+  "pasos": 10000,
+  "contexto": 1000,
+  "epocas": 1.0,
+  "precision_entreno": "bfloat16",
+  "precision_eval": "float32"
+ }
+}

@@ -1,0 +1,114 @@
+{
+  "nombre": "picaro-v5-s101",
+  "autores": [
+    "ArthurOstapenko"
+  ],
+  "semana": "2026-S53",
+  "base": "#251",
+  "aporta": "Clean-CLB S=2 (mezcla residual ortogonal por Cayley racional de 2 streams), escalado de lote subcrítico B=48 con NorMuon NS-5 en los 128 expertos MoE (0,9448 BPB neural puro), memoria de n-gramas extendida (crudos 3..8 + canónicos 3..6 + unanimidad M/B + posterior bayesiano + DFA UTF-8) e interpolación 80/20 de ck_100/ck_075: 0,9406 BPB.",
+  "cambios": [
+    "Partiendo de moe128g-ns5 (#251, Neorichi, sobre alberti-v4 #193 de Iznardo), añade Clean-CLB S=2: mezcla residual ortogonal exacta de 2 streams mediante transformada de Cayley racional con puertos de escritura separados para las ramas routed MoE y shared FFN, preservando x0-mix, saltos U-Net por canal, 2 Value Embeddings simétricas y ReadoutSkip/backout (+0,22 % de parámetros; −6,62 mBPB en ablación controlada IsoFLOP de 38,4 M tokens).",
+    "Escalado de lote subcrítico a B=48 (15.800 pasos, +32,2 % más actualizaciones que B=64) con NorMuon NS-5 en 2D y en los 128 expertos 3D (lr_matrix=0,0110, Safe Dense-Only AdEMAMix), calentamiento rápido de EMA (alpha = max(10/(step+10), 0,0015)) y blend50 (0,5*raw + 0,5*ema) en ck_100: 0,9448 BPB puramente neuronal con 2,9720e17 FLOPs (6ND) y 2,9358e17 FLOPs medidos con FlopCounterMode causal.",
+    "Memoria exacta de conteos de n-gramas por corte (basada en #246 de pablosanchezcontento-afk y el precedente #154 de rubenfb23) extendida a órdenes crudos 3..8 y respaldo canónico (minúsculas sin acentos) 3..6, con máscara estricta de fronteras <eos>, rasgo de unanimidad M/B por contexto, margen top1-top2 neuronal, ajuste ponderado por métrica con regularización L2 sobre filas ya vistas y disjuntas de las tablas (3.880 filas totales en los 5 cortes, siempre dentro de las primeras 500.000), posterior bayesiano causal intra-documento sobre 6 escalas de confianza (inspirado en #253/#265 de fj-blanco) y autómata determinista UTF-8 de 12 estados (RFC 3629): 0,9418 BPB sin interpolación de cortes.",
+    "Interpolación 0,8·W(ck_100) + 0,2·W(ck_075) exclusivamente en los pesos neuronales de ck_100 antes de ajustar su compuerta (siguiendo #254 de fj-blanco y #274 de VictorUceda), sin pasos extra de entrenamiento: 0,9406 BPB ponderado (0,940555) con verificación estricta de causalidad PR #149 en los 5 cortes (future_diff < 1e-5, batch_diff < 1e-4, logsumexp_err < 1e-4)."
+  ],
+  "codigo": "https://github.com/ArthurOstapenko/parametro-golfo/commit/dc00057974588e31dfcd32f4cf0719e9ab5e4874",
+  "pesos": {
+    "repo": "Mindcraft/picaro-v5-minigolfo-s101",
+    "revision": "b8956f9f1109246c98cc1ea9c0043353565d45d1"
+  },
+  "parametros": {
+    "totales": 2097580863,
+    "activos": 65321404
+  },
+  "tokens": 762280000,
+  "filas_repetidas": 262280,
+  "flops": 297915979622400000,
+  "como_se_cuentan_los_flops": "Suma del cómputo exacto de entrenamiento de la red neuronal (max(6*N_act*D, FlopCounterMode MATH causal + NorMuon NS-5 2D/3D + Canon + ROSA + EMA + hash) = max(2,97196e17, 2,93585e17) = 2,97196e17 FLOPs sobre 758.400 filas = 500.000 distintas + 258.400 repetidas) más la cota conservadora de las pasadas hacia delante sin gradiente sobre las 3.880 filas de calibración de la compuerta (480 + 600 + 800 + 800 + 1.200 filas ya vistas y disjuntas dentro de [0, 500.000), ~5,82e14 FLOPs) y el ajuste AdamW de la compuerta de 9.348 parámetros (<=300 iteraciones, ~1,38e14 FLOPs): total 2,97916e17 <= 3,0e17 FLOPs (+2,08 PF libres). La construcción entera en CPU de las tablas de conteo se declara fuera del cómputo de entrenamiento. `parametros.totales` cuenta todos los elementos exactos de `ck_100/model.safetensors` (714.381.884 parámetros entrenables + buffers deterministas + tablas enteras de n-gramas y DFA UTF-8) coincidiendo exactamente con `verificar.py`.",
+  "semilla": 101,
+  "revision_datos": "afaac338583a34e7437504a26f2bfb12f7424285",
+  "gpu": "NVIDIA B200",
+  "horas_gpu": 1.2077,
+  "tokens_por_s": 174429.6,
+  "vram_max_gb": 111.59,
+  "hiperparametros": {
+    "filas_distintas": 500000,
+    "filas_repetidas_entreno": 258400,
+    "filas_calibracion_compuerta": 3880,
+    "filas_repetidas_totales": 262280,
+    "epocas_entreno": 1.5168,
+    "capas": 18,
+    "d_model": 512,
+    "attn_dim": 384,
+    "cabezas_q": 6,
+    "cabezas_kv": 2,
+    "head_dim": 64,
+    "clean_clb_streams": 2,
+    "value_embeds": 2,
+    "readout_layers": [
+      5,
+      8
+    ],
+    "backout_layer": 12,
+    "canon_kernel": 8,
+    "moe_experts": 128,
+    "moe_topk": 6,
+    "moe_expert_dim": 160,
+    "moe_shared_dim": 576,
+    "moe_shared_gate": true,
+    "ffn_act": "splinekan7_c1",
+    "lex_tables": 10,
+    "lex_buckets": 262144,
+    "lex_dim": 96,
+    "lex_ple_rank": 48,
+    "engram_layers": [
+      5,
+      12,
+      "post"
+    ],
+    "rosa_capa0_max_order": 16,
+    "morph_dim": 48,
+    "mos_rank": 48,
+    "contexto": 1000,
+    "batch": 48,
+    "micro": 48,
+    "pasos": 15800,
+    "optimizador": "NorMuon (NS-5 2D y NS-5 3D en expertos, Cautious WD=0.025) + Safe Dense-Only AdEMAMix (alpha=3.0, beta3=0.995) + AdamW (wd_pairs=0.03)",
+    "lr_matrix": 0.011,
+    "lr_tokens": 0.008,
+    "lr_pairs": 0.008,
+    "lr_head": 0.0016,
+    "lr_scalar": 0.006,
+    "ema_rate": 0.0015,
+    "fast_ema_warmup": true,
+    "ck100_avg_mode": "blend50",
+    "ck100_interp_ck075_alpha": 0.2,
+    "memoria_raw_orders": [
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+    ],
+    "memoria_canon_orders": [
+      3,
+      4,
+      5,
+      6
+    ],
+    "memoria_minc": 2,
+    "memoria_eos_masked": true,
+    "memoria_unanimity_feature": true,
+    "memoria_bayes_odds": [
+      0.0,
+      0.35,
+      0.7,
+      1.0,
+      1.6,
+      2.5
+    ],
+    "utf8_dfa_states": 12,
+    "entrenables": 714381884
+  }
+}

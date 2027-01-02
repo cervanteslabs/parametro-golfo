@@ -1,0 +1,58 @@
+{
+ "nombre": "frases-compuerta-s101",
+ "autores": [
+  "CalvoSeko"
+ ],
+ "semana": "2026-S53",
+ "base": "#267",
+ "aporta": "Añade recuperación causal de frases, un ajuste de pares BPE y una compuerta de 483 parámetros sobre los cinco cortes congelados de la PR 267.",
+ "cambios": [
+  "Se conservan los pesos y las tablas de n-gramas de pablosanchezcontento-afk, sobre el trabajo de Neorichi e Iznardo.",
+  "El índice busca hasta 96 candidatos por sufijo de cuatro tokens y compara hasta 32 tokens de las filas de entrenamiento ya vistas en cada corte.",
+  "Se penalizan los pares incompatibles con las fusiones BPE que no se han observado en el prefijo de entrenamiento.",
+  "Una compuerta regula la temperatura, la repetición y la mezcla de frases desde el corte del 50 %. Se ajustó en dos lecturas separadas de 1.024 filas a partir de las filas 191.232 y 382.464, con numeración desde cero. Cada lectura sigue al corte congelado correspondiente y no se reinicia en cero. Se solicita revisión de esta interpretación de la regla de orden."
+ ],
+ "codigo": "https://github.com/CalvoSeko/parametro-golfo/commit/853c779a5ab7359ca833faa40084409f7aded075",
+ "pesos": {
+  "repo": "calvoseko/minigolfo-frases-compuerta-s101",
+  "revision": "0e4ca9cbc8262019cdfe802761550058a1fb56ed"
+ },
+ "parametros": {
+  "totales": 714229889,
+  "activos": 65169409
+ },
+ "tokens": 767040000,
+ "filas_repetidas": 267040,
+ "flops": 299739396202752000,
+ "como_se_cuentan_los_flops": "Partimos de los 299122242231552000 FLOPs de la PR 267 (máximo entre 6 × parámetros activos × objetivos y la cuenta extendida de la base). Estimamos 300000000 por cada uno de los 2048000 objetivos adicionales para la pasada de la red congelada y el ajuste. Añadimos una reserva de 6 × 600 × 764992000. No se incluyen la indexación entera, las pruebas de desarrollo sin entrenamiento ni el examen. Es una estimación, sin medición directa de las pasadas adicionales.",
+ "semilla": 101,
+ "revision_datos": "afaac338583a34e7437504a26f2bfb12f7424285",
+ "gpu": "NVIDIA B200 para la base y RTX 4090 para el ajuste",
+ "horas_gpu": 1.1718758,
+ "tokens_por_s": 181816.8,
+ "vram_max_gb": 77.9,
+ "hiperparametros": {
+  "red": "alberti_v4_b_moe128g, 18 capas de 512, 128 expertos de 160 con top-6 y memoria de órdenes 3 a 7 de la PR 267",
+  "optimizador_base": "NorMuon-W7, Safe AdEMAMix y AdamW, WSD 1-sqrt, EMA 0,002 según la receta original",
+  "lote": 64,
+  "micro": 32,
+  "pasos": 11953,
+  "contexto": 1000,
+  "filas_distintas": 500000,
+  "filas_repetidas_base": 264992,
+  "filas_repetidas_calibracion": 2048,
+  "filas_indice": [
+   76480,
+   191232,
+   382464,
+   500000,
+   500000
+  ],
+  "penalizacion_bpe": 7,
+  "compuerta": "16 → 24 → 3 con SiLU, AdamW, tasa 0,004, decaimiento 0,01, recorte 0,1, actualización EMA 0,02, lote 2 y 2 × 512 pasos. Se mantienen los estados entre tramos. La red de origen permanece congelada.",
+  "tiempo_base_h": 1.0583,
+  "tiempo_ajuste_s": 408.87289718165994,
+  "vram_ajuste_gib": 15.06,
+  "contabilidad": "Rendimiento global sobre las horas sumadas de ambas GPU. Los parámetros incluyen los 483 valores de la compuerta en config.json y excluyen las tablas enteras fijas."
+ }
+}

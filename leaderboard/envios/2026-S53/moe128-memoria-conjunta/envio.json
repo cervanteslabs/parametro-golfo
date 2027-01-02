@@ -1,0 +1,48 @@
+{
+ "nombre": "moe128-memoria-conjunta",
+ "autores": [
+  "pablosanchezcontento-afk"
+ ],
+ "semana": "2026-S53",
+ "base": "baseline",
+ "aporta": "moe128-sobre-alberti-v4 entrenado desde cero con una memoria de conteos exactos de n-gramas (órdenes 3 a 7) de las filas ya vistas que aprende junto a la red: la pérdida es la de la mezcla red + memoria y la de la red sola",
+ "cambios": [
+  "Red, datos, orden, optimizador y calendarios de moe128-sobre-alberti-v4 (Neorichi, PR #212), que parte de alberti-v4 (Iznardo, PR #193); la red se entrena desde cero con su receta y su semilla",
+  "Memoria de conteos exactos de n-gramas (órdenes 3 a 7) de filas que la red ya ha visto: en la primera vuelta, las filas anteriores al tramo de 62.400 filas que se entrena; en la segunda, todas menos ese tramo",
+  "Mezcla p = p_red·(w0 + Σ w_c(1 − S_c/B_c)) + Σ w_c·A_c(v)/B_c, que suma 1 por construcción y solo mira ids[..t]",
+  "Compuerta de 4.616 parámetros (MLP 16 → 64 → 6 sobre rasgos de las tablas + lineal 523 → 6 sobre el estado final normalizado de la red y los pesos de sus 11 ramas) que se entrena a la vez que la red",
+  "Pérdida = 0,5 × nll de la mezcla + 0,5 × nll de la red sola, ambas con los pesos de fila de moe128",
+  "Al evaluar, cada corte lleva las tablas de filas ya vistas en ese punto: 0–62.399 (ck_010), 0–187.199 (ck_025), 0–374.399 (ck_050) y las 500.000 (ck_075 y ck_100)"
+ ],
+ "codigo": "https://github.com/pablosanchezcontento-afk/parametro-golfo/tree/c3fd58b42604005d4b19198d71dbe009dbf0238c/experimentos/moe128-memoria-conjunta",
+ "pesos": {
+  "repo": "Pablosc528/minigolfo-moe128-memoria-conjunta-s101",
+  "revision": "b5e20944bd8478e69000e213cde74d63394693f4"
+ },
+ "parametros": {
+  "totales": 714229406,
+  "activos": 65168926
+ },
+ "tokens": 764992000,
+ "filas_repetidas": 264992,
+ "flops": 299122242231552000,
+ "como_se_cuentan_los_flops": "Auditoría de moe128 (flops_audit_w7.py) antes del paso 1, que aborta por encima de 3e17; la medida con FlopCounterMode pasa también por la compuerta y la mezcla de la memoria. 6·N_act·D = 2.99122e+17 con los 4.616 parámetros de la compuerta como activos, frente a 2.8240e+17 de la cuenta extendida (modelo y atención causal + Canon + ROSA + optimizador + EMA + índices hash); se declara el máximo. Las tablas y las consultas de la memoria solo usan hash, ordenación, búsqueda binaria y recuento con enteros, sin coma flotante.",
+ "semilla": 101,
+ "revision_datos": "afaac338583a34e7437504a26f2bfb12f7424285",
+ "gpu": "NVIDIA B200",
+ "horas_gpu": 1.0583,
+ "tokens_por_s": 200783.1,
+ "vram_max_gb": 77.9,
+ "hiperparametros": {
+  "red": "la de moe128-sobre-alberti-v4 sin cambios: preset alberti_v4_b_moe128g, 18 capas × 512, MoE 128 × 160 top-6, NorMuon-W7 + Safe AdEMAMix + AdamW, WSD 1-sqrt, EMA 0,002",
+  "lote": 64,
+  "micro": 32,
+  "pasos": 11953,
+  "contexto": 1000,
+  "filas_distintas": 500000,
+  "epocas": 1.53,
+  "memoria": "órdenes 3 a 7; pares (contexto, siguiente) vistos al menos 2 veces; tramos de 62.400 filas",
+  "compuerta": "MLP 16 → 64 → 6 + lineal 523 → 6 sin sesgo; ng_g2 empieza con sesgo (2, −2, …) y pesos a cero",
+  "perdida": "0,5 × mezcla + 0,5 × red sola"
+ }
+}

@@ -1,0 +1,146 @@
+{
+ "nombre": "bretema-v13a",
+ "autores": [
+  "rubenfb23"
+ ],
+ "semana": "2026-S53",
+ "base": "#335",
+ "aporta": "Brétema v13a añade una ruta que atenúa el peso de los expertos cerca del umbral de selección a la mezcla de rutas de GolfoUltra v8.",
+ "cambios": [
+  "Ruta gradual con catorce candidatos y pendiente cuatro. Aporta el 30 % de la probabilidad final. Las seis rutas de #335 aportan el 70 % restante.",
+  "Se conservan los cinco ficheros de pesos. Los cuatro primeros cortes y sus evaluaciones proceden íntegramente de #335."
+ ],
+ "codigo": "https://github.com/cervanteslabs/parametro-golfo/commit/6d1d24c57200f23e1b0cc07cfa5d3d78f942f53d",
+ "pesos": {
+  "repo": "rubenfb23/bretema-v13a-minigolfo-s101",
+  "revision": "c4f0a5b067b5102bad52c47cfda95ad5b4355e80"
+ },
+ "parametros": {
+  "totales": 2887926150,
+  "activos": 51073672
+ },
+ "tokens": 786176000,
+ "filas_repetidas": 286176,
+ "flops": 298396133621036076,
+ "como_se_cuentan_los_flops": "La red procesa 12.252 pasos × 64 filas × 1.000 tokens. Las matrices activas cuestan 6 × 51.073.672 × 784.128.000 = 240.289.777.668.096.000 FLOPs. En FlexAttention se cobran íntegros los bloques ejecutados de 128 × 128. Por fila se usan (12 × 344.064 + 4 × 589.824) pares × 2 × 6 cabezas × 64 × 9 productos (2 de ida y 7 de vuelta), en total 35.164.610.944.303.104. Se añaden 3.196.782.813.118.464 por relleno de expertos, 276.226.639.921.152 de morfología, 3.858.882.078.720.000 por punteros y reserva elemento a elemento, 1.204.420.608.000.000 de lectura delta y 12.992.112.518.128.944 por optimizador, recorte y EMA. Subtotal de flops_audit.json con nueve productos por par de atención = 296.982.813.270.287.664. posthoc_audit.json suma 5.179.191.036 por interpolación, 1.365.188.550.017.024 por 8.192 pasadas de fila con la red congelada (incluido el panel), 13.045.963.161.600 por rutas más anchas, 589.258.752.000 por matrices de compuertas, 589.258.752 por AdamW, recorte y EMA y 34.490.810.368.000 de reserva. Total = 298.396.133.621.036.076. La construcción entera de índices no suma operaciones de coma flotante. La evaluación queda fuera del entrenamiento. Brétema añade una pasada de inferencia en el último corte. Los FLOPs, tokens y métricas de entrenamiento pertenecen a la ejecución original #335.",
+ "semilla": 101,
+ "revision_datos": "afaac338583a34e7437504a26f2bfb12f7424285",
+ "gpu": "NVIDIA H200",
+ "horas_gpu": 3.11,
+ "tokens_por_s": 69927,
+ "vram_max_gb": 60.41,
+ "hiperparametros": {
+  "arquitectura": "GolfoUltra v8",
+  "capas": 16,
+  "ancho": 576,
+  "contexto": 1000,
+  "atencion": "GQA 6/2 × 64, SWA-256 alineada a bloques de 128, global cada 4 capas, máscara por documento",
+  "expertos": 768,
+  "ancho_experto": 96,
+  "top_k": 10,
+  "experto_compartido_por_capa": [
+   448,
+   128,
+   128,
+   128,
+   128,
+   128,
+   128,
+   128,
+   128,
+   128,
+   128,
+   128,
+   128,
+   128,
+   384,
+   640
+  ],
+  "activacion": "splinekan7_w7",
+  "lote": 64,
+  "microlote": 16,
+  "pasos": 12252,
+  "optimizador": "Muon (5 iteraciones, 3 en espacio de Gram para expertos), AdamW y AdEMAMix en embeddings y cabeza",
+  "lr_muon": 0.0125,
+  "wd_muon": 0.025,
+  "lr_embeddings": 0.008,
+  "lr_cabeza": 0.0016,
+  "calendario": "wsd_1sqrt",
+  "fraccion_calentamiento": 0.0026,
+  "fraccion_descenso": 0.4,
+  "fraccion_lr_minima": 0.005,
+  "recorte": 1.0,
+  "ema": 0.998,
+  "precision": "BF16 en el entrenamiento de la red, FP32 en calibración y evaluación",
+  "filas_distintas": 500000,
+  "filas_repetidas_red": 284128,
+  "filas_repetidas_calibracion": 2048,
+  "pasos_cortes": [
+   1225,
+   3063,
+   6126,
+   9189,
+   12252
+  ],
+  "prefijo_indice_por_corte": {
+   "ck_010": 78400,
+   "ck_025": 196032,
+   "ck_050": 392064,
+   "ck_075": 500000,
+   "ck_100": 500000
+  },
+  "calibracion": {
+   "receta": {
+    "batch": 2,
+    "lr": 0.004,
+    "weight_decay": 0.01,
+    "clip": 0.1,
+    "ema_update": 0.02,
+    "seed": 101
+   },
+   "intervalo_semiabierto": [
+    284128,
+    286176
+   ],
+   "intervalo_excluido_del_indice": [
+    249600,
+    312000
+   ],
+   "parametros": 23977,
+   "peso_ck_075": 0.2,
+   "rutas": "rutas6",
+   "pesos_rutas": [
+    0.5,
+    0.1,
+    0.1,
+    0.1,
+    0.1,
+    0.1
+   ]
+  },
+  "parametros_aprendidos": 1726420989,
+  "criterio_parametros": "Totales según verificar.py, con índices y búferes persistentes. Activos de matrices por token de la red durante el entrenamiento con top-10. Las compuertas posteriores se cobran aparte.",
+  "alcance_medidas": "Horas GPU, tokens/s y VRAM máxima proceden del resumen de los 784.128.000 tokens de la red en una H200. No se midieron por separado durante el ajuste posterior. El total de tokens y FLOPs sí incluye el ajuste.",
+  "configuracion": "experimentos/golfo-ultra-v8-posthoc-s101/config_gu824.json",
+  "lectura_bretema_v13a": {
+   "checkpoints_fuente": {
+    "repo": "Iker/golfo-ultra-v8-posthoc-s101",
+    "revision": "0605821d746e659a976eab897a96a9699d34849a"
+   },
+   "corte": "ck_100",
+   "candidatos": 14,
+   "pendiente": 4,
+   "peso": 0.3,
+   "peso_lectura_base": 0.7,
+   "pasadas": 7,
+   "flops_entrenamiento_extra": 0,
+   "evaluacion": {
+    "dtype": "float32",
+    "lote": 1,
+    "prefix_token_id": 1,
+    "max_length": 1000,
+    "gpu": "NVIDIA GeForce RTX 3090"
+   }
+  }
+ }
+}

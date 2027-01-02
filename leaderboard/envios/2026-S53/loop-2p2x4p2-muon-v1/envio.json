@@ -1,0 +1,60 @@
+{
+ "nombre": "loop-2p2x4p2-muon-v1",
+ "autores": [
+  "marc-1212"
+ ],
+ "semana": "2026-S53",
+ "base": "#57",
+ "aporta": "Looped Transformer puro 2+2x4+2 (55,1M únicos / 97,5M ejecutados) con Muon: cambia el núcleo 4x2 de loop-69m-k2-muon (#57, AlejandroDopico2) por 2x4 con su mismo código. 1,1309; con 6 semillas 1,1311 ± 0,0005.",
+ "cambios": [
+  "ÚNICO CAMBIO respecto a loop-69m-k2-muon (PR #57, AlejandroDopico2): núcleo de 2 bloques repetido 4 veces en vez de 4 bloques repetidos 2 veces (2+2x4+2 frente a 2+4x2+2). Mismas 12 capas ejecutadas y los mismos 97.538.304 parámetros ejecutados; los únicos bajan de 69.220.096 a 55.060.992 (6 bloques físicos en vez de 8). Sin LoRA por iteración (r=0), orden block.",
+  "Código: repo loop de AlejandroDopico2 en el commit ae55fd6 (el mismo que declara #57), sin modificaciones. Comando: python src/train.py --etapa minigolfo --prelude 2 --core 2 --loops 4 --coda 2 --lora-rank 0 --loop-order block --opt muon --muon-lr 2e-3 --lr 1e-3 --seed 101",
+  "Receta igual a #57: bloques con RMSNorm, QK-Norm y MLP SwiGLU (2048), embeddings atados, Muon de torch 2.9.1 (lr=2e-3, momentum 0.95 Nesterov, wd=0.1, adjust_lr_fn=match_rms_adamw) para las matrices 2D salvo el embedding y AdamW (lr=1e-3, betas 0.9/0.95) para el resto; lote 128 x 1.000, warmup 2 %, coseno hasta el 10 %, recorte 1.0, BF16. Exportado desenrollado como Qwen3ForCausalLM, sin trust_remote_code (por eso model.safetensors trae 97.538.304 parámetros: los bloques compartidos aparecen copiados).",
+  "Datos: las primeras 499.968 filas del dataset común en orden (3.906 pasos x 128), sin repetir ninguna (filas_repetidas = 0).",
+  "Ruido entre semillas de esta misma receta (101-106, ck_100): 1,1311 ± 0,0005 (mín. 1,1306, máx. 1,1320). La distancia a #57 (+0,0167) es unas 35 desviaciones; #57 tiene una sola semilla."
+ ],
+ "codigo": "https://github.com/AlejandroDopico2/loop/commit/ae55fd6161ae5dd704ba795c740d447db6f227ac",
+ "pesos": {
+  "repo": "marc-1212/minigolfo-loop-2p2x4p2-muon-v1",
+  "revision": "e75f740284c273e581e4cf60a233ff48a496410d"
+ },
+ "parametros": {
+  "totales": 55060992,
+  "activos": 97538304
+ },
+ "tokens": 499968000,
+ "filas_repetidas": 0,
+ "flops": 292596184645632000,
+ "como_se_cuentan_los_flops": "6 × N_ejecutados × D = 6 × 97.538.304 × 499.968.000 = 2,926e17. N_ejecutados cuenta cada bloque tantas veces como se ejecuta (2 de preludio + 2 de núcleo × 4 iteraciones + 2 de coda = 12 capas efectivas) más el embedding atado, igual que un Transformer denso de 12 capas; los 55.060.992 parámetros únicos no se usan para el cómputo.",
+ "semilla": 101,
+ "revision_datos": "afaac338583a34e7437504a26f2bfb12f7424285",
+ "gpu": "NVIDIA GeForce RTX 4060 Ti",
+ "horas_gpu": 3.26,
+ "tokens_por_s": 42572,
+ "vram_max_gb": 9.83,
+ "hiperparametros": {
+  "arquitectura": "loop_block_2+2x4+2_r0 (prelude=2, core=2, loops=4, coda=2, lora_rank=0, loop_order=block)",
+  "capas_fisicas": "6 (2 preludio + 2 núcleo x 4 + 2 coda = 12 ejecutadas)",
+  "ancho": 768,
+  "cabezas": 12,
+  "kv_heads": 12,
+  "mlp": "SwiGLU 2048",
+  "tied_embeddings": true,
+  "contexto": 1000,
+  "lote": 128,
+  "microlote": 16,
+  "pasos": 3906,
+  "optimizador": "Muon (matrices 2D salvo emb, lr=2e-3, momentum=0.95, nesterov, wd=0.1, adjust_lr_fn=match_rms_adamw) + AdamW (emb con wd=0.1 y normas/vectores con wd=0, lr=1e-3)",
+  "betas": [
+   0.9,
+   0.95
+  ],
+  "weight_decay": 0.1,
+  "warmup": 0.02,
+  "lr_final": 0.1,
+  "calendario": "warmup lineal + coseno",
+  "recorte": 1.0,
+  "precision": "BF16 (autocast)",
+  "torch": "2.9.1+cu126"
+ }
+}

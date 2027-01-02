@@ -1,0 +1,59 @@
+{
+  "nombre": "mezcla-final-s101",
+  "autores": [
+    "CalvoSeko"
+  ],
+  "semana": "2026-S53",
+  "base": "#284",
+  "aporta": "Combina las probabilidades del último corte (90 %) y del anterior (10 %) solo al 100 %. Conserva los cuatro primeros cortes y sus mediciones de la PR 284. Requiere dos pasadas en la inferencia final.",
+  "cambios": [
+    "Se reutiliza la misma trayectoria de la PR 284, basada en los pesos y las tablas de pablosanchezcontento-afk, sobre la arquitectura de Neorichi e Iznardo. La mezcla no añade entrenamiento.",
+    "En la evaluación final se comparten el índice de frases, las tablas enteras y los 483 valores de la compuerta. Se mantienen los parámetros neuronales propios de cada corte. La proporción se seleccionó en dos paneles de desarrollo del entrenamiento.",
+    "Una compuerta regula la temperatura, la repetición y la mezcla de frases desde el corte del 50 %. Se ajustó en dos lecturas separadas de 1.024 filas a partir de las filas 191.232 y 382.464, con numeración desde cero. Cada lectura sigue al corte congelado correspondiente y no se reinicia en cero. Se solicita revisión de esta interpretación de la regla de orden.",
+    "Se solicita al equipo que revise también si se admite la mezcla solo al final con las cuatro evaluaciones previas intactas."
+  ],
+  "codigo": "https://github.com/CalvoSeko/parametro-golfo/commit/687718e48d5b63974e5e3e8e3bed5d10f597fe43",
+  "pesos": {
+    "repo": "calvoseko/minigolfo-mezcla-final-s101",
+    "revision": "2ce087ab45e76940daa99b24376af8bc52c137c8"
+  },
+  "parametros": {
+    "totales": 1428459295,
+    "activos": 130338335
+  },
+  "tokens": 767040000,
+  "filas_repetidas": 267040,
+  "flops": 299739396202752000,
+  "como_se_cuentan_los_flops": "Partimos de los 299122242231552000 FLOPs de la PR 267 (máximo entre 6 × parámetros activos × objetivos y la cuenta extendida de la base). Estimamos 300000000 por cada uno de los 2048000 objetivos adicionales para la pasada de la red congelada y el ajuste. Añadimos una reserva de 6 × 600 × 764992000. No se incluyen la indexación entera, las pruebas de desarrollo sin entrenamiento ni el examen. Es una estimación, sin medición directa de las pasadas adicionales. Una única trayectoria genera los dos estados del modelo. La segunda pasada se usa solo para inferencia en el último examen.",
+  "semilla": 101,
+  "revision_datos": "afaac338583a34e7437504a26f2bfb12f7424285",
+  "gpu": "NVIDIA B200 para la base y RTX 4090 para el ajuste",
+  "horas_gpu": 1.1718758,
+  "tokens_por_s": 181816.8,
+  "vram_max_gb": 77.9,
+  "hiperparametros": {
+    "red": "alberti_v4_b_moe128g, 18 capas de 512, 128 expertos de 160 con top-6 y memoria de órdenes 3 a 7 de la PR 267",
+    "optimizador_base": "NorMuon-W7, Safe AdEMAMix y AdamW, WSD 1-sqrt, EMA 0,002 según la receta original",
+    "lote": 64,
+    "micro": 32,
+    "pasos": 11953,
+    "contexto": 1000,
+    "filas_distintas": 500000,
+    "filas_repetidas_base": 264992,
+    "filas_repetidas_calibracion": 2048,
+    "filas_indice": [
+      76480,
+      191232,
+      382464,
+      500000,
+      500000
+    ],
+    "penalizacion_bpe": 7,
+    "compuerta": "16 → 24 → 3 con SiLU, AdamW, tasa 0,004, decaimiento 0,01, recorte 0,1, actualización EMA 0,02, lote 2 y 2 × 512 pasos. Se mantienen los estados entre tramos. La red de origen permanece congelada.",
+    "tiempo_base_h": 1.0583,
+    "tiempo_ajuste_s": 408.87289718165994,
+    "vram_ajuste_gib": 15.06,
+    "contabilidad": "Rendimiento de entrenamiento sobre las horas sumadas de ambas GPU. Al 100 % se cuentan dos redes de 714229406 parámetros (65168926 activos por red), más los 483 valores comunes de la compuerta en la configuración. Se excluyen las tablas enteras fijas.",
+    "mezcla_final": "90 % de las probabilidades del corte del 100 % y 10 % del de 75 %, en FP32. Las cuatro evaluaciones anteriores proceden de la PR 284 sin cambios."
+  }
+}

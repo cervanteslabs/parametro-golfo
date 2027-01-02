@@ -1,0 +1,3 @@
+LLULL llull_s103 gpu=3 seed=103 ov={"lex_v4_buckets": 720896} cuts=10,25,50,75,100 start=2026-12-30T18:35:56
+CFG_OVERRIDE: {"lex_v4_buckets": 720896}
+BUDGET_RUN: {"parametros": {"totales": 1040273474, "activos": 91704002, "inactivos_moe": 948569472, "canon": 184320}, "tokens": 500000000, "steps": 10000, "batch": 50, "seq_len": 1000, "flops_6nd_active": 275112006000000000, "flops_extended_causal": 293557338874460000, "flops_reported": 293557338874460000, "within_minigolfo_cap": true, "margin_pct": 2.148, "breakdown": {"row_flops_math": 596067632000, "row_flops_causal": 540826928000, "model_and_attn": 270413464000000000, "canon_6n": 552960000000000, "rosa_reserve": 64000000000000, "optimizer": 22495626670240000, "ema": 31208204220000, "lexical_indices": 80000000000}}

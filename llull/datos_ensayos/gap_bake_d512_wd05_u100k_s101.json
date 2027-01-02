@@ -1,0 +1,37 @@
+`torch_dtype` is deprecated! Use `dtype` instead!
+{"ck_100": {"nll_seen": 2.6918, "nll_reserved": 3.0924, "gap": 0.4006, "seen_by_lang": {"ca": 2.2057, "es": 2.8256, "eu": 2.5693, "gl": 2.4856}, "reserved_by_lang": {"ca": 2.8356, "es": 3.0744, "eu": 3.283, "gl": 3.2992}, "gap_by_lang": {"ca": 0.6299, "es": 0.2488, "eu": 0.7137, "gl": 0.8136}}}
+{
+ "run": "/workspace/runs/bake_d512_wd05_u100k_s101",
+ "unique_rows": 100000,
+ "n": 96,
+ "cuts": {
+  "ck_100": {
+   "nll_seen": 2.6918,
+   "nll_reserved": 3.0924,
+   "gap": 0.4006,
+   "seen_by_lang": {
+    "ca": 2.2057,
+    "es": 2.8256,
+    "eu": 2.5693,
+    "gl": 2.4856
+   },
+   "reserved_by_lang": {
+    "ca": 2.8356,
+    "es": 3.0744,
+    "eu": 3.283,
+    "gl": 3.2992
+   },
+   "gap_by_lang": {
+    "ca": 0.6299,
+    "es": 0.2488,
+    "eu": 0.7137,
+    "gl": 0.8136
+   }
+  }
+ },
+ "train_nll_end_of_epoch": {
+  "0": 3.1853,
+  "1": 2.7727,
+  "2": 2.6159
+ }
+}

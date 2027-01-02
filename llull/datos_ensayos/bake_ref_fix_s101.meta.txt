@@ -1,0 +1,3 @@
+TRIAL bake_ref_fix_s101 code=ours2 gpu=3 seed=101 rows=377600 ov={} extra= start=2026-12-30T14:41:00
+CFG_OVERRIDE: {}
+BUDGET_RUN: {"parametros": {"totales": 330425440, "activos": 25902496, "inactivos_moe": 304522944, "canon": 35840}, "tokens": 377600000, "steps": 2950, "batch": 128, "seq_len": 1000, "flops_6nd_active": 58684694937600000, "flops_extended_causal": 56599042481028800, "flops_reported": 58684694937600000, "within_minigolfo_cap": true, "margin_pct": 80.438, "breakdown": {"row_flops_math": 166932080000, "row_flops_causal": 145449584000, "model_and_attn": 54921762918400000, "canon_6n": 81199104000000, "rosa_reserve": 48332800000000, "optimizer": 1544775060684800, "ema": 2924265144000, "lexical_indices": 48332800000}}

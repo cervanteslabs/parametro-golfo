@@ -1,0 +1,8 @@
+dumped /tmp/pristine/a3 alberti_v3 {} loss=10.132101 nparams=599896514
+dumped /workspace/l1/experimentos/alberti-v3 alberti_v3 {} loss=10.132101 nparams=599896514
+max|dlogits| = 0.0
+loss 10.132101058959961 10.132101058959961
+same params/shapes: True
+max grad-norm diff = 0.0
+same optimizer split: True
+EQUIVALENT

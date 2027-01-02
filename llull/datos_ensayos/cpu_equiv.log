@@ -1,0 +1,28 @@
+=== equivalence a3_llull_s101 19:19:58
+dumped /tmp/pristine/a3 alberti_v3 {'lex_v4_buckets': 720896} loss=10.116394 nparams=1040273474
+dumped /workspace/l1/experimentos/alberti-v3 alberti_v3 {'lex_v4_buckets': 720896} loss=10.116394 nparams=1040273474
+max|dlogits| = 0.0
+loss 10.11639404296875 10.11639404296875
+same params/shapes: True
+max grad-norm diff = 0.0
+same optimizer split: True
+EQUIVALENT
+=== equivalence a3_default 19:20:22
+dumped /tmp/pristine/a3 alberti_v3 {} loss=10.132101 nparams=599896514
+dumped /workspace/l1/experimentos/alberti-v3 alberti_v3 {} loss=10.132101 nparams=599896514
+max|dlogits| = 0.0
+loss 10.132101058959961 10.132101058959961
+same params/shapes: True
+max grad-norm diff = 2.3283064365386963e-10
+same optimizer split: True
+DIFFERENT
+=== equivalence eco_default 19:20:40
+dumped /workspace/eco/experimentos/machado-eco machado_eco {} loss=10.132041 nparams=280914464
+dumped /tmp/pristine/eco machado_eco {} loss=10.132041 nparams=280914464
+max|dlogits| = 0.0
+loss 10.132040977478027 10.132040977478027
+same params/shapes: True
+max grad-norm diff = 0.0
+same optimizer split: True
+EQUIVALENT
+=== EQUIV_DONE 19:20:54

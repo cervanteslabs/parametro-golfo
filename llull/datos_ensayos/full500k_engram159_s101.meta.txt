@@ -1,0 +1,3 @@
+UNIQUE_ROWS: 500000 passes: 3.776 repeated_rows: 1388000
+CFG_OVERRIDE: {"engram_layers": [1, 5, 9]}
+BUDGET_RUN: {"parametros": {"totales": 401660899, "activos": 26367859, "inactivos_moe": 375293040, "canon": 35840}, "tokens": 1888000000, "steps": 14750, "batch": 128, "seq_len": 1000, "flops_6nd_active": 298695106752000000, "flops_extended_causal": 288219213214204750, "flops_reported": 298695106752000000, "within_minigolfo_cap": true, "margin_pct": 0.435, "breakdown": {"row_flops_math": 169696880000, "row_flops_causal": 148214384000, "model_and_attn": 279828756992000000, "canon_6n": 405995520000000, "rosa_reserve": 241664000000000, "optimizer": 7723875303424000, "ema": 17773494780750, "lexical_indices": 1147904000000}}

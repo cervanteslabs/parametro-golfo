@@ -1,0 +1,135 @@
+=== equivalence alberti-v3 pristine vs l1 (llull_s101 config) 19:14:25
+Traceback (most recent call last):
+  File "/root/cpu/equiv_test.py", line 23, in <module>
+    "adam": {str(k): sorted(pid[id(p)] for p in v) for k, v in buckets.items()}}
+                                                               ^^^^^^^^^^^^^
+AttributeError: 'list' object has no attribute 'items'
+Traceback (most recent call last):
+  File "/root/cpu/equiv_test.py", line 23, in <module>
+    "adam": {str(k): sorted(pid[id(p)] for p in v) for k, v in buckets.items()}}
+                                                               ^^^^^^^^^^^^^
+AttributeError: 'list' object has no attribute 'items'
+Traceback (most recent call last):
+  File "/root/cpu/equiv_cmp.py", line 2, in <module>
+    a, b = torch.load(sys.argv[1], weights_only=False), torch.load(sys.argv[2], weights_only=False)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/.venv/lib/python3.12/site-packages/torch/serialization.py", line 1569, in load
+    with _open_file_like(f, "rb") as opened_file:
+         ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/.venv/lib/python3.12/site-packages/torch/serialization.py", line 796, in _open_file_like
+    return _open_file(name_or_buffer, mode)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/.venv/lib/python3.12/site-packages/torch/serialization.py", line 777, in __init__
+    super().__init__(open(name, mode))  # noqa: SIM115
+                     ^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/tmp/eqv/a3_1b_p.pt'
+=== equivalence alberti-v3 pristine vs l1 (default) 19:14:48
+Traceback (most recent call last):
+  File "/root/cpu/equiv_test.py", line 23, in <module>
+    "adam": {str(k): sorted(pid[id(p)] for p in v) for k, v in buckets.items()}}
+                                                               ^^^^^^^^^^^^^
+AttributeError: 'list' object has no attribute 'items'
+Traceback (most recent call last):
+  File "/root/cpu/equiv_test.py", line 23, in <module>
+    "adam": {str(k): sorted(pid[id(p)] for p in v) for k, v in buckets.items()}}
+                                                               ^^^^^^^^^^^^^
+AttributeError: 'list' object has no attribute 'items'
+Traceback (most recent call last):
+  File "/root/cpu/equiv_cmp.py", line 2, in <module>
+    a, b = torch.load(sys.argv[1], weights_only=False), torch.load(sys.argv[2], weights_only=False)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/.venv/lib/python3.12/site-packages/torch/serialization.py", line 1569, in load
+    with _open_file_like(f, "rb") as opened_file:
+         ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/.venv/lib/python3.12/site-packages/torch/serialization.py", line 796, in _open_file_like
+    return _open_file(name_or_buffer, mode)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/.venv/lib/python3.12/site-packages/torch/serialization.py", line 777, in __init__
+    super().__init__(open(name, mode))  # noqa: SIM115
+                     ^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/tmp/eqv/a3_p.pt'
+=== equivalence machado-eco pristine vs patched (default) 19:15:06
+Traceback (most recent call last):
+  File "/root/cpu/equiv_test.py", line 23, in <module>
+    "adam": {str(k): sorted(pid[id(p)] for p in v) for k, v in buckets.items()}}
+                                                               ^^^^^^^^^^^^^
+AttributeError: 'list' object has no attribute 'items'
+Traceback (most recent call last):
+  File "/root/cpu/equiv_test.py", line 23, in <module>
+    "adam": {str(k): sorted(pid[id(p)] for p in v) for k, v in buckets.items()}}
+                                                               ^^^^^^^^^^^^^
+AttributeError: 'list' object has no attribute 'items'
+Traceback (most recent call last):
+  File "/root/cpu/equiv_cmp.py", line 2, in <module>
+    a, b = torch.load(sys.argv[1], weights_only=False), torch.load(sys.argv[2], weights_only=False)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/.venv/lib/python3.12/site-packages/torch/serialization.py", line 1569, in load
+    with _open_file_like(f, "rb") as opened_file:
+         ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/.venv/lib/python3.12/site-packages/torch/serialization.py", line 796, in _open_file_like
+    return _open_file(name_or_buffer, mode)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/.venv/lib/python3.12/site-packages/torch/serialization.py", line 777, in __init__
+    super().__init__(open(name, mode))  # noqa: SIM115
+                     ^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/tmp/eqv/eco_p.pt'
+=== authors test_integrity.py in /workspace/l1/experimentos/alberti-v3 19:15:19
+  [PASS] wave3_moe: safetensors=951974 vs declared=951942 (0.00336%), reload_diff=0.00e+00
+  [PASS] wave3_moe+NorMuonV4: 4 train steps finite, loss 5.790 -> 4.922
+  [PASS] guillen/diego (wave4 lex_v4+mid+KAN7+ROSA4+10br): causality=4.77e-07, eos_reset=0.00e+00, pad_inv=7.15e-07, obj_vs_fwd=4.77e-07, adv_eos=4.77e-07, adv_fut=4.77e-07, adv_nll=4.77e-07
+  [PASS] wave4_moe: safetensors=997072 vs declared=996528 (0.05459%), reload_diff=0.00e+00
+  [PASS] wave4_moe+NorMuonV4: 4 train steps finite, loss 5.839 -> 4.947
+  [PASS] machado/prados (wave5 DecAttn+PLE+ROSA2+MLPtr+DiscV5): causality=4.77e-07, eos_reset=4.77e-07, pad_inv=7.15e-07, obj_vs_fwd=4.77e-07, adv_eos=4.77e-07, adv_fut=4.77e-07, adv_nll=4.77e-07
+  [PASS] wave5_moe: safetensors=1186841 vs declared=1186025 (0.06880%), reload_diff=0.00e+00
+  [PASS] wave5_moe+NorMuonV4: 4 train steps finite, loss 5.830 -> 5.057
+  [PASS] alberti_v3 (wave6 Canon8+lex_v6_10tbl+wMoE+ROSA2+MLPtr+DiscV5): causality=4.77e-07, eos_reset=4.77e-07, pad_inv=4.77e-07, obj_vs_fwd=9.54e-07, adv_eos=4.77e-07, adv_fut=4.77e-07, adv_nll=9.54e-07
+  [PASS] wave6_moe: safetensors=1231068 vs declared=1229996 (0.08715%), reload_diff=0.00e+00
+  [PASS] wave6_moe+NorMuonV4+AdEMAMix+wRouter: 4 train steps finite, loss 9.628 -> 8.101
+
+=== Full-Scale Minigolfo FLOPs Audit (T=1000, strict cap <= 3.00e17) ===
+  [OK] lorca      (500M tok, B=32) | tot= 97.64M act=97.64M | 6ND=2.9292e17 | ext=2.9483e17 (model=279.2PF, opt=15.4PF, ema=0.0PF, rosa=0.00PF) | margin=+1.72%
+  [OK] alberti    (500M tok, B=32) | tot=136.07M act=96.53M | 6ND=2.8959e17 | ext=2.9761e17 (model=275.4PF, opt=22.0PF, ema=0.0PF, rosa=0.03PF) | margin=+0.80%
+  [OK] alberti_v2 (500M tok, B=40) | tot=257.91M act=92.76M | 6ND=2.7828e17 | ext=2.9615e17 (model=264.5PF, opt=31.4PF, ema=0.0PF, rosa=0.03PF) | margin=+1.28%
+  [OK] alberti_v3 (500M tok, B=50) | tot=599.90M act=91.70M | 6ND=2.7511e17 | ext=2.9354e17 (model=270.4PF, opt=22.5PF, ema=0.0PF, rosa=0.06PF) | margin=+2.15%
+  [OK] aleixandre (928M tok, B=64) | tot=272.90M act=52.70M | 6ND=2.9343e17 | ext=2.9740e17 (model=262.8PF, opt=34.3PF, ema=0.0PF, rosa=0.06PF) | margin=+0.87%
+  [OK] guillen    (1000M tok, B=64) | tot=260.89M act=47.00M | 6ND=2.8200e17 | ext=2.9340e17 (model=268.3PF, opt=24.8PF, ema=0.0PF, rosa=0.06PF) | margin=+2.20%
+  [OK] diego      (1500M tok, B=64) | tot=231.11M act=31.76M | 6ND=2.8587e17 | ext=2.9343e17 (model=270.6PF, opt=22.4PF, ema=0.0PF, rosa=0.10PF) | margin=+2.19%
+  [OK] machado    (1888M tok, B=128) | tot=330.43M act=25.90M | 6ND=2.9342e17 | ext=2.8300e17 (model=274.6PF, opt=7.7PF, ema=0.0PF, rosa=0.24PF) | margin=+2.19%
+  [OK] machado_v2 (1996M tok, B=128) | tot=415.95M act=24.41M | 6ND=2.9243e17 | ext=2.8387e17 (model=272.4PF, opt=10.3PF, ema=0.0PF, rosa=0.26PF) | margin=+2.52%
+  [OK] prados     (1888M tok, B=128) | tot=367.10M act=25.88M | 6ND=2.9317e17 | ext=2.8501e17 (model=274.2PF, opt=10.1PF, ema=0.0PF, rosa=0.24PF) | margin=+2.28%
+
+ALL INTEGRITY AND FLOPS TESTS PASSED!
+=== authors test_integrity.py in /workspace/eco/experimentos/machado-eco 19:17:02
+  [PASS] wave3_moe+NorMuonV4: 4 train steps finite, loss 5.790 -> 4.922
+  [PASS] guillen/diego (wave4 lex_v4+mid+KAN7+ROSA4+10br): causality=4.77e-07, eos_reset=0.00e+00, pad_inv=7.15e-07, obj_vs_fwd=4.77e-07, adv_eos=4.77e-07, adv_fut=4.77e-07, adv_nll=4.77e-07
+  [PASS] wave4_moe: safetensors=997072 vs declared=996528 (0.05459%), reload_diff=0.00e+00
+  [PASS] wave4_moe+NorMuonV4: 4 train steps finite, loss 5.839 -> 4.947
+  [PASS] machado/prados (wave5 DecAttn+PLE+ROSA2+MLPtr+DiscV5): causality=4.77e-07, eos_reset=4.77e-07, pad_inv=7.15e-07, obj_vs_fwd=4.77e-07, adv_eos=4.77e-07, adv_fut=4.77e-07, adv_nll=4.77e-07
+  [PASS] wave5_moe: safetensors=1186841 vs declared=1186025 (0.06880%), reload_diff=0.00e+00
+  [PASS] wave5_moe+NorMuonV4: 4 train steps finite, loss 5.830 -> 5.057
+  [PASS] alberti_v3 (wave6 Canon8+lex_v6_10tbl+wMoE+ROSA2+MLPtr+DiscV5): causality=4.77e-07, eos_reset=4.77e-07, pad_inv=4.77e-07, obj_vs_fwd=9.54e-07, adv_eos=4.77e-07, adv_fut=4.77e-07, adv_nll=9.54e-07
+  [PASS] wave6_moe: safetensors=1231068 vs declared=1229996 (0.08715%), reload_diff=0.00e+00
+  [PASS] wave6_moe+NorMuonV4+AdEMAMix+wRouter: 4 train steps finite, loss 9.628 -> 8.101
+
+=== Full-Scale Minigolfo FLOPs Audit (T=1000, strict cap <= 3.00e17) ===
+  [OK] lorca      (500M tok, B=32) | tot= 97.64M act=97.64M | 6ND=2.9292e17 | ext=2.9483e17 (model=279.2PF, opt=15.4PF, ema=0.0PF, rosa=0.00PF) | margin=+1.72%
+  [OK] alberti    (500M tok, B=32) | tot=136.07M act=96.53M | 6ND=2.8959e17 | ext=2.9761e17 (model=275.4PF, opt=22.0PF, ema=0.0PF, rosa=0.03PF) | margin=+0.80%
+  [OK] alberti_v2 (500M tok, B=40) | tot=257.91M act=92.76M | 6ND=2.7828e17 | ext=2.9615e17 (model=264.5PF, opt=31.4PF, ema=0.0PF, rosa=0.03PF) | margin=+1.28%
+  [OK] alberti_v3 (500M tok, B=50) | tot=599.90M act=91.70M | 6ND=2.7511e17 | ext=2.9354e17 (model=270.4PF, opt=22.5PF, ema=0.0PF, rosa=0.06PF) | margin=+2.15%
+  [OK] aleixandre (928M tok, B=64) | tot=272.90M act=52.70M | 6ND=2.9343e17 | ext=2.9740e17 (model=262.8PF, opt=34.3PF, ema=0.0PF, rosa=0.06PF) | margin=+0.87%
+  [OK] guillen    (1000M tok, B=64) | tot=260.89M act=47.00M | 6ND=2.8200e17 | ext=2.9340e17 (model=268.3PF, opt=24.8PF, ema=0.0PF, rosa=0.06PF) | margin=+2.20%
+  [OK] diego      (1500M tok, B=64) | tot=231.11M act=31.76M | 6ND=2.8587e17 | ext=2.9343e17 (model=270.6PF, opt=22.4PF, ema=0.0PF, rosa=0.10PF) | margin=+2.19%
+  [OK] machado    (1888M tok, B=128) | tot=330.43M act=25.90M | 6ND=2.9342e17 | ext=2.8300e17 (model=274.6PF, opt=7.7PF, ema=0.0PF, rosa=0.24PF) | margin=+2.19%
+  [OK] machado_eco (1500M tok, B=100) | tot=280.91M act=31.27M | 6ND=2.8144e17 | ext=2.6675e17 (model=256.6PF, opt=9.2PF, ema=0.0PF, rosa=0.19PF) | margin=+6.19%
+  [OK] machado_v2 (1996M tok, B=128) | tot=415.95M act=24.41M | 6ND=2.9243e17 | ext=2.8387e17 (model=272.4PF, opt=10.3PF, ema=0.0PF, rosa=0.26PF) | margin=+2.52%
+  [OK] prados     (1888M tok, B=128) | tot=367.10M act=25.88M | 6ND=2.9317e17 | ext=2.8501e17 (model=274.2PF, opt=10.1PF, ema=0.0PF, rosa=0.24PF) | margin=+2.28%
+
+ALL INTEGRITY AND FLOPS TESTS PASSED!
+=== repo unit tests 19:18:52
+ModuleNotFoundError: No module named 'PIL'
+
+----------------------------------------------------------------------
+Ran 104 tests in 18.874s
+
+FAILED (errors=5)
+=== CPU_TESTS_DONE 19:19:16

@@ -1,0 +1,3 @@
+V2RUN v2_lex524k_s101 gpu=3 seed=101 ov={"lex_v4_buckets": 524288} start=2026-12-30T19:35:09
+CFG_OVERRIDE: {"lex_v4_buckets": 524288}
+BUDGET_RUN: {"parametros": {"totales": 658403168, "activos": 31271456, "inactivos_moe": 627131712, "canon": 86016}, "tokens": 1500000000, "steps": 15000, "batch": 100, "seq_len": 1000, "flops_6nd_active": 281443104000000000, "flops_extended_causal": 266762273015520000, "flops_reported": 281443104000000000, "within_minigolfo_cap": true, "margin_pct": 6.186, "breakdown": {"row_flops_math": 192542576000, "row_flops_causal": 171060080000, "model_and_attn": 256590120000000000, "canon_6n": 774144000000000, "rosa_reserve": 192000000000000, "optimizer": 9176140872960000, "ema": 29628142560000, "lexical_indices": 240000000000}}

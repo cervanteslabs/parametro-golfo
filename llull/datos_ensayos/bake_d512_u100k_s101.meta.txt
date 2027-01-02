@@ -1,0 +1,4 @@
+TRIAL bake_d512_u100k_s101 code=ours2 gpu=0 seed=101 rows=377600 ov={"hidden_size": 512, "attn_dim": 512, "intermediate_size": 1984} extra=--max-rows 217088 --micro 32 --unique-rows 100000 start=2026-12-30T16:48:45
+UNIQUE_ROWS: 100000 passes: 2.1709 repeated_rows: 117088
+CFG_OVERRIDE: {"hidden_size": 512, "attn_dim": 512, "intermediate_size": 1984}
+BUDGET_RUN: {"parametros": {"totales": 411500408, "activos": 45045944, "inactivos_moe": 366454464, "canon": 57344}, "tokens": 217088000, "steps": 1696, "batch": 128, "seq_len": 1000, "flops_6nd_active": 58673603346432000, "flops_extended_causal": 58588005734904064, "flops_reported": 58673603346432000, "within_minigolfo_cap": true, "margin_pct": 80.442, "breakdown": {"row_flops_math": 305768240000, "row_flops_causal": 262803248000, "model_and_attn": 57051431501824000, "canon_6n": 74692165632000, "rosa_reserve": 27787264000000, "optimizer": 1431973302108160, "ema": 2093714075904, "lexical_indices": 27787264000}}

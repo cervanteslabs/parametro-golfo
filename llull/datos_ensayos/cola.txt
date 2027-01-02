@@ -1,0 +1,32 @@
+bake_ref_fix_s101|{}|
+bake_engram159_s101|{"engram_layers": [1, 5, 9]}||ours3
+bake_ngram234_s101|{"ngram_orders": [2, 3, 4], "ngram_buckets": [16384, 16777213, 33554393]}|--ngram-files 2:/workspace/ngram/ngram_o2.npz,3:/workspace/ngram/ngram_o3.npz,4:/workspace/ngram_hi/ngram_o4.npz|ours4
+bake_ademamix_s101|{}|--ademamix
+bake_ref_u100k_s101|{}|--unique-rows 100000|ours2
+bake_engram159_u100k_s101|{"engram_layers": [1, 5, 9]}|--unique-rows 100000|ours3
+bake_g8_u100k_s101|{"moe_experts": 128, "moe_topk": 8, "moe_expert_dim": 96}|--unique-rows 100000|ours2
+bake_wd05_u100k_s101|{}|--wd-matrix 0.05 --unique-rows 100000|ours2
+bake_d512_u100k_s101|{"hidden_size": 512, "attn_dim": 512, "intermediate_size": 1984}|--max-rows 217088 --micro 32 --unique-rows 100000|ours2
+bake_d1024lm_u100k_s101|{"hidden_size": 1024, "attn_dim": 1024, "intermediate_size": 3968, "lex_v4_buckets": 65536, "moe_experts": 16}|--max-rows 93824 --micro 8 --unique-rows 100000|ours2
+bake_d896lm_u100k_s101|{"hidden_size": 896, "attn_dim": 896, "intermediate_size": 3392, "lex_v4_buckets": 65536, "moe_experts": 16}|--max-rows 111104 --micro 32 --unique-rows 100000|ours2
+bake_d768_u100k_s101|{"hidden_size": 768, "attn_dim": 768, "intermediate_size": 2944}|--max-rows 133888 --micro 32 --unique-rows 100000|ours2
+bake_d640_u100k_s101|{"hidden_size": 640, "attn_dim": 640, "intermediate_size": 2432}|--max-rows 166912 --micro 32 --unique-rows 100000|ours2
+bake_d448_u100k_s101|{"hidden_size": 448, "attn_dim": 384, "intermediate_size": 1728}|--max-rows 258560 --micro 32 --unique-rows 100000|ours2
+bake_d512_wd05_u100k_s101|{"hidden_size": 512, "attn_dim": 512, "intermediate_size": 1984}|--max-rows 217088 --micro 32 --wd-matrix 0.05 --unique-rows 100000|ours2
+bake_a3_ref_s101|{}|--preset alberti_v3 --max-rows 100000 --batch 50 --micro 25 --unique-rows 100000|l1
+bake_a3_1b_s101|{"lex_v4_buckets": 720896}|--preset alberti_v3 --max-rows 100000 --batch 50 --micro 25 --unique-rows 100000|l1
+bake_a3_engram_s101|{"engram_layers": [1, 7, 13]}|--preset alberti_v3 --max-rows 100000 --batch 50 --micro 25 --unique-rows 100000|l1
+bake_llull0_s101|{"engram_layers": [1, 7, 13], "lex_v4_buckets": 720896}|--preset alberti_v3 --max-rows 100000 --batch 50 --micro 25 --unique-rows 100000|l1
+bake_a3_1b_s102|{"lex_v4_buckets": 720896}|--preset alberti_v3 --max-rows 100000 --batch 50 --micro 25 --unique-rows 100000 --seed 102|l1
+bake_1b_lrp004_s101|{"lex_v4_buckets": 720896}|--preset alberti_v3 --max-rows 100000 --batch 50 --micro 25 --unique-rows 100000 --lr-pairs 0.004|l1
+bake_eco_ref_s101|{}|--preset machado_eco --max-rows 300000 --wrap-rows 100000 --batch 100 --micro 50|eco
+bake_v2_lex720k_eng17_e64_s101|{"lex_v4_buckets": 720896, "engram_layers": [1, 7], "moe_experts": 64}|--preset machado_eco --max-rows 300000 --wrap-rows 100000 --batch 100 --micro 50|eco
+bake_eco_ref_s102|{}|--preset machado_eco --max-rows 300000 --wrap-rows 100000 --batch 100 --micro 50 --seed 102|eco
+bake_eco_lex262k_s101|{"lex_v4_buckets": 262144}|--preset machado_eco --max-rows 300000 --wrap-rows 100000 --batch 100 --micro 50|eco
+bake_eco_lex524k_s101|{"lex_v4_buckets": 524288}|--preset machado_eco --max-rows 300000 --wrap-rows 100000 --batch 100 --micro 50|eco
+bake_v2_lex720k_eng17_e64_s102|{"lex_v4_buckets": 720896, "engram_layers": [1, 7], "moe_experts": 64}|--preset machado_eco --max-rows 300000 --wrap-rows 100000 --batch 100 --micro 50 --seed 102|eco
+bake_eco_eng17_s102|{"engram_layers": [1, 7]}|--preset machado_eco --max-rows 300000 --wrap-rows 100000 --batch 100 --micro 50 --seed 102|eco
+bake_eco_e64_s102|{"moe_experts": 64}|--preset machado_eco --max-rows 300000 --wrap-rows 100000 --batch 100 --micro 50 --seed 102|eco
+bake_v2_l15_lex720k_eng17_e64_s102|{"num_hidden_layers": 15, "moe_layers": [0,1,2,3,4,5,6,7,8,9,10,11,12,13,14], "lex_v4_buckets": 720896, "engram_layers": [1, 7], "moe_experts": 64}|--preset machado_eco --max-rows 300000 --wrap-rows 100000 --batch 100 --micro 50 --seed 102|eco
+bake_1b_b40_s101|{"lex_v4_buckets": 720896}|--preset alberti_v3 --max-rows 100000 --unique-rows 100000 --batch 40 --micro 20|l1
+bake_1b_wdp005_s101|{"lex_v4_buckets": 720896}|--preset alberti_v3 --max-rows 100000 --unique-rows 100000 --batch 50 --micro 25 --wd-pairs 0.005|l1

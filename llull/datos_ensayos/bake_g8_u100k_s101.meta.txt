@@ -1,0 +1,4 @@
+TRIAL bake_g8_u100k_s101 code=ours2 gpu=3 seed=101 rows=377600 ov={"moe_experts": 128, "moe_topk": 8, "moe_expert_dim": 96} extra=--unique-rows 100000 start=2026-12-30T16:15:32
+UNIQUE_ROWS: 100000 passes: 3.776 repeated_rows: 277600
+CFG_OVERRIDE: {"moe_experts": 128, "moe_topk": 8, "moe_expert_dim": 96}
+BUDGET_RUN: {"parametros": {"totales": 330763680, "activos": 26240736, "inactivos_moe": 304522944, "canon": 35840}, "tokens": 377600000, "steps": 2950, "batch": 128, "seq_len": 1000, "flops_6nd_active": 59451011481600000, "flops_extended_causal": 56444442380436800, "flops_reported": 59451011481600000, "within_minigolfo_cap": true, "margin_pct": 80.183, "breakdown": {"row_flops_math": 169082480000, "row_flops_causal": 147599984000, "model_and_attn": 55733753958400000, "canon_6n": 81199104000000, "rosa_reserve": 48332800000000, "optimizer": 578180926668800, "ema": 2927258568000, "lexical_indices": 48332800000}}

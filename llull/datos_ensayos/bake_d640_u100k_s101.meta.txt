@@ -1,0 +1,4 @@
+TRIAL bake_d640_u100k_s101 code=ours2 gpu=3 seed=101 rows=377600 ov={"hidden_size": 640, "attn_dim": 640, "intermediate_size": 2432} extra=--max-rows 166912 --micro 32 --unique-rows 100000 start=2026-12-30T17:22:01
+UNIQUE_ROWS: 100000 passes: 1.6691 repeated_rows: 66912
+CFG_OVERRIDE: {"hidden_size": 640, "attn_dim": 640, "intermediate_size": 2432}
+BUDGET_RUN: {"parametros": {"totales": 466315020, "activos": 58572876, "inactivos_moe": 407742144, "canon": 71680}, "tokens": 166912000, "steps": 1304, "batch": 128, "seq_len": 1000, "flops_6nd_active": 58659095273472000, "flops_extended_causal": 58582424037011296, "flops_reported": 58659095273472000, "within_minigolfo_cap": true, "margin_pct": 80.447, "breakdown": {"row_flops_math": 395745536000, "row_flops_causal": 342039296000, "model_and_attn": 57090462973952000, "canon_6n": 71785512960000, "rosa_reserve": 21364736000000, "optimizer": 1396965225005056, "ema": 1824224358240, "lexical_indices": 21364736000}}

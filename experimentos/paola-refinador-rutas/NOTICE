@@ -1,0 +1,27 @@
+minigolfo-paola-refinador-rutas (Paola E5)
+Copyright 2027 pablosanchezcontento-afk (Parámetro Minigolfo)
+
+Licensed under the Apache License, Version 2.0 (the "License"); you may not use these files except in
+compliance with the License. You may obtain a copy of the License at
+
+    http://www.apache.org/licenses/LICENSE-2.0
+
+Unless required by applicable law or agreed to in writing, software distributed under the License is
+distributed on an "AS IS" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+See the License for the specific language governing permissions and limitations under the License.
+
+Esta obra deriva de trabajos de terceros del reto cervanteslabs/parametro-golfo, todos bajo Apache-2.0:
+
+1. Pesos y tablas de la red: moe128g-ns5-memoria-conjunta-interp, de Neorichi (PR #287;
+   HF neorichi/minigolfo-moe128g-ns5-memoria-conjunta-interp-s101 @ 762ded1ce1502b49b72dba50b32995317ac9e29b).
+   Viene de moe128-memoria-conjunta (PR #267/#268, pablosanchezcontento-afk), moe128g-ns5 (Neorichi, PR #251),
+   moe128-sobre-alberti-v4 (Neorichi, PR #212) y alberti-v4 (Iznardo, PR #193). La interpolación de cortes de
+   #287 es de Baciyelmo (fj-blanco, PR #254) y apilado-ns5 (VictorUceda, PR #274).
+2. Índice causal de frases, ajuste de pares BPE y compuerta: frases-compuerta, de CalvoSeko (PR #283/#284), que se
+   inspira en Baciyelmo v2 (fj-blanco, PR #264/#265).
+3. Mezcla final con el corte anterior de la misma trayectoria: idea de CalvoSeko (PR #288/#289).
+4. Mezcla de rutas de expertos (top-6, cambio del 6.º por el 7.º y top-7): VictorUceda (PR #304/#305/#307).
+
+Código propio de Paola (pablosanchezcontento-afk): reajuste de la compuerta para la red de #287, 1.536 candidatos
+por cubo, índice y tablas en la CPU para caber en 12 GB y el refinador de la cohorte de las 64 candidatas finales
+(refinador.safetensors y su código al final de modeling_w7ngj.py de ck_100).

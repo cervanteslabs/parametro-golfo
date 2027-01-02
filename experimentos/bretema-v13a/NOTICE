@@ -1,0 +1,15 @@
+Brétema v13a, modificación de rubenfb23.
+
+Deriva de GolfoUltra v8 de ikergarcia1996 bajo Apache-2.0.
+https://github.com/cervanteslabs/parametro-golfo/pull/334
+https://github.com/cervanteslabs/parametro-golfo/pull/335
+
+Se modifica el encaminamiento en modeling_golfo_ultra.py y se activa
+la lectura adicional en config.json. Se conserva el resto del modelo.
+
+El proyecto original atribuye los precedentes de Alberti y los expertos
+finos a Iznardo y Neorichi (#193, #212), la memoria de n-gramas a
+pablosanchezcontento-afk (#267), las frases, la compuerta y los pares BPE
+a CalvoSeko (#283), las mezclas de rutas a VictorUceda y Neorichi (#304,
+#321), y la memoria larga y la lectura adaptativa de Marea F a
+FranciscoAndreo (#325).

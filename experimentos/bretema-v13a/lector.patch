@@ -1,0 +1,41 @@
+--- a/config.json
++++ b/config.json
+@@ -354,5 +354,6 @@
+     ]
+   },
+   "prefix_length": 500500000,
+-  "prefix_sha256": "cad2cfd4540c490ec3bc729b6ffc3702910699b935aad0b147d9c7de1e6eaa47"
++  "prefix_sha256": "cad2cfd4540c490ec3bc729b6ffc3702910699b935aad0b147d9c7de1e6eaa47",
++  "bretema_v13a": true
+ }
+--- a/modeling_golfo_ultra.py
++++ b/modeling_golfo_ultra.py
+@@ -1,3 +1,4 @@
++# Brétema v13a, rubenfb23. Ruta gradual añadida sobre GolfoUltra v8 de ikergarcia1996 (#334), Apache-2.0.
+ """La memoria de frases requiere el primer fichero del dataset oficial (véase README)."""
+ """GolfoUltra: fine-grained MoE decoder with lexical n-gram memory and a causal output mixture.
+ 
+@@ -2927,6 +2928,12 @@
+ def route_pick(logits: torch.Tensor, bias: torch.Tensor, k: int, raw: bool, route: str) -> tuple:
+     scores = logits.sigmoid()
+     selection = (logits if raw else scores) + bias
++    if route == "grad4":
++        val, idx = selection.topk(k+4, dim=-1)
++        mid = (val[:, k-1:k] + val[:, k:k+1]) * .5
++        scale = (val[:, k-3:k-2] - val[:, k+1:k+2]).clamp_min(1e-6)
++        weights = scores.gather(1, idx) * torch.sigmoid((val-mid)*4./scale)
++        return scores, idx, weights / weights.sum(-1, keepdim=True).clamp_min(1e-6)
+     if route in ("swap", "margin"):
+         vals, order = selection.topk(k + 1, dim=-1)
+         idx = order[:, :k].clone()
+@@ -3067,6 +3074,10 @@
+         for route, weight in routes[1:]:
+             _, lp = self.stack(ids, self.frozen(ids, route), lookup, gates)
+             out = torch.logaddexp(out, lp + math.log(weight))
++        if self.config.posthoc_rutas_mode == "rutas6" and getattr(self.config, "bretema_v13a", False):
++            base = out - out.logsumexp(-1, keepdim=True)
++            _, soft = self.stack(ids, self.frozen(ids, "grad4"), lookup, gates)
++            out = torch.logaddexp(base + math.log(.7), soft + math.log(.3))
+         return out - out.logsumexp(-1, keepdim=True)
+ 
+     def forward(self, input_ids, attention_mask=None, labels=None, **kwargs):

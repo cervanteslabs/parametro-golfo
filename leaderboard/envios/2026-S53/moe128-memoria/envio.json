@@ -1,0 +1,40 @@
+{
+ "nombre": "moe128-memoria",
+ "autores": [
+  "pablosanchezcontento-afk"
+ ],
+ "semana": "2026-S53",
+ "base": "baseline",
+ "aporta": "moe128-sobre-alberti-v4 sin tocar su red, más una memoria de conteos exactos de n-gramas (órdenes 3 a 7) de las filas de entreno que cada corte ya había visto, mezclada con la red por una compuerta de 4.744 parámetros",
+ "cambios": [
+  "Red, datos, orden y entreno de moe128-sobre-alberti-v4 (Neorichi, PR #212), que parte de alberti-v4 (Iznardo, PR #193); sus pesos se usan sin cambiar en los cinco cortes",
+  "Capa fija a la salida: memoria de conteos exactos de n-gramas (órdenes 3 a 7) de las filas de entreno que ese corte ya había visto",
+  "Mezcla p = p_red·(w0 + Σ w_c(1 − S_c/B_c)) + Σ w_c·A_c(v)/B_c, que suma 1 por construcción y solo mira ids[..t]",
+  "Compuerta de 4.744 parámetros (MLP sobre rasgos de la red y de las tablas + lineal sobre el estado final de la red), ajustada en filas de entreno que no están en las tablas; el examen no se usa"
+ ],
+ "codigo": "https://github.com/pablosanchezcontento-afk/parametro-golfo/tree/41660914aaa133b90e57fbbc2ab07ce623497997/experimentos/moe128-memoria",
+ "pesos": {
+  "repo": "Pablosc528/minigolfo-moe128-memoria-s101",
+  "revision": "e735b776d6123bafcce1345a527b55a61cc06d40"
+ },
+ "parametros": {
+  "totales": 714229534,
+  "activos": 65169054
+ },
+ "tokens": 767042000,
+ "filas_repetidas": 267042,
+ "flops": 2.9941e+17,
+ "como_se_cuentan_los_flops": "Base de moe128 según la auditoría de su train_w7.py (2,99101e17, 6·N_activos·tokens) + pasadas hacia delante sin gradiente de la red de cada corte en sus 2.050 filas de ajuste (2·N_activos·T más la atención causal, 2,955e14) + ajuste de la compuerta (6 × 4.744 parámetros × 2,05e6 tokens × 250 pasos = 1,46e13). Las tablas solo usan hash, ordenación y recuento con enteros, sin coma flotante. Las 2.050 filas de ajuste se declaran como repetidas.",
+ "semilla": 101,
+ "revision_datos": "afaac338583a34e7437504a26f2bfb12f7424285",
+ "gpu": "H200 NVL (red de moe128, Neorichi); RTX 5070 (tablas, compuerta y examen de ck_100); B200 (examen de los otros cuatro cortes)",
+ "horas_gpu": 1.57,
+ "tokens_por_s": 135005,
+ "vram_max_gb": 70.9,
+ "hiperparametros": {
+  "red": "la de moe128-sobre-alberti-v4 sin cambios: preset alberti_v4_b_moe128g, NorMuon + AdEMAMix, lote 64 × 1.000, micro 32, 11.953 pasos, EMA 0,002, semilla 101",
+  "memoria": "órdenes 3 a 7, pares vistos al menos 2 veces; tablas de las filas 0–62.399 (ck_010), 0–187.199 (ck_025), 0–374.399 (ck_050) y 0–499.199 (ck_075 y ck_100)",
+  "compuerta": "MLP 18 → 64 → 6 + lineal 523 → 6 sin sesgo; Adam, lote completo, 250 pasos, semilla 0; filas de ajuste 76.230–76.479, 190.932–191.231, 382.164–382.463, 499.600–499.999 y 499.200–499.999",
+  "contexto": 1000
+ }
+}

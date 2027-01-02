@@ -1,0 +1,57 @@
+{
+  "nombre": "ns5-mezcla-s101",
+  "autores": [
+    "CalvoSeko"
+  ],
+  "semana": "2026-S53",
+  "base": "#286",
+  "aporta": "Añadimos una compuerta de frases a NS5 y combinamos las predicciones de los dos últimos cortes en el examen final. Los otros cuatro pesos y resultados proceden sin cambios de Neorichi (PR 286).",
+  "cambios": [
+    "La compuerta ajusta la temperatura, la repetición y la recuperación de frases. Se penalizan pares incompatibles con el tokenizador oficial. La red de la PR 286 permanece congelada.",
+    "El último corte combina el 90 % de las probabilidades finales y el 10 % de las del corte anterior. Comparte las tablas de conteos y el índice de frases.",
+    "La compuerta se ajustó en dos tramos de 1.024 filas a partir de las posiciones 191.232 y 382.464 contando desde cero, tras congelar el 25 % y el 50 %. Conservamos el orden dentro de cada tramo. Pedimos revisión porque esas lecturas adicionales no empiezan en cero y porque solo el último corte usa la mezcla."
+  ],
+  "codigo": "https://github.com/CalvoSeko/parametro-golfo/commit/bfca86348eef0e88138ccd435ecd628e2aa66fc2",
+  "pesos": {
+    "repo": "calvoseko/minigolfo-ns5-mezcla-s101",
+    "revision": "9ece532652f94bdb9513b39a8dcad1a42caaffb2"
+  },
+  "parametros": {
+    "totales": 2632012942,
+    "activos": 130338335
+  },
+  "tokens": 767040000,
+  "filas_repetidas": 267040,
+  "flops": 299739396202752000,
+  "como_se_cuentan_los_flops": "Partimos de los 299122242231552000 FLOPs de la PR 286 (máximo entre 6 × parámetros activos × objetivos y la cuenta extendida de la base). Estimamos 300000000 por cada uno de los 2048000 objetivos adicionales para la pasada de la red congelada y el ajuste. Añadimos una reserva de 6 × 600 × 764992000. No se incluyen la indexación entera, las pruebas de desarrollo sin entrenamiento ni el examen. Es una estimación, sin medición directa de las pasadas adicionales. Una única trayectoria genera los dos estados del modelo. La segunda pasada se usa solo para inferencia en el último examen.",
+  "semilla": 101,
+  "revision_datos": "afaac338583a34e7437504a26f2bfb12f7424285",
+  "gpu": "NVIDIA H200 NVL para NS5 y RTX 4090 para el ajuste",
+  "horas_gpu": 1.64574103,
+  "tokens_por_s": 129465.5,
+  "vram_max_gb": 77.46,
+  "hiperparametros": {
+    "red": "la de moe128-sobre-alberti-v4 sin cambios: preset alberti_v4_b_moe128g, 18 capas × 512, MoE 128 × 160 top-6, NorMuon-W7 + Safe AdEMAMix + AdamW, WSD 1-sqrt, EMA 0,002; expertos 3D con Newton-Schulz de 5 iteraciones (4 + 1 de pulido), como en moe128g-ns5 (PR #251)",
+    "optimizador_base": "NorMuon-W7, Safe AdEMAMix y AdamW, WSD 1-sqrt, EMA 0,002 según la receta original",
+    "lote": 64,
+    "micro": 32,
+    "pasos": 11953,
+    "contexto": 1000,
+    "filas_distintas": 500000,
+    "filas_repetidas_base": 264992,
+    "filas_repetidas_calibracion": 2048,
+    "filas_indice": [
+      191232,
+      382464,
+      500000
+    ],
+    "penalizacion_bpe": 7,
+    "compuerta": "16 → 24 → 3 con SiLU, AdamW, tasa 0,004, decaimiento 0,01, recorte 0,1, actualización EMA 0,02, lote 2 y 2 × 512 pasos. Se mantienen los estados entre tramos. La red de origen permanece congelada.",
+    "tiempo_base_h": 1.5324,
+    "tiempo_ajuste_s": 408.0276903118938,
+    "vram_ajuste_gib": 15.06,
+    "contabilidad": "El verificador suma todos los elementos de ambos safetensors, incluidos los búferes y las tablas duplicadas (2 × 1.316.006.471). Hay 1.428.459.295 parámetros aprendidos al contar dos redes de 714.229.406 y los 483 valores compartidos de la compuerta en config.json. Se activan 65.168.926 por red más la compuerta. El rendimiento usa las horas sumadas de ambas GPU.",
+    "mezcla_final": "90 % de las probabilidades del corte del 100 % y 10 % del de 75 %, en FP32. Las cuatro evaluaciones anteriores proceden de la PR 286 sin cambios.",
+    "expert_ns_iters": 5
+  }
+}

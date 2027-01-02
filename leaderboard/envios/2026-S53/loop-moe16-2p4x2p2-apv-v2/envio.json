@@ -1,0 +1,63 @@
+{
+ "nombre": "loop-moe16-2p4x2p2-apv-v2",
+ "autores": [
+  "marc-1212"
+ ],
+ "semana": "2026-S53",
+ "base": "#57",
+ "aporta": "Looped Transformer 2+4x2+2 de loop-69m-k2-muon (#57, AlejandroDopico2) con núcleo MoE: 16 expertos compartidos entre las 2 visitas y atención por visita (Foil, Tab. B9 de LoopTitan). 1,0690. Queda a ±0,8 mBPB de sus controles sin loop (1,0698) y 2x4 (1,0693), dentro del ruido: la mejora viene del MoE.",
+ "cambios": [
+  "Respecto a loop-69m-k2-muon (PR #57, AlejandroDopico2) la forma del loop es la misma (2+4x2+2, 12 capas ejecutadas, orden block, sin LoRA) y cambia el núcleo: la FFN densa SwiGLU 2048 pasa a MoE SwiGLU de 16 expertos de 1.024 con top-2 (2 × 1.024 ejecutados, como la FFN densa). Router, expertos y normas se comparten entre las 2 visitas, y cada visita tiene su propia atención (receta Foil, arXiv 2609.35751, de la Tab. B9 de LoopTitan, arXiv 2611.34821). Preludio y coda siguen densos.",
+  "MoE sin descartes (dropless): softmax, top-2 renormalizado, balanceo tipo Switch con coeficiente 0,01 y torch._grouped_mm en GPU. Muon ortogonaliza cada matriz de cada experto por separado y el router va con AdamW (wd 0).",
+  "Parámetros: 210.827.520 únicos y 97.636.608 ejecutados (#57: 69.220.096 y 97.538.304). Se exporta desenrollado como Qwen3MoeForCausalLM, sin trust_remote_code. Por eso model.safetensors trae 361.877.760: las 2 visitas de cada capa del núcleo llevan su copia de router, expertos y normas, es decir, 4 × (37.761.024 + 1.536) = 151.050.240 parámetros repetidos. Los 502 tensores coinciden bit a bit con el modelo nativo al final del entrenamiento.",
+  "Código: fork marc-1212/loop (commit cdbbd37), que parte del código de AlejandroDopico2 (ae55fd6) y le añade el núcleo MoE. Comando: python src/train.py --etapa minigolfo --prelude 2 --core 4 --loops 2 --coda 2 --lora-rank 0 --loop-order block --moe-experts 16 --moe-ffn 1024 --moe-topk 2 --attn-per-visit --opt muon --muon-lr 2e-3 --lr 1e-3 --seed 101.",
+  "Datos: las primeras 499.968 filas del dataset común en orden (3.906 pasos × 128), sin repetir ninguna (filas_repetidas = 0).",
+  "Controles con el mismo código, los mismos FLOPs y los mismos parámetros guardados (~210,8M), semilla 101: 2+8+2 sin loop con 8 expertos por capa, 1,0698; 2+2x4+2 con 32 expertos y atención por visita, 1,0693. La σ entre semillas de la receta densa V1 es 0,5 mBPB (6 semillas), así que las tres quedan dentro del ruido."
+ ],
+ "codigo": "https://github.com/marc-1212/loop/commit/cdbbd3727af8c9a220994c8c052f96339fd0e95d",
+ "pesos": {
+  "repo": "marc-1212/minigolfo-loop-moe16-2p4x2p2-apv-v2",
+  "revision": "db5eb67266792059ba47afe7c1cdd3020f583f7e"
+ },
+ "parametros": {
+  "totales": 210827520,
+  "activos": 97636608
+ },
+ "tokens": 499968000,
+ "filas_repetidas": 0,
+ "flops": 292891077771264000,
+ "como_se_cuentan_los_flops": "6 × N_ejecutados × D = 6 × 97.636.608 × 499.968.000 = 2,929e17. N_ejecutados cuenta lo que se ejecuta por token: el embedding atado y la norma final, los 4 bloques densos de preludio y coda, y en cada una de las 2 visitas a cada capa del núcleo su atención, sus normas, el router (16 × 768) y 2 de los 16 expertos (top-2). Los otros 14 expertos no cuentan porque no se ejecutan. Los parámetros únicos (210.827.520) no se usan para el cómputo. Como en el resto de envíos 6ND, no se cuentan el softmax/top-k del router ni el producto QK de la atención.",
+ "semilla": 101,
+ "revision_datos": "afaac338583a34e7437504a26f2bfb12f7424285",
+ "gpu": "NVIDIA GeForce RTX 4060 Ti",
+ "horas_gpu": 4.53,
+ "tokens_por_s": 30646,
+ "vram_max_gb": 12.62,
+ "hiperparametros": {
+  "arquitectura": "loop_block_2+4x2+2_r0_moe16x1024top2_apv (prelude=2, core=4, loops=2, coda=2, lora_rank=0, loop_order=block, moe_experts=16, moe_ffn=1024, moe_topk=2, attn_per_visit)",
+  "capas_fisicas": "8 (2 preludio + 4 núcleo x 2 + 2 coda = 12 ejecutadas)",
+  "ancho": 768,
+  "cabezas": 12,
+  "kv_heads": 12,
+  "mlp": "SwiGLU 2048 en preludio y coda; núcleo MoE 16 x SwiGLU 1024, top-2, softmax renormalizado, dropless",
+  "compartido_entre_visitas": "router, expertos y normas del núcleo; la atención es propia de cada visita",
+  "balanceo_moe": "tipo Switch, coeficiente 0,01",
+  "tied_embeddings": true,
+  "contexto": 1000,
+  "lote": 128,
+  "microlote": 16,
+  "pasos": 3906,
+  "optimizador": "Muon (matrices 2D salvo emb y routers, incluida cada matriz de cada experto; lr=2e-3, momentum=0.95, nesterov, wd=0.1, adjust_lr_fn=match_rms_adamw) + AdamW (emb con wd=0.1; normas y routers con wd=0; lr=1e-3)",
+  "betas": [
+   0.9,
+   0.95
+  ],
+  "weight_decay": 0.1,
+  "warmup": 0.02,
+  "lr_final": 0.1,
+  "calendario": "warmup lineal + coseno",
+  "recorte": 1.0,
+  "precision": "BF16 (autocast)",
+  "torch": "2.9.1+cu126"
+ }
+}

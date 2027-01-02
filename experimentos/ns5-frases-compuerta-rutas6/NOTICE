@@ -1,0 +1,95 @@
+ns5-frases-compuerta-rutas6, Parámetro Minigolfo 2026. Aportación de Neorichi.
+Licencia: Apache License 2.0 (http://www.apache.org/licenses/LICENSE-2.0), como todo el material de origen.
+
+Es moe128g-ns5-frases-compuerta (Neorichi, PR #296, envío #317) con una mezcla de 6 rutas de expertos en ck_100,
+la receta «todas@0,5» del piloto de ns5-compuerta-rutas, de VictorUceda (PR #304/#305, Apache-2.0).
+Pesos de partida: https://huggingface.co/neorichi/minigolfo-moe128g-ns5-frases-compuerta-s101
+(revisión e730d98d034d2b80fa916c9af15153c9bb2427c3).
+
+Código de terceros que se reutiliza:
+- job_rutas.py deriva de experimentos/ns5-compuerta-rutas/job.py de VictorUceda (PR #304). Conserva el parche de dos
+  líneas en _route_moe y el bloque final que mezcla pasadas completas en probabilidad.
+  Cambia lo siguiente:
+  - la red de partida y los SHA-256 fijados;
+  - las 6 rutas;
+  - las comprobaciones;
+  - no sube nada desde la máquina alquilada.
+- job_rutas.sh: fija el entorno como job_frases.sh de la PR #296.
+- pr149.py: la prueba de la PR #149.
+- modeling_w7ngj.py de ck_100 (en los pesos): el de la PR #296, que es el de frases-compuerta-s101 de CalvoSeko
+  (PR #283/#284), con el parche y el bloque final de la PR #304.
+
+A continuación va el NOTICE de la PR #296, con el resto de obras de las que deriva.
+
+==== NOTICE de moe128g-ns5-frases-compuerta (PR #296) ====
+moe128g-ns5-frases-compuerta, Parámetro Minigolfo 2026. Aportación de Neorichi.
+Licencia: Apache License 2.0 (http://www.apache.org/licenses/LICENSE-2.0), como todo el material de origen.
+
+Es la receta de frases-compuerta-s101 de CalvoSeko (PR #283/#284, commit 853c779a5ab7359ca833faa40084409f7aded075
+de CalvoSeko/parametro-golfo, Apache-2.0), aplicada sin cambios a otra red: la de moe128g-ns5-memoria-conjunta
+(Neorichi, PR #285/#286), con el ck_100 interpolado de la PR #287.
+
+Código de terceros que se reutiliza:
+- fit_gate.py, gate.py y prepare_hub.py de CalvoSeko: byte a byte.
+- montar_kit.py: adaptado de assemble.py de CalvoSeko. Toma los ficheros de receta/ en lugar de descargarlos del Hub.
+- verify_release.py de CalvoSeko: igual, salvo la tabla PINS, que fija los hashes de nuestras exportaciones.
+- receta/ (rebuild.py, prefix_index.py, prefix_bpe.py, assets/*/modeling_w7ngj.py, model.safetensors.index.json,
+  tokenizer_config.json, README.md, NOTICE y LICENSE): el kit de CalvoSeko, montado con su assemble.py y guardado
+  como receta, como en su PR: los manifiestos en scores/manifest-ck_NNN.json y sin el tokenizador del repo.
+  Lo que cambia:
+  - rebuild.py: BASE y REV apuntan a nuestro repo de pesos. El primer fichero se enlaza en lugar de copiarse.
+  - assets/*/hashes.json: el SHA-256 de nuestro primer fichero y de nuestro config.json.
+  - assets/ck_050|ck_075|ck_100/config.json: readout_weights es la compuerta reajustada en nuestra red con su
+    fit_gate.py. El resto del config.json es el de CalvoSeko.
+  - scores/manifest-ck_*.json: los manifiestos con nuestros resultados de lm-eval, rehechos con manifiestos.py.
+  - checks.json: los hashes recalculados.
+- La red (los model.safetensors de cada corte) es nuestra y se entrenó desde cero con la receta de
+  moe128-memoria-conjunta de pablosanchezcontento-afk (PR #267), con Newton-Schulz de 5 iteraciones en los expertos
+  (PR #251). Esa receta deriva de moe128-sobre-alberti-v4 (Neorichi, PR #212) y de alberti-v4 (Iznardo, PR #193).
+- La idea de buscar frases es de Baciyelmo v2, de fj-blanco (PR #265). La interpolación de cortes del ck_100 es idea
+  de Baciyelmo (fj-blanco, PR #254), con la receta 0,8/0,2 de VictorUceda (PR #274).
+
+Código nuevo, de Neorichi: adaptar_kit.py, fijar_compuerta.py, manifiestos.py, comprueba_frases.py, prueba_hub.py
+y job_frases.sh. comprueba_frases.py sigue la comprobación de la PR #149.
+
+Se conserva a continuación el aviso de CalvoSeko:
+
+Frases y compuerta, Minigolfo 2026. Aportación de CalvoSeko.
+Reutilizamos los pesos, las tablas y el código publicados por pablosanchezcontento-afk
+en la PR 267 y el repositorio Pablosc528/minigolfo-moe128-memoria-conjunta-s101,
+revisión b5e20944bd8478e69000e213cde74d63394693f4, bajo Apache 2.0.
+Cambios en modeling_w7ngj.py y config.json: recuperación de frases, penalización
+de pares BPE, ajuste de una compuerta adicional y reconstrucción del índice al cargar.
+La idea de buscar frases procede de Baciyelmo v2 de fj-blanco (PR 265).
+La descripción de entrenamiento desde cero en el aviso original se refiere
+a la red de origen. En este experimento esa red se ha mantenido congelada.
+
+Aviso original de la base
+
+moe128-memoria-conjunta: moe128-sobre-alberti-v4 entrenado desde cero con una memoria de conteos de n-gramas
+Copyright 2026 pablosanchezcontento-afk (Parámetro Minigolfo)
+
+Licensed under the Apache License, Version 2.0 (the "License"); you may not use these files except in
+compliance with the License. You may obtain a copy of the License at
+
+    http://www.apache.org/licenses/LICENSE-2.0
+
+Unless required by applicable law or agreed to in writing, software distributed under the License is
+distributed on an "AS IS" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+See the License for the specific language governing permissions and limitations under the License.
+
+Esta obra deriva de software de terceros, también bajo Apache License 2.0:
+
+1. moe128-sobre-alberti-v4, de Neorichi (PR #212 de cervanteslabs/parametro-golfo).
+   https://github.com/Neorichi/parametro-golfo/commit/f8849b3991448825bb8951c474d7c38f4d86c2a2
+2. alberti-v4 (Generación del 27, Wave 7), de Iznardo (PR #193), en la que se basa moe128.
+   https://github.com/Iznardo/parametro-golfo, commit f2c477a5346bbe77d010d7d870e1c80c0052278c
+
+No se usa ningún peso de terceros: la red se entrena desde cero con su código y su receta.
+
+Qué contiene cada corte:
+- model.safetensors = red entrenada desde cero en esta ejecución + compuerta de la memoria (ng_g1, ng_g2, ng_gh)
+  + tablas de conteo de las filas de entreno ya vistas en ese corte (buffers ng_*).
+- modeling_w7ngj.py = modeling_w7.py de moe128, byte a byte (SHA-256 0139150C95888328…), seguido de
+  ng_joint_addon.py, que es código nuevo: la memoria de conteos, su compuerta, la pérdida conjunta y el forward
+  de evaluación con la mezcla.

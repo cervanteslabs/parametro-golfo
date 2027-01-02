@@ -1,0 +1,6 @@
+INICIO 2027-01-01T09:36:57Z
+TORCH 2.16.0+cu132 13.2 NVIDIA GeForce RTX 4090
+COMPROBADO_OK {  "segundos_primera": 54,  "segundos_mezcla": 1.32,  "forma": [    1,    1000,    16384  ],  "finito": true,  "suma1": 3.1421278390286744e-07,  "causal": 1.3688229948388003e-09,  "despues": 0.754532337627616,  "nll_mezcla": [    0.10793207585811
+PR149 {  "future_diff": 0.0,  "batch_diff": 1.049041748046875e-05,  "logsumexp_err": 2.384185791015625e-07,  "resolve_max_length": 1000,  "ok": true}
+EVAL_OK ck_100 es: 0.8572 ca: 0.9297 gl: 0.9850 eu: 1.0596 ponderado: 0.9378  2027-01-01T10:17:29Z
+FIN 2027-01-01T10:17:29Z

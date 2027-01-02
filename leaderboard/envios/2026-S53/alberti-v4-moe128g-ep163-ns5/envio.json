@@ -1,0 +1,48 @@
+{
+ "nombre": "alberti-v4-moe128g-ep163-ns5",
+ "autores": [
+  "AlejandroDopico2"
+ ],
+ "semana": "2026-S53",
+ "base": "baseline",
+ "aporta": "Modelo 100 % puramente neuronal (sin memoria post-hoc de n-gramas) sobre alberti-v4/moe128 (#193/#212/#251): recorta MoE a 128x144 top-6 y shared=448 (61,2M activos) para entrenar +49M tokens (1,63 épocas sobre 500k filas), añade Latent-Key AttnRes sobre los 9 saltos U-Net, NS-5 en expertos y mezcla euclídea 80/20 en ck_100 (0,9456 BPB; 0,9469 EMA sin mezcla).",
+ "cambios": [
+  "Sobre alberti-v4 (#193) y moe128-sobre-alberti-v4 (#212/#251): MoE 128x144 top-6 + shared=448 (674.261.878 totales / 61.180.662 activos), liberando presupuesto en 3e17 FLOPs para 814.080.000 tokens (1,63 épocas estrictas sobre las primeras 500.000 filas, filas_repetidas=314.080)",
+  "Latent-Key AttnRes (r=32, inicialización a cero, +14k parámetros) en los 9 bloques de la segunda mitad para leer dinámicamente los 9 skips del encoder",
+  "Newton-Schulz de 5 iteraciones (expert_ns_iters=5, #251) en los tensores 3D de los 128 expertos, manteniendo Safe Dense-Only AdEMAMix y EMA",
+  "Mezcla euclídea de pesos ck_100 = 0,80*ck_100_ema + 0,20*ck_075 (-1,3 mBPB: 0,9469 -> 0,9456; ck_100_ema incluido también en HF), sin tablas post-hoc de n-gramas ni recuperación de frases"
+ ],
+ "codigo": "https://github.com/AlejandroDopico2/parametro-golfo/commit/9b7ceef4f8e6da89543add9cd25a02d6ef49e7cd",
+ "pesos": {
+  "repo": "AlexDopico/minigolfo-alberti-v4-moe128g-ep163-ns5",
+  "revision": "bb289600d5ea1c8580c9c15672bee2374875ef68"
+ },
+ "parametros": {
+  "totales": 674261878,
+  "activos": 61180662
+ },
+ "tokens": 814080000,
+ "filas_repetidas": 314080,
+ "flops": 298835719925760000,
+ "como_se_cuentan_los_flops": "max(6*N_act*D, FlopCounterMode causal bajo SDPBackend.MATH con use_grouped_mm=False + Canon 6N + ROSA + NorMuon NS-5/NS-5 + AdEMAMix + EMA + índices hash) = max(2,9884e17, 2,8552e17) = 2,9884e17 <= 3,00e17 (margen +0,388 %).",
+ "semilla": 101,
+ "revision_datos": "afaac338583a34e7437504a26f2bfb12f7424285",
+ "gpu": "NVIDIA GeForce RTX 4090",
+ "horas_gpu": 12.71,
+ "tokens_por_s": 17788,
+ "vram_max_gb": 20.3,
+ "hiperparametros": {
+  "preset": "alberti_v4_moe128g_ep175",
+  "expert_ns_iters": 5,
+  "batch": 64,
+  "micro": 4,
+  "pasos": 12720,
+  "contexto": 1000,
+  "capas": 18,
+  "ancho": 512,
+  "moe": "128x144 top-6 + shared=448 (Spline-KAN7)",
+  "latent_unet_attnres": "r=32",
+  "ck_100_blend": "0.80*ck_100_ema + 0.20*ck_075",
+  "precision": "bf16 (eval fp32)"
+ }
+}

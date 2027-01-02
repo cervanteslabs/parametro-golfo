@@ -1,0 +1,39 @@
+Mega-Fusion NS5
+Copyright 2026 EduardGilM and Parámetro Minigolfo contributors
+Licensed under the Apache License, Version 2.0. See LICENSE.
+
+Upstream repository: https://github.com/cervanteslabs/parametro-golfo
+
+This experiment uses the five public checkpoints of Neorichi's
+moe128g-ns5-memoria (#255) at revision
+d4a569d746a5d0ca694b0e073b584227821d7e72. The accompanying NOTICE-ns5
+and NOTICE-moe128-memoria preserve both upstream notices. No upstream
+checkpoint Python is downloaded or executed by the reconstruction script.
+
+The W7 backbone and configuration derive from alberti-v4 by Iznardo (#193),
+the 128-expert MoE and NS-5 by Neorichi (#211, #251) and the W7 module in
+the optimizer experiments by maurovidal23 (#248). The exact n-gram tables
+and the state-aware gate are the work of pablosanchezcontento-afk (#246).
+The frozen W7 network already uses morphological embeddings, a morphological
+mixture of softmaxes and Spline-KAN7. Related work includes MorfMoRE by
+Francisco Andreo (#125) and the KAN experiments of EduardGilM (#89, #140).
+
+The new confidence gate adapts routed MoME value slots (#227), two stable
+latent subspaces with bounded radial gain (#236), and DeltaProduct-R2 and
+AxisWrite from DPCNet (#88, #100) by EduardGilM. These changes apply to the
+retrieval decision. The architecture and expert layout of W7 stay fixed.
+
+The causal odds update and final 80/20 interpolation adapt Baciyelmo by
+fj-blanco (#253, #254, commit 216065a9d0a68a3116362917ff557da2500f0bbb).
+Mega-Fusion adds a learned level and resets the evidence at document
+boundaries. It also uses packed FP32 expert evaluation, preserves count
+and routing buffers, and fits the new gate on the five calibration spans
+from #255 without accessing a second training shard.
+
+The fixed phrase index, lexical dictionary, BPE correction and quote
+tracking algorithm come from fj-blanco's Baciyelmo v2 (#264 and #265,
+commit 9d825896b40279311fa1a4b6d9f4e6e58d022691). See NOTICE-baciyelmo-v2.
+The integer buffers are from fj-blanco/baciyelmo-v2 at revision
+65001e7060dc4255c281f3dfadb1f6f6592c1c2c. This implementation searches
+the unsigned index on the model device and coalesces repeated tokens
+before adding their probabilities to the corrected NS5 distribution.

@@ -1,0 +1,43 @@
+Baciyelmo v2 · cambios de fj-blanco
+La implementación de inferencia conserva las redes y las tablas de la PR 255.
+Se añaden la memoria de frases, el diccionario y la mezcla bayesiana causal.
+El módulo de inferencia incluye los avisos originales de la PR 246 y la licencia.
+A continuación se reproduce el aviso de la PR 255 para indicar la procedencia.
+Las referencias a los archivos de esa propuesta corresponden al proyecto original.
+https://github.com/Neorichi/parametro-golfo/tree/6504bb7bf5acb03fb6b56a3034adf439470ed3aa/experimentos/moe128g-ns5-memoria
+
+moe128g-ns5-memoria: moe128g-ns5 con la memoria de conteos de n-gramas de moe128-memoria
+Copyright 2026 los autores de moe128g-ns5 (CervantesLabs, Parámetro Minigolfo)
+
+Licensed under the Apache License, Version 2.0 (the "License"); you may not use these files except in
+compliance with the License. You may obtain a copy of the License at
+
+    http://www.apache.org/licenses/LICENSE-2.0
+
+Unless required by applicable law or agreed to in writing, software distributed under the License is
+distributed on an "AS IS" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+See the License for the specific language governing permissions and limitations under the License.
+
+Esta carpeta junta dos obras, las dos bajo Apache License 2.0:
+
+1. La memoria de conteos de n-gramas y su compuerta son de moe128-memoria, de pablosanchezcontento-afk
+   (PR #246 de cervanteslabs/parametro-golfo):
+   https://github.com/pablosanchezcontento-afk/parametro-golfo, commit 470b76d5b4dd680d07c7fe70141c25b0c4a49f0d,
+   carpeta experimentos/moe128-memoria. Su aviso original está en NOTICE-moe128-memoria.
+   ngram_tablas.py, ng_red_w7.py, ng_red_w7h.py, ngram_empaqueta_w7.py, ngram_empaqueta.py,
+   modeling_paola_golfo.py, ng_addon_w7.py y comprueba_w7ng.py son copias exactas de esa carpeta, sin cambios
+   (SHA-256 en el README).
+
+2. La red es moe128g-ns5 (este mismo fork, carpeta experimentos/moe128g-ns5), que deriva de
+   moe128g-sobre-alberti-v4 y de alberti-v4, de Iznardo (https://github.com/Iznardo/parametro-golfo,
+   commit f2c477a5346bbe77d010d7d870e1c80c0052278c). Sus pesos no se tocan.
+
+Código nuevo de esta carpeta:
+- memoria_n5.sh: aplica la receta de moe128-memoria, sin cambios, a los cinco cortes de moe128g-ns5.
+- armar_memoria.py: rehace el model.safetensors de un corte (red + tablas + compuerta ya ajustada) y comprueba
+  que sale idéntico, byte a byte, al que se evaluó.
+- lm_eval_cap.py: lanza lm-eval con la memoria de la GPU acotada, para compartir la GPU con otro entrenamiento.
+  No cambia el resultado.
+- pr149.py: la prueba de la PR #149 (causalidad, invariancia al lote y suma 1) en FP32 sobre un corte.
+- compara_tablas_246.py: comprueba que las tablas ng_* de cada corte son idénticas a las de los pesos publicados
+  de moe128-memoria.

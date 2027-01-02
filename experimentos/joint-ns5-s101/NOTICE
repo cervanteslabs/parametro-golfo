@@ -1,0 +1,57 @@
+joint-ns5-s101: Entrenamiento conjunto con memoria de conteos, Newton-Schulz 5,
+piso de dropout de memoria 0,18 en filas repetidas, interpolación 80/20 en ck_100
+y memoria de frases de Baciyelmo v2 (Parámetro Minigolfo)
+
+Copyright 2026-2027 ploliver y colaboradores de Parámetro Minigolfo
+
+Licensed under the Apache License, Version 2.0 (the "License"); you may not use
+these files except in compliance with the License. You may obtain a copy of the
+License at
+
+    http://www.apache.org/licenses/LICENSE-2.0
+
+Unless required by applicable law or agreed to in writing, software distributed
+under the License is distributed on an "AS IS" BASIS, WITHOUT WARRANTIES OR
+CONDITIONS OF ANY KIND, either express or implied. See the License for the
+specific language governing permissions and limitations under the License.
+
+Repositorio origen: https://github.com/cervanteslabs/parametro-golfo
+
+Esta obra deriva de y acredita los siguientes trabajos bajo Apache License 2.0:
+
+1. moe128-memoria-conjunta (PR #267 / #268), de pablosanchezcontento-afk
+   (commit c3fd58b42604005d4b19198d71dbe009dbf0238c) y moe128-memoria (PR #246 / #270):
+   arquitectura de entrenamiento conjunto con memoria exacta de conteos de n-gramas
+   (órdenes 3..7), compuerta ng_* y construcción/empaquetado de tablas S1..S8, L0..L4 y R.
+   Ver NOTICE-joint267 y NOTICE-moe128-memoria.
+
+2. moe128-sobre-alberti-v4 (PR #212) y moe128g-ns5 (PR #251), de Neorichi:
+   expertos MoE de grano fino 128 x 160 top-6 y ortogonalización Newton-Schulz de
+   5 iteraciones (4 + 1 de pulido) en los tensores 3D de expertos. Ver NOTICE-ns5.
+
+3. alberti-v4 (Generación del 27, Wave 7, PR #193), de Iznardo:
+   tronco W7 base (18L x d=512, GQA 6/2, Canon-8, lex_v6, Engram, MorphEmbed/MoS-Morph,
+   ROSA, CausalDeltaReadoutV2 y CopyAbstain).
+
+4. Baciyelmo y Baciyelmo v2 (PR #253 / #254 / #264 / #265), de fj-blanco:
+   interpolación de cortes 80/20 dentro de la misma trayectoria, memoria causal de frases,
+   diccionario léxico de continuaciones, máscara de pares BPE y búferes congelados
+   fj-blanco/baciyelmo-v2@65001e7060dc4255c281f3dfadb1f6f6592c1c2c.
+   Ver NOTICE-baciyelmo-v2.
+
+5. ns5-memoria-interp (PR #273 / #274), de VictorUceda:
+   aplicación de la interpolación 0,80*ck_100 + 0,20*ck_075 preservando tablas y búferes
+   en la familia moe128g-ns5.
+
+6. mega-fusion-ns5 (PR #275 / #276), de EduardGilM
+   (commit eae06884994cae20ed18ea79c5f32802c678c3d0):
+   búsqueda vectorizada en dispositivo de los búferes de Baciyelmo v2, coalescencia de
+   continuaciones repetidas, evaluación FP32 aislada por fila y auditoría independiente de
+   los búferes de frases (audit_phrases.py). Ver NOTICE-megafusion275.
+
+Los pesos entrenados en joint-ns5-s101 se entrenaron desde cero (semilla 101) sobre las
+primeras 500.000 filas del dataset común rubenfb23/parametro-golfo-train en la revisión
+afaac338583a34e7437504a26f2bfb12f7424285. Los cuatro búferes enteros de frases y reglas
+léxicas BPE (br_index, br_edges, br_flags, br_bpe) se verifican por SHA-256 contra
+fj-blanco/baciyelmo-v2@65001e7060dc4255c281f3dfadb1f6f6592c1c2c y son reconstruibles de
+forma determinista desde el mismo shard de entrenamiento y el tokenizador oficial.

@@ -1,0 +1,12 @@
+# Dependencias fijadas para reproducir el entrenamiento, la exportación y la evaluación
+# Probado en Python 3.12 (Linux x86_64, NVIDIA H200, CUDA 12.8).
+# Instalar PyTorch desde el índice CUDA 12.8 antes del resto:
+#   pip install torch==2.10.0 --index-url https://download.pytorch.org/whl/cu128
+torch==2.10.0
+lm_eval[hf]==0.4.13
+transformers==4.57.6
+datasets==4.4.2
+safetensors>=0.4.5
+numpy>=1.26,<3
+pyarrow>=15.0
+huggingface-hub>=0.26,<1

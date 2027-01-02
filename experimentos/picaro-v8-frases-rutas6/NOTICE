@@ -1,0 +1,26 @@
+picaro-v8-frases-rutas6, Parámetro Minigolfo 2026. Aportación de Neorichi.
+Licencia: Apache License 2.0 (http://www.apache.org/licenses/LICENSE-2.0), como todo el material de origen.
+
+Es picaro-v8 de ArthurOstapenko (PR #315, envío #316, Apache-2.0), con dos cambios de inferencia en ck_100 y sin
+reentrenar nada:
+- Inner6: la mezcla de 6 rutas de expertos con la receta «todas@0,5» del piloto de ns5-compuerta-rutas de VictorUceda
+  (PR #304/#305, Apache-2.0), en lugar de las 3 rutas de V8.
+- frases32: la capa de frases de frases-compuerta-s101 de CalvoSeko (PR #283/#284, Apache-2.0), en su modo fijo y con
+  1.024 huecos, sobre la distribución final de V8.
+Pesos de partida: https://huggingface.co/Mindcraft/picaro-v8 (revisión ae0d9b433b184d23a78885e857457b1af3abc0a6).
+Los pesos, el tokenizador y los cortes ck_010..ck_075 son los de picaro-v8 byte a byte.
+
+Código de terceros que se reutiliza:
+- ck_100/modeling_picaro_v8.py (en los pesos): el de picaro-v8 byte a byte, seguido de frases32.py y del bloque de
+  e3_parche.py.
+- frases32.py: hash4, lookup, _change, conflicts, _phrase_sha, require, _rebuild_index e _index_digest se copian
+  literalmente del modeling_w7ngj.py de la PR #296, que es el de frases-compuerta-s101 de CalvoSeko (PR #283/#284).
+  Se añaden frases32_fijas (el modo fijo de su Gate, sin parámetros ajustados) y frases32_mezcla.
+- e3_parche.py: _e3_route_moe llama a la _v8_route_moe de picaro-v8 y le añade las rutas top-8, top-5 y 6.º→7.º con
+  margen, como el parche de _route_moe de VictorUceda (PR #304). _e3_base_dist_v8 sigue la mezcla Inner3 de picaro-v8.
+- pr149.py: la prueba de la PR #149.
+
+La idea de buscar frases en el corpus viene de Baciyelmo v2 de fj-blanco (PR #265), y la memoria conjunta de n-gramas,
+de pablosanchezcontento-afk (PR #267).
+
+El NOTICE de picaro-v8 va tal cual en NOTICE-picaro-v8, con el resto de obras de las que deriva.

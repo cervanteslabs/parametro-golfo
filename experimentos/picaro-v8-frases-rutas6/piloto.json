@@ -1,0 +1,74 @@
+{
+ "ck": "/vol/v8/ck_050",
+ "filas": [
+  380096,
+  380176
+ ],
+ "indice_filas": [
+  0,
+  379200
+ ],
+ "huella_indice_piloto": "10d0a07ff8a9c98d56a8030c82354c55a7024df247d420c271718547770f7902",
+ "tokens": 80000,
+ "bytes": 320456,
+ "bpb_base": 1.018372577302515,
+ "flops_pasada_modelo_por_fila": 132859144736,
+ "flops_frases_por_fila_ambas_variantes": 8000000,
+ "flops_piloto": 10629371578880,
+ "huecos_96": {
+  "delta_mbpb": -0.747,
+  "ic95": [
+   -1.1151,
+   -0.4459
+  ],
+  "cobertura": 0.5038,
+  "por_lengua": {
+   "ca": [
+    8,
+    -1.7676
+   ],
+   "es": [
+    58,
+    -0.6975
+   ],
+   "eu": [
+    7,
+    -0.3171
+   ],
+   "gl": [
+    7,
+    -0.5678
+   ]
+  }
+ },
+ "huecos_1024": {
+  "delta_mbpb": -0.8205,
+  "ic95": [
+   -1.2332,
+   -0.4855
+  ],
+  "cobertura": 0.5042,
+  "por_lengua": {
+   "ca": [
+    8,
+    -1.7623
+   ],
+   "es": [
+    58,
+    -0.8053
+   ],
+   "eu": [
+    7,
+    -0.3109
+   ],
+   "gl": [
+    7,
+    -0.4829
+   ]
+  }
+ },
+ "decision": {
+  "huecos": 1024,
+  "sigue": true
+ }
+}

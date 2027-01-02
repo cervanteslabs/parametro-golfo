@@ -1,0 +1,60 @@
+{
+ "nombre": "loop-16l-moe32-all-iterrouter-copy",
+ "autores": [
+  "AlejandroDopico2"
+ ],
+ "semana": "2026-S53",
+ "base": "baseline",
+ "aporta": "Looped Transformer 16L (2+6x2+2, d=640) escalado a Core MoE-32 fino top-2 con router por iteración (--iter-router) + Preludio/Coda MoE-16 top-2 (--moe-all-layers) + NorMuon V4 + AdEMAMix en 1D/embeddings/routers (1,0193 BPB estricto en 1 pasada de <=500k filas; -0,0066 BPB vs #164 y -0,0063 BPB en FLORES-200).",
+ "cambios": [
+  "Core MoE-16 -> Core MoE-32 fino (1 experto compartido d_ff=1472 + Top-2 de 32 enrutados d_ff=736, ReLU²) manteniendo routers independientes por iteración (--iter-router) y aux-loss agregado entre pasadas k=1 y k=2",
+  "Preludio (2 capas) y Coda (2 capas) densos -> MoE-16 fino (--moe-all-layers: 1 compartido d_ff=1472 + Top-2 de 16 enrutados d_ff=736), subiendo a 292.392.694 parámetros totales con prácticamente los mismos parámetros ejecutados por token (98.086.930)",
+  "Optimizador 1D/embeddings/routers: AdamW -> AdEMAMix (junto con NorMuon V4 en matrices 2D, lr=0.010, Cautious WD=0.04, calendario wsd_sqrt con cooldown 25 % y floor 0.02)",
+  "Misma base de bucle y memoria léxica que #164: 2+6x2+2, Rotate the Loop (G=2), DepthAttnRes, U-Net skips, Canon-conv k=4, docmask, GQA 10/5, Value Residual, XSA, Gated Attention, CopyHead (d_copy=128), doble tabla de bigramas y Suffix-3"
+ ],
+ "codigo": "https://github.com/cervanteslabs/loop/commit/6da59540988dd08fbb3f12a97c88b5353a199782",
+ "pesos": {
+  "repo": "AlexDopico/minigolfo-loop-16l-moe32-all-iterrouter-copy",
+  "revision": "ef27963f1e25d80dd709815eb0f9349ac15a1d22"
+ },
+ "parametros": {
+  "totales": 292392694,
+  "activos": 98086930
+ },
+ "tokens": 497344000,
+ "flops": 292697676683520000,
+ "como_se_cuentan_los_flops": "6 × N_ejecutados × D = 6 × 98.086.930 × 497.344.000, contando 2 capas de preludio MoE-16 + 6 capas centrales MoE-32 × 2 iteraciones (K=2) + 2 capas de coda MoE-16 (16 capas efectivas), activación MoE por token (1 experto compartido d_ff=1472 + Top-2 enrutados d_ff=736 + 1 router activo por pasada), CopyHead (proyecciones Q/K/gate en N_ejecutados; la atención causal q@k^T suma ~1,3×10^14 FLOPs, total 2,928×10^17 ≤ 2,929×10^17), bigramas, sufijos-3, Canon-conv k=4, U-Net skips, Rotate the Loop y DepthAttnRes.",
+ "semilla": 101,
+ "revision_datos": "afaac338583a34e7437504a26f2bfb12f7424285",
+ "gpu": "NVIDIA GeForce RTX 4090",
+ "horas_gpu": 5.74,
+ "tokens_por_s": 24082,
+ "vram_max_gb": 15.11,
+ "hiperparametros": {
+  "optimizador": "NorMuon V4 (2D ocultas, lr=0.010, wd=0.04, Cautious WD, momentum 0.85->0.95 en 100 pasos) + AdEMAMix (emb=0.008, norm/gates/routers=0.004, beta2=0.99)",
+  "calendario": "wsd_sqrt (warmup=50, cooldown_ratio=0.25, floor=0.02)",
+  "lote_tokens": 32000,
+  "pasos": 15542,
+  "contexto": 1000,
+  "capas_fisicas": "10 (2 preludio + 6 núcleo x 2 + 2 coda = 16 ejecutadas)",
+  "ancho": 640,
+  "cabezas": 10,
+  "kv_heads": 5,
+  "mlp": "Core MoE-32 + Preludio/Coda MoE-16 ReLU² (1 compartido d_ff=1472 + Top-2 enrutados d_ff=736, aux_loss=0.01 agregado entre pasadas)",
+  "iter_router": true,
+  "moe_all_layers": true,
+  "rotate_groups": 2,
+  "depth_attnres": true,
+  "unet_skip": true,
+  "canon_conv": 4,
+  "docmask": true,
+  "value_residual": true,
+  "gated_attn": true,
+  "xsa": true,
+  "copy_head": "d_copy=128",
+  "bigramas": "doble tabla coprima 65521+65519",
+  "sufijos_3": true,
+  "tied_embeddings": true,
+  "precision": "bf16"
+ }
+}

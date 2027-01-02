@@ -1,0 +1,49 @@
+{
+ "nombre": "clb-moe128-joint-mem",
+ "autores": [
+  "ferpb"
+ ],
+ "semana": "2026-S53",
+ "base": "baseline",
+ "aporta": "Entrenamiento desde cero en 1x RTX 4090 (24 GB) de Clean-CLB S=2 + MoE-128x160 top-6 + Engram + ROSA + Pointer 4h con memoria causal conjunta 3..7g, interpolacion 80/20, memoria de frases/BPE/DFA UTF-8 y mezcla de 3 rutas MoE en ck_100 (0,9372 BPB).",
+ "cambios": [
+  "Arquitectura 18L x d=512 con Clean-CLB S=2, MoE-128x160 top-6 + experto compartido Spline-KAN, Value Embeddings, CausalCanonConv con reset <eos>, Engram (capas 5, 12 y salida), ROSA-0/ROSA-mid y Pointer de 4 cabezas (basada en ideas previas del repo: #193, #212, #267, #290)",
+  "Co-entrenamiento conjunto con memoria causal exacta de n-gramas 3..7g (0,5*NLL_mix + 0,5*NLL_net) sobre las 500.000 filas unicas en orden (758,4 M tokens = 1,5168 epocas, 258.400 filas repetidas, B=48, NorMuon NS-5 + SafeAdEMAMix)",
+  "Optimizacion para 1x RTX 4090 (24 GB): checkpointing selectivo every2 (9/18 capas) + torch.compile por bloque, AdEMAMix vectorizado (_foreach), NS-5 compilado por forma estatica, EMA FP32 en CPU y tablas causales bajo demanda en 8 cubetas con prefetch asincrono en CPU",
+  "Empaquetado causal por prefijo con interpolacion 0,80*ck_100(blend50)+0,20*ck_075, memoria de frases 4..19g + HMM + supresion BPE (#264), DFA UTF-8 de 12 estados y mezcla de 3 rutas MoE (0,50*top-6 + 0,25*(6.o->7.o) + 0,25*top-7, #307) en ck_100"
+ ],
+ "codigo": "https://github.com/ferpb/parametro-golfo/commit/eeca64bc823353808d93acfe80ab696365c1e661",
+ "pesos": {
+  "repo": "ferpb/clb-moe128-joint-mem-minigolfo",
+  "revision": "d4fd9645b23a6b6a29ce45e83aad6672fcac53ea"
+ },
+ "parametros": {
+  "totales": 1949875111,
+  "activos": 65316992
+ },
+ "tokens": 758400000,
+ "flops": 297218440396800000,
+ "como_se_cuentan_los_flops": "max(6*N_act*D = 2,9722e17, FlopCounterMode causal extendido = 2,9399e17 incluyendo modelo+atencion causal 2,6765e17, canon 6,99e14, reserva ROSA 9,71e13, optimizador NorMuon NS-5+AdEMAMix 2,550e16, EMA 3,39e13 e indices hash 3,40e11; 714.377.472 parametros neuronales entrenados y 1.949.875.111 elementos empaquetados en ck_100)",
+ "semilla": 101,
+ "revision_datos": "afaac338583a34e7437504a26f2bfb12f7424285",
+ "gpu": "1x NVIDIA GeForce RTX 4090 (24 GB)",
+ "horas_gpu": 12.3,
+ "tokens_por_s": 17134,
+ "vram_max_gb": 23.05,
+ "hiperparametros": {
+  "capas": 18,
+  "d_model": 512,
+  "moe": "128x160 top-6 + shared Spline-KAN",
+  "residual": "Clean-CLB S=2",
+  "batch_size": 48,
+  "microbatch_size": 8,
+  "pasos": 15800,
+  "contexto": 1000,
+  "optimizador": "NorMuon NS-5 (2D y 3D expertos) + SafeAdEMAMix + AdamW",
+  "lr_matrix": 0.011,
+  "schedule": "WSD sqrt decay (0.35), floor 0.005",
+  "ema_rate": 0.0015,
+  "ck100": "0.80*blend50(ck_100) + 0.20*ck_075 + 3-route MoE (0.50*top6 + 0.25*swap6to7 + 0.25*top7)"
+ },
+ "filas_repetidas": 258400
+}

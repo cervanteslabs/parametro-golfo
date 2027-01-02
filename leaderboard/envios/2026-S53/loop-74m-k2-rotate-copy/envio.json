@@ -1,0 +1,58 @@
+{
+ "nombre": "loop-74m-k2-rotate-copy",
+ "autores": [
+  "AlejandroDopico2"
+ ],
+ "semana": "2026-S53",
+ "base": "baseline",
+ "aporta": "Looped Transformer 2+4x2+2 (74,3M únicos / 98,4M ejecutados) con Rotate the Loop (G=2), DepthAttnRes, Value Residual v0, GQA-6, Gated Attention, XSA, SmearGate, BigramHash(65k) y CausalCopyHead intra-documento.",
+ "cambios": [
+  "Arquitectura con loop por bloque 2+4x2+2 (8 capas físicas, 12 ejecutadas, 74.254.512 parámetros únicos / 98.378.440 ejecutados)",
+  "Operador conforme por bloques Rotate the Loop (arXiv:2610.14030, G=2) entre pasadas del bloque central + DepthAttnRes sobre [e, h1, h2] + Value Residual (v0 mix por cabeza KV)",
+  "Atención GQA-6 (12/6) con Gated Attention y XSA, bloques RMSNorm + QK-Norm + SwiGLU (2048)",
+  "Entrada con SmearGate + BigramHash causal (65.536 x 64, reinicio en <eos>) y cabeza Pointer-Generator causal intra-documento CausalCopyHead (copy_dim=128, embeddings atados)",
+  "Optimizador Muon (lr=0.012, wd=0.04, momentum 0.85->0.95) + AdamW (emb=0.008, copy/bigram=0.002, norm=0.004, beta2=0.99), lote 24 (20.664 pasos) y calendario wsd_linear (45 %, floor 0.02)"
+ ],
+ "codigo": "https://github.com/AlejandroDopico2/parametro-golfo/commit/9a15abd4410f34635e3ed0621049a154202ba19b",
+ "pesos": {
+  "repo": "AlexDopico/minigolfo-loop-74m-k2-rotate-copy",
+  "revision": "e1fd00b0ca241e2b7cf7c697871edac422a21c98"
+ },
+ "parametros": {
+  "totales": 74254512,
+  "activos": 98378440
+ },
+ "tokens": 495936000,
+ "flops": 292736460119040000,
+ "como_se_cuentan_los_flops": "6 × N_ejecutados × D = 6 × 98.378.440 × 495.936.000 = 2,9274e17, contando 2 capas de preludio + 4 capas centrales × 2 iteraciones (K=2) + 2 capas de coda (12 capas efectivas), proyección de salida atada, Gated Attention (compensada por GQA-6), Rotate the Loop (590.212 params), DepthAttnRes (1.536 params), SmearGate, proyección de BigramHash (64->768, tabla lookup 0 FLOPs) y CausalCopyHead (197.634 params). La atención causal q @ k^T de CausalCopyHead añade ~1,27e14 FLOPs (total 2,9286e17 <= 2,9290e17).",
+ "semilla": 101,
+ "revision_datos": "afaac338583a34e7437504a26f2bfb12f7424285",
+ "gpu": "NVIDIA GeForce RTX 4090",
+ "horas_gpu": 1.34,
+ "tokens_por_s": 102997,
+ "vram_max_gb": 12.02,
+ "hiperparametros": {
+  "optimizador": "Muon (2D ocultas, lr=0.012, wd=0.04, momentum 0.85->0.95 en 100 pasos) + AdamW (emb/bigram_table=0.008, copy/bigram_proj=0.002, norm/gates=0.004, beta2=0.99)",
+  "calendario": "wsd_linear (warmup=50, cooldown_ratio=0.45, floor=0.02)",
+  "lote_tokens": 24000,
+  "pasos": 20664,
+  "contexto": 1000,
+  "capas_fisicas": "8 (2 preludio + 4 núcleo x 2 + 2 coda = 12 ejecutadas)",
+  "ancho": 768,
+  "cabezas": 12,
+  "kv_heads": 6,
+  "mlp": "SwiGLU 2048",
+  "rotate_groups": 2,
+  "depth_attnres": true,
+  "value_residual": true,
+  "gated_attn": true,
+  "xsa": true,
+  "smear_gate": true,
+  "bigram_buckets": 65536,
+  "bigram_dim": 64,
+  "copy_head": true,
+  "copy_dim": 128,
+  "tied_embeddings": true,
+  "precision": "bf16"
+ }
+}

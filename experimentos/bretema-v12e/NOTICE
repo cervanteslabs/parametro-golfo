@@ -1,0 +1,90 @@
+Iberia Marea
+Copyright 2026 FranciscoAndreo
+Licensed under the Apache License, Version 2.0. See the repository LICENSE.
+
+Trabajo derivado de moe128g-ns5, de Neorichi, distribuido bajo Apache-2.0.
+https://github.com/Neorichi/parametro-golfo/tree/6504bb7bf5acb03fb6b56a3034adf439470ed3aa/experimentos/moe128g-ns5
+Se conserva el aviso original en NOTICE-ns5, incluida la atribución a
+alberti-v4 de Iznardo, commit f2c477a5346bbe77d010d7d870e1c80c0052278c.
+
+Modelado, optimizador, auditoría, entrenador y controles sintéticos se
+basan en esos cinco módulos. Se cambian los nombres de las clases, la
+memoria de continuaciones, su entrenamiento conjunto, la evaluación por
+bloques, la reanudación, los controles de datos y el cómputo. El código
+del optimizador conserva la receta NS5 y AdEMAMix de la referencia.
+
+Los cinco juegos de coeficientes de Polar Express, el pulido y el factor
+de seguridad proceden de Golfo-Titán v5, Javipercor, Apache-2.0.
+https://github.com/Javipercor/parametro-golfo/blob/70b1011debfdaeda23133ac9b9af7399841e15cf/investigacion/v5/optim_v5.py
+Aquí el método se ejecuta en cada actualización de todas las matrices
+de NorMuon y se carga su coste completo en la auditoría.
+Se conserva el aviso en NOTICE-titan5. La máscara léxica, la supresión
+aleatoria de un experto y la ponderación por confianza se inspiran en
+AntiMem v2 de la misma referencia. Marea gradúa su intensidad respecto
+al primer fin de corpus y usa la probabilidad conjunta de la memoria
+y la red, con normalización por fila.
+
+Los dos flujos residuales, el uso de la rotación de Cayley y la idea de
+acelerar la EMA inicial se inspiran en Picaro V5 de ArthurOstapenko (#280,
+Apache-2.0). La implementación de Marea utiliza una sola proyección por
+bloque e inicializa la segunda vía con contribuciones de signo contrario
+de los expertos compartidos y enrutados. Conserva idéntica la vía primaria
+al inicializar. No se utilizan sus pesos ni tablas.
+https://github.com/cervanteslabs/parametro-golfo/pull/280
+https://github.com/ArthurOstapenko/parametro-golfo/tree/dc00057974588e31dfcd32f4cf0719e9ab5e4874/experimentos/picaro-v5
+
+La ejecución por bloques adapta el despacho de Iberia C, FranciscoAndreo.
+https://github.com/FranciscoAndreo/parametro-golfo/commit/2670e22f93be1039575c003d847f9cb8bb57cc10
+
+Antecedentes de la idea de memoria de corpus, sin importar sus pesos
+ni sus tablas: Paola-Golfo de pablosanchezcontento-afk (#246), la
+aplicación a NS5 por Neorichi (#255) y Baciyelmo de fj-blanco (#264).
+La implementación del índice, el replay y la compuerta de Marea son nuevos.
+
+El tokenizador y los datos mantienen sus propias condiciones y atribuciones.
+https://github.com/cervanteslabs/parametro-golfo#licencia-y-contribuciones
+https://huggingface.co/datasets/rubenfb23/parametro-golfo-train/tree/afaac338583a34e7437504a26f2bfb12f7424285
+
+Otras referencias para el lector y el entrenamiento
+* Grafo de palabras y calibración causal de Baciyelmo de fj-blanco
+  https://github.com/cervanteslabs/parametro-golfo/pull/264
+* Interpolación final de cortes de fj-blanco y aplicación por VictorUceda
+  https://github.com/cervanteslabs/parametro-golfo/pull/254
+  https://github.com/cervanteslabs/parametro-golfo/pull/274
+* Antecedente paralelo de entrenamiento conjunto y exclusión por bloques
+  https://github.com/cervanteslabs/parametro-golfo/pull/267
+
+La implementación del lector, la interpolación y las pruebas son propias.
+Ninguna tabla ni peso de esas ejecuciones se utiliza en este modelo.
+
+Inspiración para el archivo adicional y la confianza en las frases
+* CalvoSeko, recuperación de frases y sorpresa
+  https://github.com/cervanteslabs/parametro-golfo/pull/283
+* VictorUceda y Neorichi, aplicaciones a NS5
+  https://github.com/cervanteslabs/parametro-golfo/pull/295
+  https://github.com/cervanteslabs/parametro-golfo/pull/296
+
+El archivo de firmas y la regla de confianza se implementaron de forma
+independiente. No se reutiliza ninguna compuerta ajustada por terceros.
+
+Inspiración para la fase de calibración secuencial
+* ArthurOstapenko, Pícaro V7, redistribución de masa entre candidatos
+  https://github.com/cervanteslabs/parametro-golfo/pull/302
+  https://github.com/cervanteslabs/parametro-golfo/pull/303
+
+Foco utiliza comparaciones con dos medias ponderadas y código propio.
+Los pesos y las señales del ajuste proceden de esta ejecución.
+
+Inspiración para la inferencia con tres rutas de expertos
+* VictorUceda, mezcla de probabilidades en NS5 y Pícaro V7
+  https://github.com/cervanteslabs/parametro-golfo/pull/304
+  https://github.com/cervanteslabs/parametro-golfo/pull/306
+
+Se ha implementado la receta de forma independiente, sin copiar pesos.
+
+Versión propia anterior
+* Iberia Marea B, compuerta de recuperación y lectura causal
+  https://github.com/cervanteslabs/parametro-golfo/pull/310
+  https://github.com/cervanteslabs/parametro-golfo/pull/311
+
+Brétema v12 · rubenfb23. Modificaciones en modeling_marea.py y config.json sobre FranciscoAndreo #325, pesos #326. Crédito por rutas a VictorUceda #304, Neorichi #320, por la mezcla de cortes a CalvoSeko #288, Paola #318 y por la combinación de cinco y cuatro rutas a Greg3001 #329.

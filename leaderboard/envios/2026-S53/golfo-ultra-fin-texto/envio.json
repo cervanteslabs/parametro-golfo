@@ -1,0 +1,143 @@
+{
+ "nombre": "golfo-ultra-fin-texto",
+ "autores": [
+  "Neorichi"
+ ],
+ "semana": "2026-S53",
+ "base": "#335",
+ "aporta": "ck_100 de GolfoUltra v8 (#335) con ln 256 restado a <bos>/<eos> y renormalizado, como en la #325; sin reentrenar ni ajustar nada.",
+ "cambios": [
+  "Un cambio de inferencia sobre GolfoUltra v8 (ikergarcia1996, #334/#335), sin reentrenar nada ni ajustar ningún parámetro: en ck_100, tras la salida completa de GolfoUltra (red, n-gramas, frases, BPE y la mezcla de 6 rutas), se restan ln 256 nats a <bos> y <eos> y se renormaliza, la penalización de la #325 (FranciscoAndreo). Por construcción, la penalización no baja ningún token con id >= 2: pasa de p a p/(1 − q·255/256), con q la masa de <bos> y <eos>. Como el examen modela la continuación dentro de un texto y nunca puntúa <bos> ni <eos> (0 de 1.291.570 objetivos), la penalización no baja ningún objetivo del examen. No se reentrena nada. BPB ponderado de 0,931371 (base) a 0,931135.",
+  "ck_100: lp(v) -= ln 256 para v en {0, 1} y lp -= logsumexp(lp) sobre la salida final, en un módulo nuevo (modeling_fin_texto.py, subclase de GolfoUltraForCausalLM) que se activa con e7_pen_especiales del config. No añade parámetros ni lee datos.",
+  "Prerregistro (SHA-256 sellado en la rama sello/e7 del fork a las 16:42:46 UTC del 1-ene) y seis enmiendas selladas igual (16:48:56, 17:05:24, 17:42:10, 17:49:12, 18:39:51 y 19:27:55 UTC). Las cuatro primeras se sellaron antes de conocer ningún resultado de examen de esta línea (la tercera y la cuarta, con el examen x0 ya en marcha desde las 17:39:37 UTC); la quinta (la contingencia sobre UltraGolfo-v9 y su mezcla) y la sexta (una hora de decisión más y la publicación en dos PR), antes de cualquier pasada de red sobre v9, con E7 y E7+M ya examinados. Receta fija, control de la base examinada en la misma máquina (tolerancia 1e-5) y un único examen por configuración, con su regla de envío.",
+  "Comprobaciones con tokens sintéticos: identidad (módulo apagado frente a la base), rama frente a la misma cuenta en float64, prueba de la #149 y huella de cada módulo cargado. Control: la base examinada aquí da 0,9313742101, frente a 0,9313707877 en su envío.",
+  "Heredado de la #335, sin cambios: Red propia entrenada desde cero con 16 capas de ancho 576, GQA 6/2 de dimensión 64, SWA-256 por bloques y una capa global de cada cuatro.",
+  "Heredado de la #335, sin cambios: Por capa hay 768 expertos de ancho 96, diez activos por token y un experto compartido. Añade memoria léxica, morfología, punteros y mezcla de salida.",
+  "Heredado de la #335, sin cambios: Muon, AdamW por grupos y AdEMAMix con lote 64, EMA y ponderación progresiva por lengua y fuente. Las filas mantienen el orden oficial al repetir.",
+  "Heredado de la #335, sin cambios: Cada corte indexa solo su prefijo de entrenamiento. Los n-gramas de órdenes 3 a 7 y las frases de hasta 32 tokens respetan los límites de documento. Se penalizan pares BPE incompatibles salvo excepciones observadas.",
+  "Heredado de la #335, sin cambios: Solo en ck_100 se interpolan las medias móviles de ck_100 y ck_075 (0,8/0,2), se calibran 23.977 parámetros y se mezclan seis rutas por probabilidad.",
+  "Heredado de la #335, sin cambios: Las filas originales no se redistribuyen. La primera consulta carga el prefijo del primer fichero de la revisión oficial y comprueba su SHA-256. Se necesita el dataset en caché o acceso a Hugging Face."
+ ],
+ "codigo": "https://github.com/Neorichi/parametro-golfo/tree/5215de6f96fdff0cfc7df74f1197b722cd23b29f/experimentos/golfo-ultra-fin-texto",
+ "pesos": {
+  "repo": "neorichi/minigolfo-golfo-ultra-fin-texto",
+  "revision": "4ba9f9d5978b8a16c52c6215601195f947f04c8b"
+ },
+ "parametros": {
+  "totales": 2887926150,
+  "activos": 51073672
+ },
+ "tokens": 786176000,
+ "filas_repetidas": 286176,
+ "flops": 298449173621036076,
+ "como_se_cuentan_los_flops": "Los que declara la base #335, 298.396.133.621.036.076, más las comprobaciones de este envío, cada pasada cobrada como una fila completa de 1.000 tokens a max(lo medido con torch.utils.flop_counter.FlopCounterMode en GPU FP32; 1,04e12), es decir, 1.040.000.000.000 FLOPs por fila (6 rutas de 1,666e11 en la auditoría del autor): identidad (la base dos veces, el módulo apagado y el encendido; 2×1.000 y 4×128 tokens sintéticos cada uno): 24.960.000.000.000; prueba de la PR #149 sobre el módulo y sobre la base (9 filas cada uno): 18.720.000.000.000; medida de FLOPs (la base y el módulo: calentamiento y 1 fila cada uno): 4.160.000.000.000; sonda de memoria (calentamiento y 4×1.000): 5.200.000.000.000. Añadido: 53.040.000.000.000. Total 298.449.173.621.036.076 <= 3e17 (cuenta exacta con enteros), y ck_075 sigue por encima del 74,5 %. El examen es inferencia y no se cuenta. Las comprobaciones usan tokens sintéticos, así que `tokens` y `filas_repetidas` son los de la base. Parámetros: los de la base; el cambio no añade ninguno.",
+ "semilla": 101,
+ "revision_datos": "afaac338583a34e7437504a26f2bfb12f7424285",
+ "gpu": "NVIDIA H200 (base #335) y NVIDIA RTX A6000 (comprobaciones y examen de este envío)",
+ "horas_gpu": 3.753,
+ "tokens_por_s": 69927,
+ "vram_max_gb": 60.41,
+ "hiperparametros": {
+  "arquitectura": "GolfoUltra v8",
+  "capas": 16,
+  "ancho": 576,
+  "contexto": 1000,
+  "atencion": "GQA 6/2 × 64, SWA-256 alineada a bloques de 128, global cada 4 capas, máscara por documento",
+  "expertos": 768,
+  "ancho_experto": 96,
+  "top_k": 10,
+  "experto_compartido_por_capa": [
+   448,
+   128,
+   128,
+   128,
+   128,
+   128,
+   128,
+   128,
+   128,
+   128,
+   128,
+   128,
+   128,
+   128,
+   384,
+   640
+  ],
+  "activacion": "splinekan7_w7",
+  "lote": 64,
+  "microlote": 16,
+  "pasos": 12252,
+  "optimizador": "Muon (5 iteraciones, 3 en espacio de Gram para expertos), AdamW y AdEMAMix en embeddings y cabeza",
+  "lr_muon": 0.0125,
+  "wd_muon": 0.025,
+  "lr_embeddings": 0.008,
+  "lr_cabeza": 0.0016,
+  "calendario": "wsd_1sqrt",
+  "fraccion_calentamiento": 0.0026,
+  "fraccion_descenso": 0.4,
+  "fraccion_lr_minima": 0.005,
+  "recorte": 1.0,
+  "ema": 0.998,
+  "precision": "BF16 en el entrenamiento de la red, FP32 en calibración y evaluación",
+  "filas_distintas": 500000,
+  "filas_repetidas_red": 284128,
+  "filas_repetidas_calibracion": 2048,
+  "pasos_cortes": [
+   1225,
+   3063,
+   6126,
+   9189,
+   12252
+  ],
+  "prefijo_indice_por_corte": {
+   "ck_010": 78400,
+   "ck_025": 196032,
+   "ck_050": 392064,
+   "ck_075": 500000,
+   "ck_100": 500000
+  },
+  "calibracion": {
+   "receta": {
+    "batch": 2,
+    "lr": 0.004,
+    "weight_decay": 0.01,
+    "clip": 0.1,
+    "ema_update": 0.02,
+    "seed": 101
+   },
+   "intervalo_semiabierto": [
+    284128,
+    286176
+   ],
+   "intervalo_excluido_del_indice": [
+    249600,
+    312000
+   ],
+   "parametros": 23977,
+   "peso_ck_075": 0.2,
+   "rutas": "rutas6",
+   "pesos_rutas": [
+    0.5,
+    0.1,
+    0.1,
+    0.1,
+    0.1,
+    0.1
+   ]
+  },
+  "parametros_aprendidos": 1726420989,
+  "criterio_parametros": "Totales según verificar.py, con índices y búferes persistentes. Activos de matrices por token de la red durante el entrenamiento con top-10. Las compuertas posteriores se cobran aparte.",
+  "alcance_medidas": "Horas GPU, tokens/s y VRAM máxima proceden del resumen de los 784.128.000 tokens de la red en una H200. No se midieron por separado durante el ajuste posterior. El total de tokens y FLOPs sí incluye el ajuste. En este envío, horas_gpu suma además las horas de la RTX A6000 (ver horas_gpu_desglose), y los FLOPs incluyen las comprobaciones.",
+  "configuracion": "experimentos/golfo-ultra-v8-posthoc-s101/config_gu824.json, en el código de la base (https://github.com/ikergarcia1996/parametro-golfo/commit/c6f08d00e951beb8658066898fcb04d2ca80d32e)",
+  "horas_gpu_desglose": {
+   "base #335": 3.11,
+   "golfo-ultra-fin-texto, 1× NVIDIA RTX A6000 (comprobaciones y exámenes, con el control)": 0.643
+  },
+  "e7_pen_especiales": 5.545177444479562,
+  "e7_ids_penalizados": [
+   0,
+   1
+  ]
+ }
+}

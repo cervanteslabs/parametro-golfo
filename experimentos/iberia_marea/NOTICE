@@ -1,0 +1,38 @@
+Iberia Marea
+Copyright 2026 FranciscoAndreo
+Licensed under the Apache License, Version 2.0. See the repository LICENSE.
+
+Trabajo derivado de moe128g-ns5, de Neorichi, distribuido bajo Apache-2.0.
+https://github.com/Neorichi/parametro-golfo/tree/6504bb7bf5acb03fb6b56a3034adf439470ed3aa/experimentos/moe128g-ns5
+Se conserva el aviso original en NOTICE-ns5, incluida la atribución a
+alberti-v4 de Iznardo, commit f2c477a5346bbe77d010d7d870e1c80c0052278c.
+
+Modelado, optimizador, auditoría, entrenador y controles sintéticos se
+basan en esos cinco módulos. Se cambian los nombres de las clases, la
+memoria de continuaciones, su entrenamiento conjunto, la evaluación por
+bloques, la reanudación, los controles de datos y el cómputo. El código
+del optimizador conserva la receta NS5 y AdEMAMix de la referencia.
+
+La ejecución por bloques adapta el despacho de Iberia C, FranciscoAndreo.
+https://github.com/FranciscoAndreo/parametro-golfo/commit/2670e22f93be1039575c003d847f9cb8bb57cc10
+
+Antecedentes de la idea de memoria de corpus, sin importar sus pesos
+ni sus tablas: Paola-Golfo de pablosanchezcontento-afk (#246), la
+aplicación a NS5 por Neorichi (#255) y Baciyelmo de fj-blanco (#264).
+La implementación del índice, el replay y la compuerta de Marea son nuevos.
+
+El tokenizador y los datos mantienen sus propias condiciones y atribuciones.
+https://github.com/cervanteslabs/parametro-golfo#licencia-y-contribuciones
+https://huggingface.co/datasets/rubenfb23/parametro-golfo-train/tree/afaac338583a34e7437504a26f2bfb12f7424285
+
+Otras referencias para el lector y el entrenamiento
+* Grafo de palabras y calibración causal de Baciyelmo de fj-blanco
+  https://github.com/cervanteslabs/parametro-golfo/pull/264
+* Interpolación final de cortes de fj-blanco y aplicación por VictorUceda
+  https://github.com/cervanteslabs/parametro-golfo/pull/254
+  https://github.com/cervanteslabs/parametro-golfo/pull/274
+* Antecedente paralelo de entrenamiento conjunto y exclusión por bloques
+  https://github.com/cervanteslabs/parametro-golfo/pull/267
+
+La implementación del lector, la interpolación y las pruebas son propias.
+Ninguna tabla ni peso de esas ejecuciones se utiliza en este modelo.

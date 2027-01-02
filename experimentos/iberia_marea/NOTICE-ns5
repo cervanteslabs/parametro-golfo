@@ -1,0 +1,29 @@
+moe128g-ns5: moe128g-sobre-alberti-v4 con Newton-Schulz de 5 iteraciones en los expertos MoE
+Copyright 2026 los autores de moe128g-ns5 (CervantesLabs, Parámetro Minigolfo)
+
+Licensed under the Apache License, Version 2.0 (the "License"); you may not use these files except in
+compliance with the License. You may obtain a copy of the License at
+
+    http://www.apache.org/licenses/LICENSE-2.0
+
+Unless required by applicable law or agreed to in writing, software distributed under the License is
+distributed on an "AS IS" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+See the License for the specific language governing permissions and limitations under the License.
+
+Esta carpeta es una obra derivada de software de terceros, también bajo Apache License 2.0:
+
+alberti-v4 (Generación del 27, Wave 7), de Iznardo.
+https://github.com/Iznardo/parametro-golfo
+commit f2c477a5346bbe77d010d7d870e1c80c0052278c, carpeta experimentos/alberti-v4
+
+y de moe128g-sobre-alberti-v4 (este mismo fork, carpeta experimentos/moe128g-sobre-alberti-v4), que añade a
+alberti-v4 el preset alberti_v4_b_moe128g.
+
+- modeling_w7.py, optim_w7.py, flops_audit_w7.py y test_integrity_w7.py son copias exactas de
+  moe128g-sobre-alberti-v4. Respecto a alberti-v4, solo modeling_w7.py cambia: añade el preset
+  alberti_v4_b_moe128g.
+- train_w7.py es el de moe128g-sobre-alberti-v4 con opciones nuevas, todas desactivadas por defecto. La que usa
+  este experimento es --expert-ns-iters, que pasa al optimizador el número de iteraciones de Newton-Schulz de los
+  expertos; antes estaba fijado a 3. Las demás (--stop-at-step, --dropout-final, --da-fase3 y --cfg) sirven para
+  otros experimentos y aquí no se usan.
+- modal_w7.py, el lanzador de Modal del original, no se incluye.
